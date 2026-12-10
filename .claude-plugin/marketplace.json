@@ -1,0 +1,15 @@
+{
+  "name": "vkt-skills",
+  "owner": {
+    "name": "Voky",
+    "url": "https://github.com/VoKyT"
+  },
+  "description": "Voky's Claude Code skills.",
+  "plugins": [
+    {
+      "name": "vkt-skills",
+      "source": "./",
+      "description": "From a reference image to a finished page: mockup, isolated elements, layered background, GIFs and checks, one page or many in parallel."
+    }
+  ]
+}
