@@ -126,7 +126,12 @@ créer nos applications ».
   café 46,5 / 68,2 / 70,5), l'effet faible quand le prompt colle à l'image. Une image inventée garde `medium`. Une icône ou un logo garde une feuille de neuf.
   **Une page à disposition placée par Voky se propose une case par image, en effort max** (`--page`, 3840 × 2160 ; kumo,
   2026-12-10 : « ça commence à faire de la merde en grille de 4 cases. On va générer ça en une seule case effort max ») : sur les deux
-  feuilles de quatre du calendrier, aucune des huit n'était choisissable. La règle d'avant, pour mémoire :
+  feuilles de quatre du calendrier, aucune des huit n'était choisissable. **Les tailles de police se mesurent sur chaque image
+  générée** (kumo, 2026-12-10 : « Les tags des polices, c'est vraiment les trucs les plus importants ») : le prompt les dit en px,
+  en rapports au titre de la page et en largeur des textes repères ; sur l'image, une boîte serrée par texte repère, la largeur de
+  l'encre, puis `scripts/mesurer-texte.mjs` (kumo : `maquette/outils/mesurer_tailles.py`) ; un écart de plus de 25 % ou un texte
+  aussi grand que le titre de la page est un défaut. Avec les seuls px, les textes sortaient 1,5 à 2,1 fois trop grands et le titre
+  d'un bloc dépassait celui de la page. La règle d'avant, pour mémoire :
 - **Jusqu'au 2026-12-07, une page refaite partait d'une feuille de neuf miniatures, et Voky choisissait sur la feuille** (Voky, « 1b », 2026-11-20 : « On
   fait déjà une planche qui contient plusieurs miniatures et ensuite on la découpe » ; 2026-11-21 : « je veux 9 miniatures, donc une
   grille de 3×3 cases […] tout en ne dépensant qu'une seule image », « 3a ») : un appel peint neuf propositions de la page en grille,
