@@ -14,12 +14,14 @@ Le quoi exact : `~/.claude/SPEC.md` § Veilleur ; le pourquoi : ADR 0016.
 
 - Un compte est **utilisable** s'il a moins de 90 % de sa fenêtre de 5 h et reste sous ses plafonds : account-b 80 % de sa
   fenêtre de 5 h et 80 % de sa semaine (20 % lui restent pour travailler), account-a 100 %.
-- **Protection d'account-b** : sur account-b à 80 % de sa fenêtre de 5 h ou de sa semaine, avec des sessions au travail (ou dont des agents
+- **Heures protégées** : les plafonds de 80 % d'account-b et le retour ne valent que de **9 h à 17 h** (ses heures de travail,
+  du lundi au vendredi) ; hors d'elles, account-b se consomme jusqu'à 100 % comme account-a, et seule une coupure fait basculer.
+- **Protection d'account-b** (9 h-17 h) : sur account-b à 80 % de sa fenêtre de 5 h ou de sa semaine, avec des sessions au travail (ou dont des agents
   ou shells de fond tournent : « ↓ to manage » dans la ligne de mode), il bascule directement sur account-a s'il est
   utilisable ; sinon il ferme puis relance chacune sur le même compte, une fois (`Escape` n'arrête pas les agents de
   fond). Elle reçoit plus tard le message « arret ». Adresse
   d'account-b illisible : il garde le dernier profil reconnu comme account-b ; jamais reconnu, aucune bascule autonome.
-- **Retour** : sur account-b, dès qu'account-a redevient utilisable, il y revient.
+- **Retour** (9 h-17 h) : sur account-b, dès qu'account-a redevient utilisable, il y revient.
 - **Coupure** (message « You've hit your 5-hour limit » ou « weekly limit » de moins de 6 h) : l'autre compte
   utilisable → bascule ; sinon il attend le reset de 5 h du compte actif + 1 min, puis tape le message de reprise.
   Coupure de la semaine : bascule seulement ; sans autre compte, rien (jamais reprise sur le même compte), noté.
@@ -31,7 +33,8 @@ Le quoi exact : `~/.claude/SPEC.md` § Veilleur ; le pourquoi : ADR 0016.
   chaque minute.
 - Il tape seulement dans une session **au repos** (invite libre, ni menu ni travail en cours) ; une session qui a fini
   normalement ou attend une réponse de Voky n'est jamais relancée. Une coupure est reprise une seule fois ; sur account-b,
-  coupée ou arrêtée, elle attend qu'account-b repasse sous ses 80 %, donc son reset.
+  coupée ou arrêtée, elle attend qu'account-b repasse sous ses 80 % (son reset) ou 17 h ; une arrêtée se reprend sur le compte
+  actif s'il a du quota, sans bascule.
 - Garde-fous : au plus une bascule autonome par 15 min ; rien pendant une bascule en cours (`bascule.lock`) ; jamais
   SECOURS ; compteur illisible → il ne fait rien et le note.
 - Une bascule demandée par Voky (skill `basculer-compte`) **suspend** les bascules autonomes jusqu'au prochain reset

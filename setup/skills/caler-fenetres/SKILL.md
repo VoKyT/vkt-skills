@@ -34,8 +34,8 @@ rien à corriger.
    (glissement ci-dessus), `echec: …` (lis la raison). Dis-le à Voky avec l'heure de reset de chaque compte.
 2. Caler maintenant, sur ordre de Voky : `/usr/bin/python3 ~/.claude/bin/reprise.py calage` (les deux profils) ou
    `reprise.py calage --profil N` (un seul). Chaque appel consomme un message du compte : ne vise pas un compte
-   protégé proche de ses plafonds (account-b à 80 % de sa fenêtre de 5 h ou de sa semaine, ADR 0016) sans que Voky
-   l'ait dit.
+   protégé proche de ses plafonds (account-b à 80 % de sa fenêtre de 5 h ou de sa semaine, de 9 h à 17 h en semaine, ADR 0016)
+   sans que Voky l'ait dit.
 3. Le minuteur tourne-t-il ? `systemctl --user list-timers claude-calage.timer`. Une heure manquée (WSL éteint)
    n'est pas rattrapée (`Persistent=false`) : le calage suivant reprend la chaîne.
 
