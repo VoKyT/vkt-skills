@@ -1,0 +1,91 @@
+{
+ "_": "Les 10 objets du champ lexical de « calendrier » (skill objets-du-champ-lexical ; 50 mots de JeuxDeMots, choix d'agents neufs, validés par Voky le 2026-12-10, « 48a », « 64a ») : seule source pour les prompts de la page et pour les dessins. 10 au plus pour toute l'application ; un par bloc (`pour` : la clé du bloc), un par fenêtre de l'en-tête, le reste en décor ; une seule forme ; le porte-titre est unique ; pas de visage au décor.",
+ "objets": [
+  {
+   "cle": "calendrier_papier",
+   "mot": "mois",
+   "rang": 2,
+   "role": "bloc",
+   "pour": "calendrier",
+   "porte_titre": false,
+   "en": "a real paper calendar seen straight from the front, each proposal its own way: a spiral binding, rings, a binding strip or a sheet pinned to a board"
+  },
+  {
+   "cle": "trieur",
+   "mot": "organisation",
+   "rang": 22,
+   "role": "bloc",
+   "pour": "reglages",
+   "porte_titre": false,
+   "en": "an accordion file folder in cardboard (a « trieur à soufflets »): a flat cardboard pocket with a rounded flap closed by an elastic band and a button, pleated bellows on its sides and tab labels sticking out at the top"
+  },
+  {
+   "cle": "ephemeride",
+   "mot": "éphéméride",
+   "rang": 10,
+   "role": "bloc",
+   "pour": "titre",
+   "porte_titre": true,
+   "titre_sur_en": "the cardboard header",
+   "en": "a tear-off day calendar block (an éphéméride): a thick pad of daily sheets under a wide cardboard header"
+  },
+  {
+   "cle": "agenda",
+   "mot": "agenda",
+   "rang": 4,
+   "role": "fenetre",
+   "pour": "agendas",
+   "porte_titre": false,
+   "en": "an open bound agenda, flat and wide, its binding in the middle, a ribbon bookmark hanging down"
+  },
+  {
+   "cle": "chevalet",
+   "mot": "planning",
+   "rang": 6,
+   "role": "fenetre",
+   "pour": "propositions",
+   "porte_titre": false,
+   "en": "a planning whiteboard on an easel, with two columns of magnetic cards and a pen tray at the bottom"
+  },
+  {
+   "cle": "soleil",
+   "mot": "jour",
+   "rang": 3,
+   "role": "decor",
+   "porte_titre": false,
+   "en": "a round sun disc with triangular rays, the sun that makes each new day"
+  },
+  {
+   "cle": "semainier",
+   "mot": "semaine",
+   "rang": 5,
+   "role": "decor",
+   "porte_titre": false,
+   "en": "a little chest of seven drawers on small feet (a « semainier »), one drawer for each day, marked L M M J V S D"
+  },
+  {
+   "cle": "tampon",
+   "mot": "date",
+   "rang": 7,
+   "role": "decor",
+   "porte_titre": false,
+   "en": "a date stamp standing on its base, with its round handle and its rolling bands showing « 15 NOV 2026 »"
+  },
+  {
+   "cle": "sablier",
+   "mot": "temps",
+   "rang": 21,
+   "role": "decor",
+   "porte_titre": false,
+   "en": "an hourglass standing, its sand flowing"
+  },
+  {
+   "cle": "feuille",
+   "mot": "novembre",
+   "rang": 17,
+   "role": "decor",
+   "porte_titre": false,
+   "en": "an autumn leaf, like the ones that fall in November"
+  }
+ ]
+}

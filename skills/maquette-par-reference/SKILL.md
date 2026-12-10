@@ -84,6 +84,25 @@ créer nos applications ».
 - **Des cartes de même taille demandent un objet qui en a vraiment autant** (Voky, 2026-12-07 : « il faut vraiment des contextes qui
   permettent de justifier la présence de 4 cases ») : les quatre couleurs d'un jeu de cartes, les pièces d'un puzzle, les alvéoles
   d'une ruche, des briques empilées ; jamais un décor où l'on pose des cartes (valise, tableau de liège : « plus bof »).
+- **Voky place lui-même les blocs dans un éditeur de disposition** quand il sait ce qu'il veut (Voky, 2026-12-10 : « un HTML auquel je
+  puisse modifier […] étirer les zones ») : un artefact où l'en-tête, les panneaux, le titre et les personnages se glissent et s'étirent
+  sur un écran de 1920 × 1080, vrais textes aux tailles d'usage, bord rose quand un texte déborde, disposition enregistrée dans la base
+  de l'artefact (lue par `db_get`) ; modèle : kumo, `maquette/outils/editeur-disposition/`. La disposition se range dans le dépôt
+  (`maquette/dispositions/<page>-bureau.json`), seule source pour les feuilles et le montage.
+  Une application de kumo, de son explication à ses grilles et à ses dessins : skill du projet `nouvelle-application`.
+- **50 px entre deux blocs, et entre un bloc et chaque bord de l'écran, au bureau** (Voky, 2026-12-10 : « il doit avoir un espace entre
+  chaque objet […] les bords de l'écran aussi […] haut, gauche, droite et bas ») : en-tête, panneaux, titre, personnages ; deux
+  personnages aussi à 50 px l'un de l'autre (« 41b »), mesurés sur leur dessin visible. Le téléphone reste à décider.
+- **Le design ressemble à ce dont parle l'application : son champ lexical** (Voky, 2026-12-10 : « si l'application, ça parle de
+  calendrier, alors notre calendrier doit ressembler à un calendrier […] il faut que tout ait un rapport avec le calendrier ») : avant
+  la feuille, 10 objets au plus, dissemblables, tirés des 50 mots les plus associés au sujet : un par bloc, le titre porté par
+  l'objet de son bloc, le décor jusqu'à 10, validés par Voky (skill `objets-du-champ-lexical`) ; le prompt habille chaque bloc de son
+  objet et sème le décor. Laissée sans eux, la feuille
+  habille tout de nuages (5 propositions sur 8, kumo, calendrier) ; seul le calendrier à spirale a plu.
+- **Tout se voit de face**, l'interface surtout : jamais un bloc en diagonale ni en perspective (Voky, 2026-12-10 : « j'aime bien quand
+  on voit les choses de face […] surtout pour des applications comme ça »).
+- **Le titre de la page se pose sur l'objet du champ lexical de son bloc**, pas sur un nuage par défaut, avec une marge intérieure (padding)
+  généreuse entre ses mots et le bord de l'objet (Voky, 2026-12-10 : « il faut pas que le titre il soit trop recroquevillé »).
 - **Une feuille de miniatures cherche la créativité du placement : son prompt ne place rien** (Voky, 2026-12-10 : « quand on cherche
   la créativité, il faut que tu notes de ne pas influencer. Quand on cherche la créativité du placement, généralement c'est dans les
   grilles […] de 4 miniatures ») : aucun « on the left », « on the right », « at the top right » ni ancrage sur un bloc ; seul l'en-tête du
@@ -104,7 +123,10 @@ créer nos applications ».
   ce qu'elles décrivent (kumo, le café : un soleil et des étoiles ajoutés, la caméra reculée ; écart à l'original 46,5
   avec le prompt de page, 15,8 avec le prompt réduit, en `low`). Mesuré sur quatre images, `low` ≤ `medium` ≤ `high` à chaque
   fois (écart moyen : hublot 17,0 / 18,7 / 19,4 sur trois essais ; baleine 14,5 / 14,8 / 15,1 ; glycine 24,5 / 25,5 / 27,1 ;
-  café 46,5 / 68,2 / 70,5), l'effet faible quand le prompt colle à l'image. Une image inventée garde `medium`. Une icône ou un logo garde une feuille de neuf. La règle d'avant, pour mémoire :
+  café 46,5 / 68,2 / 70,5), l'effet faible quand le prompt colle à l'image. Une image inventée garde `medium`. Une icône ou un logo garde une feuille de neuf.
+  **Une page à disposition placée par Voky se propose une case par image, en effort max** (`--page`, 3840 × 2160 ; kumo,
+  2026-12-10 : « ça commence à faire de la merde en grille de 4 cases. On va générer ça en une seule case effort max ») : sur les deux
+  feuilles de quatre du calendrier, aucune des huit n'était choisissable. La règle d'avant, pour mémoire :
 - **Jusqu'au 2026-12-07, une page refaite partait d'une feuille de neuf miniatures, et Voky choisissait sur la feuille** (Voky, « 1b », 2026-11-20 : « On
   fait déjà une planche qui contient plusieurs miniatures et ensuite on la découpe » ; 2026-11-21 : « je veux 9 miniatures, donc une
   grille de 3×3 cases […] tout en ne dépensant qu'une seule image », « 3a ») : un appel peint neuf propositions de la page en grille,

@@ -3,7 +3,9 @@ chaque pose prend la forme la moins servie, une taille de 0,6 à 1,2 fois la sie
 la plus éloignée des formes déjà posées parmi ESSAIS tirées au sort ; jamais hors du ciel libre ni à moins de `ecart` px d'une
 autre forme (par défaut 5 % de la largeur de la page : Voky, 2026-12-10, « que tous les objets aient un petit espace pour être
 visibles »). Avec `hauteur`, chaque forme se pose à une hauteur visible de 0,85 à 1,15 fois cette valeur (la hauteur cible de
-proportions.py, skill respecter-les-proportions) au lieu de TAILLES. S'arrête quand la part de la page encore en ciel visible
+proportions.py, skill respecter-les-proportions) au lieu de TAILLES. Avec `une_fois` (--une-fois ; skill objets-du-champ-lexical :
+une seule forme par objet de décor), chaque forme se pose une seule fois, dans l'ordre, à `ecart` px au moins des autres poses et des
+blocs (le hors-libres), sans miroir ni cible ; une forme sans place se dit sur stderr et se saute. Sinon, s'arrête quand la part de la page encore en ciel visible
 descend à la cible, ou faute de place (message sur stderr). Même graine, même semis.
 
   ciel    masque du ciel visible : le ciel de mesurer-ciel.py (maquette-par-reference) sur une capture de l'artboard sans les
@@ -12,7 +14,7 @@ descend à la cible, ou faute de place (message sur stderr). Même graine, même
           qui bouge reste dégagé). Une page à 28 % de ciel visible n'a que 16 % de ciel libre : la cible ne se compare pas à lui.
 
 Usage (uv run -q --with Pillow --with numpy --with scipy python semer.py …) :
-  semer.py --capture <capture.png> --formes <a.png> <b.png> <c.png> [--cible 0.25] [--graine 1] [--marge 24] [--ecart <px>] [--hauteur <px>] > poses.json
+  semer.py --capture <capture.png> --formes <a.png> <b.png> <c.png> [--cible 0.25] [--graine 1] [--marge 24] [--ecart <px>] [--hauteur <px>] [--une-fois] > poses.json
   semer.py --libres <libres.png> [--ciel <ciel.png>] --formes …          (masques déjà faits ; ciel = libres par défaut)
 Chaque pose : {"forme": i, "x": …, "y": …, "largeur": …, "miroir": …} (px de la page, coin haut gauche ; hauteur à l'échelle).
 """
@@ -73,14 +75,16 @@ def _placer(interdit, e, loin, rng):
     return int(ys[j]), int(xs[j])
 
 
-def semer(libres, formes, cible=CIBLE, graine=1, marge=MARGE, ciel=None, ecart=None, hauteur=None):
-    """Liste des poses (voir le module) ; `hauteur` : hauteur visible visée en px (HAUTEURS autour), sinon TAILLES ; [] et un
-    message sur stderr si le ciel visible (`ciel`, `libres` par défaut) est déjà sous la cible ou s'il n'y a aucune place."""
+def semer(libres, formes, cible=CIBLE, graine=1, marge=MARGE, ciel=None, ecart=None, hauteur=None, une_fois=False):
+    """Liste des poses (voir le module) ; `hauteur` : hauteur visible visée en px (HAUTEURS autour), sinon TAILLES ; `une_fois` :
+    chaque forme une fois (voir le module) ; [] et un message sur stderr si le ciel visible (`ciel`, `libres` par défaut) est déjà
+    sous la cible ou s'il n'y a aucune place."""
     libres = np.asarray(libres, bool); ciel = libres if ciel is None else np.asarray(ciel, bool); rng = np.random.default_rng(graine)
     ecart = round(ECART * libres.shape[1]) if ecart is None else ecart
     if hauteur is None: bornes = [TAILLES] * len(formes)                                # en fois la largeur de chaque forme
     else: bornes = [tuple(hauteur * k / PROPORTIONS.hauteur_visible(f, f.width) for k in HAUTEURS) for f in formes]
     occupe = np.zeros_like(libres); interdit = ~libres; usages = [0] * len(formes); poses = []
+    if une_fois: return _une_fois(libres, formes, bornes, ecart, rng)
     part = float(ciel.mean())
     if part <= cible:
         print(f'semer : ciel visible {part * 100:.1f} %, déjà sous la cible ({cible * 100:.0f} %) : rien à semer', file=sys.stderr)
@@ -108,6 +112,23 @@ def semer(libres, formes, cible=CIBLE, graine=1, marge=MARGE, ciel=None, ecart=N
     return poses
 
 
+def _une_fois(libres, formes, bornes, ecart, rng):
+    """Chaque forme posée une fois, dans l'ordre, à `ecart` px au moins des blocs (hors-libres) et des poses précédentes."""
+    occupe = np.zeros_like(libres); interdit = nd.distance_transform_edt(libres) < ecart; poses = []
+    for i, f in enumerate(formes):
+        loin = nd.distance_transform_edt(~occupe) if occupe.any() else None; yx = None
+        for k in (rng.uniform(*bornes[i]), bornes[i][0]):                                     # sa taille tirée, puis la plus petite
+            e = empreinte(f, max(1, round(f.width * k)), False); yx = _placer(interdit, e, loin, rng)
+            if yx: break
+        if not yx:
+            print(f'semer : forme {i} sans place à {ecart} px des blocs et des autres, sautée', file=sys.stderr); continue
+        (y, x), (h, w) = yx, e.shape
+        occupe[y:y + h, x:x + w] |= e; interdit |= nd.distance_transform_edt(~occupe) < ecart
+        poses.append({'forme': i, 'x': x, 'y': y, 'largeur': w, 'miroir': False})
+    print(f'semer : {len(poses)} formes sur {len(formes)}, une fois chacune', file=sys.stderr)
+    return poses
+
+
 def _option(args, nom, defaut, conv):
     if nom not in args: return defaut
     k = args.index(nom); v = args[k + 1]; del args[k:k + 2]; return conv(v)
@@ -116,7 +137,7 @@ def _option(args, nom, defaut, conv):
 def main(argv):
     # registre des pics de mémoire (creneau/inscrire.py) : réserve sa mémoire, se mesure
     sys.path.append(str(pathlib.Path(__file__).resolve().parents[3])); from creneau.inscrire import inscrire; inscrire((0,))
-    args = list(argv); marge = _option(args, '--marge', MARGE, int); ecart = _option(args, '--ecart', None, int)
+    args = list(argv); une_fois = '--une-fois' in args; args = [a for a in args if a != '--une-fois']; marge = _option(args, '--marge', MARGE, int); ecart = _option(args, '--ecart', None, int)
     if '--formes' not in args or not ({'--capture', '--libres'} & set(args)): sys.exit(__doc__)
     cible = _option(args, '--cible', CIBLE, float); graine = _option(args, '--graine', 1, int); hauteur = _option(args, '--hauteur', None, float)
     masque = lambda p: np.asarray(Image.open(p).convert('L')) > 127
@@ -124,7 +145,7 @@ def main(argv):
     if capture: ciel = masque_ciel(Image.open(capture)); libres = libres_depuis(Image.open(capture), marge)
     else: libres = masque(_option(args, '--libres', None, str)); ciel = _option(args, '--ciel', None, masque)
     k = args.index('--formes'); formes = [Image.open(p) for p in args[k + 1:]]
-    print(json.dumps(semer(libres, formes, cible, graine, marge, ciel, ecart, hauteur), indent=1))
+    print(json.dumps(semer(libres, formes, cible, graine, marge, ciel, ecart, hauteur, une_fois), indent=1))
 
 
 if __name__ == '__main__':

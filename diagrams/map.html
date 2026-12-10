@@ -4,10 +4,11 @@
 <body><div id="stage"></div>
 <script src="common.js"></script>
 <script>
-const W = 900, H = 868;
+const W = 900, H = 914;
 
 const PAGES = [
   ['fouiller-le-contexte', 'A context file before any prompt'],
+  ['objets-du-champ-lexical', 'Ten objects from the subject\'s words'],
   ['maquette-par-reference', 'Reference image to an overlaying page'],
   ['isoler-par-redessin', 'Each element redrawn alone, transparent'],
   ['composer-le-fond', 'Background built layer by layer'],
@@ -55,7 +56,7 @@ function family(x, y, w, h, title, n, kind) {
 }
 
 setup(W, H, [{ tween: 1, hold: 1000 }], () => {
-  header('21 skills in three families', 'The page skills install as a plugin. The other six run on my machine: read them, adapt them.');
+  header('22 skills in three families', 'The page skills install as a plugin. The other six run on my machine: read them, adapt them.');
 
   // Key: every sign shown with its meaning.
   const ky = 108;
@@ -65,18 +66,18 @@ setup(W, H, [{ tween: 1, hold: 1000 }], () => {
 
   // Family 1
   const fy = 132;
-  family(24, fy, 852, 452, 'Pages from a reference image', 15, 'plugin');
+  family(24, fy, 852, 498, 'Pages from a reference image', 16, 'plugin');
   PAGES.forEach(([n, gl], i) => {
-    const col = Math.floor(i / 6), row = i % 6;
+    const col = Math.floor(i / 7), row = i % 7;
     entry('plugin', 44 + col * 420, fy + 74 + row * 46, n, gl);
   });
-  const ry = fy + 74 + 6 * 46 - 4;
+  const ry = fy + 74 + 7 * 46 - 4;
   el('line', { x1: 44, y1: ry, x2: 856, y2: ry, stroke: C.faint, 'stroke-width': 1.5 });
   txt(44, ry + 26, 'Retired, kept as fallback', { size: 13, weight: 700, fill: C.muted });
   RETIRED.forEach(([n, gl], i) => entry('retired', 44 + i * 276, ry + 60, n, gl));
 
   // Families 2 and 3
-  const by = 604;
+  const by = 650;
   family(24, by, 470, 242, 'Remote Control sessions', 4, 'read');
   RC.forEach(([n, gl], i) => entry('read', 44, by + 70 + i * 44, n, gl));
   family(512, by, 364, 242, 'Extensions per project', 2, 'read');

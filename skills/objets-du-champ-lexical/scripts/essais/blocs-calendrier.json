@@ -1,0 +1,77 @@
+{
+ "_": "Blocs et fenêtres de Notre calendrier mimi (séance de questions, PROMPT-20261210-002) : seule source des textes anglais du prompt des grilles (histoire, monde, variantes, tailles d'usage 24, 16, 13 et 10 px) et des blocs de l'éditeur de disposition. Les {…} de contenu_en se remplacent depuis maquette/exemples.json et prompts.py ; l'en-tête, commun à toutes les applications, n'y est pas. apercu : le HTML du bloc dans l'éditeur, ou « mois_exemples » (le mois tiré de exemples.json).",
+ "application": {
+  "titre_page": "Notre calendrier mimi",
+  "terme": "calendrier",
+  "histoire_en": "This is the page « Notre calendrier mimi » of kumo, the private little world of a couple, Bubu and Momo, on a desktop screen: where the two of them see both their calendars in one shared month and find moments to do things together, their sport sessions and their free time, in their kawaii world of the calendar.",
+  "sujet_en": "their shared calendar: its days, its dates, its weeks and the time the two of them share",
+  "ou_vit_en": "at the edges of the page and below the blocks, never under a text and never inside the month",
+  "differences_en": "a different arrangement of the blocks, a different way to show the month, a different decor",
+  "monde_en": "the calendar",
+  "variantes_en": "a different frame for the month and for « Trouver un moment », a different way to show the days and the events, a different look for the title, a different decor",
+  "tailles_en": {
+   "24": "the titles « Trouver un moment » and « {mois} »",
+   "16": "the values of the settings, the fields, and the buttons",
+   "13": "the names of the settings, the names of the days, the day numbers and « Plus de réglages »",
+   "10": "the time and the title of each event"
+  }
+ },
+ "blocs": [
+  {
+   "cle": "reglages",
+   "nom": "Trouver un moment",
+   "nom_en": "« Trouver un moment »",
+   "titre": false,
+   "contenu_en": "- « Trouver un moment », with its tabs « Sport », « Créneaux libres » and « + », the tab « Sport » open with its settings and their values: {reglages}; the link « Plus de réglages »; the result « {resultat_sport} » and the button « Tout ajouter à nos agendas »;",
+   "apercu": "<div class=\"bloc reglages\"><h3>Trouver un moment</h3><div class=\"onglets\"><span>Sport</span><span>Créneaux libres</span><span>+</span></div><div class=\"ligne\"><small>Durée de la séance</small><span>1 h 30</span></div><div class=\"ligne\"><small>Horaires de la salle</small><span>7 h à 22 h</span></div><div class=\"ligne\"><small>Trajet</small><span>15 min</span></div><div class=\"ligne\"><small>Rythme</small><span>Semaine A : lundi et vendredi · Semaine B : mercredi</span></div><div class=\"ligne\"><small>Écart minimum</small><span>4 jours</span></div><div class=\"ligne\"><small>Période</small><span>30 jours</span></div><div class=\"lien\">Plus de réglages</div><div class=\"res\">✓ 6 séances proposées</div><div class=\"bouton\" style=\"text-align:center;align-self:center\">Tout ajouter à nos agendas</div></div>"
+  },
+  {
+   "cle": "calendrier",
+   "nom": "Le mois",
+   "nom_en": "The month",
+   "titre": false,
+   "contenu_en": "- our shared calendar for the whole month « {mois} », the days of the week from « lun. » to « dim. » across its top, with « Aujourd'hui » and a previous and a next button; today, « {aujourdhui} », is marked; in the days, these events with their real titles, each with a small round mark of its owner: {evenements}; next to the month's title, a small round « i » button, which opens the key of the marks; no key is shown on the page;",
+   "apercu": "mois_exemples"
+  },
+  {
+   "cle": "titre",
+   "nom": "Le titre de la page",
+   "nom_en": "The page title",
+   "titre": true,
+   "contenu_en": "- the page title « Notre calendrier mimi », a font size of 48 px;",
+   "apercu": "<div class=\"titre\">{titre_page}</div>"
+  }
+ ],
+ "fenetres": [
+  {
+   "cle": "agendas",
+   "nom": "Nos agendas",
+   "ouvre_depuis": "entete"
+  },
+  {
+   "cle": "propositions",
+   "nom": "Propositions à valider",
+   "ouvre_depuis": "entete"
+  },
+  {
+   "cle": "legende",
+   "nom": "Légende des marques",
+   "ouvre_depuis": "calendrier"
+  },
+  {
+   "cle": "evenement",
+   "nom": "Un événement",
+   "ouvre_depuis": "calendrier"
+  },
+  {
+   "cle": "nouveau_planning",
+   "nom": "Nouveau planning",
+   "ouvre_depuis": "calendrier"
+  },
+  {
+   "cle": "plus_de_reglages",
+   "nom": "Plus de réglages",
+   "ouvre_depuis": "reglages"
+  }
+ ]
+}

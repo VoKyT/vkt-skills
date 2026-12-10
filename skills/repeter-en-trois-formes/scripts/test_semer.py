@@ -140,3 +140,23 @@ def test_hauteur_visible_tiree_autour_de_la_hauteur_donnee():
     for p in poses:
         e = semer.empreinte(formes[p['forme']], p['largeur'], p['miroir']); visible = np.nonzero(e.any(axis=1))[0]
         assert 0.85 * 40 - 1 <= visible[-1] - visible[0] + 1 <= 1.15 * 40 + 1
+
+
+def test_semer_une_fois(tmp_path):
+    """--une-fois (skill nouvelle-application : une seule forme par objet de décor) : chaque forme posée une fois, à --ecart px au moins
+    des autres poses et des blocs, quelle que soit la cible."""
+    cinq = [forme(60, 30), forme(50, 40, 10), forme(80, 24), forme(40, 40), forme(70, 35, 15)]
+    lib = libres_page(400, 1000); bloc = ~lib
+    poses = semer.semer(lib, cinq, 0.99, 1, ecart=50, une_fois=True)
+    assert sorted(p['forme'] for p in poses) == [0, 1, 2, 3, 4]
+    masques = []
+    for p in poses:
+        m = np.zeros(lib.shape, bool); e = semer.empreinte(cinq[p['forme']], p['largeur'], p['miroir']); h, w = e.shape
+        m[p['y']:p['y'] + h, p['x']:p['x'] + w] = e; masques.append(m)
+        assert nd.distance_transform_edt(~bloc)[m].min() >= 50                                     # loin du bloc
+    assert _plus_petit_ecart(masques) >= 50
+    Image.fromarray(lib).save(tmp_path / 'libres.png')
+    for i, f in enumerate(cinq): f.save(tmp_path / f'{i}.png')
+    r = subprocess.run([sys.executable, str(SCRIPT), '--libres', str(tmp_path / 'libres.png'), '--une-fois', '--ecart', '50',
+                        '--formes', *[str(tmp_path / f'{i}.png') for i in range(5)]], capture_output=True, text=True)
+    assert r.returncode == 0 and sorted(p['forme'] for p in json.loads(r.stdout)) == [0, 1, 2, 3, 4], r.stderr

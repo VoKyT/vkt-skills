@@ -9,11 +9,11 @@ claude plugin install vkt-skills@vkt-skills
 
 Each skill is then called `/vkt-skills:<name>`, and Claude also loads it by itself when your request matches its description. The skills are written in French, my working language. Claude reads them the same whatever language you talk to it in.
 
-Installed, the plugin adds about 1,800 tokens to every session: the descriptions of its 15 skills (`claude plugin details vkt-skills@vkt-skills`). A skill's full text loads only when it runs.
+Installed, the plugin adds about 1,900 tokens to every session: the descriptions of its 16 skills (`claude plugin details vkt-skills@vkt-skills`). A skill's full text loads only when it runs.
 
 ## The map
 
-<img src="assets/map.png" alt="The 21 skills in three families: pages from a reference image, Remote Control sessions, extensions per project" width="900">
+<img src="assets/map.png" alt="The 22 skills in three families: pages from a reference image, Remote Control sessions, extensions per project" width="900">
 
 Fifteen skills make pages and ship in the plugin. Six more run my own machine: my phone sessions and the skills each project loads. They are here to read, not to install.
 
@@ -65,6 +65,7 @@ The dots say what a run costs in tokens: ●○○ little more than a normal exc
 | --- | --- | --- | --- |
 | `maquette-par-reference` | Rebuilds a reference picture as a desktop and mobile page until the screenshots overlay it. The method every other skill here plugs into. | ●●○ | yes |
 | `fouiller-le-contexte` | Writes the context file a prompt starts from. A prompt without context gets a generic picture. | ●○○ | no |
+| `objets-du-champ-lexical` | Picks the objects that dress an app from the lexical field of its subject (the 50 most associated words): one per block, decor up to ten in all, checked by script. An app looks like what it is about, never default clouds. | ●●○ | no |
 | `isoler-par-redessin` | Turns one element of a page into its own transparent image by having it redrawn alone. Clean edges without masks. | ●●○ | yes |
 | `composer-le-fond` | Rebuilds a page background in layers: CSS sky, sown objects, redrawn ground, then decor, title and interface. | ●●○ | yes |
 | `repeter-en-trois-formes` | Replaces objects a generator repeats (clouds, stars) with three hand-picked shapes sown by script. Variety without regenerating the page. | ●○○ | yes |
