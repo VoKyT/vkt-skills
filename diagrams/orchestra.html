@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>orchestra</title>
+<style>html,body{margin:0;background:#FBF8F3}</style></head>
+<body><div id="stage"></div>
+<script src="common.js"></script>
+<script>
+const W = 900, H = 640;
+const CHAIN = ['mockup', 'isolate', 'background', 'GIFs', 'assembly'];
+const AGENTS = [['Agent A', 'home page'], ['Agent B', 'about page'], ['Agent C', 'contact page']];
+const SPEED = [1.0, 0.8, 0.6];   // share of the chain done when the work stage ends
+
+const stages = [
+  { tween: 1, hold: 1300 },  // 0 master
+  { tween: 3, hold: 1100 },  // 1 one agent per page
+  { tween: 6, hold: 900 },   // 2 agents work
+  { tween: 1, hold: 1300 },  // 3 A delivered, checked
+  { tween: 2, hold: 1500 },  // 4 B delivered, defect found
+  { tween: 3, hold: 1300 },  // 5 defect sent back to B
+  { tween: 3, hold: 1300 },  // 6 B fixed, C delivered, both checked
+  { tween: 1, hold: 1400 },  // 7 verifier-montage
+  { tween: 2, hold: 2600 },  // 8 applied, committed, relayed
+];
+
+const LX = 60, LW = 508, LY = 214, LH = 86, LG = 14;
+const KX = 600, KW = 276;
+
+function laneY(k) { return LY + k * (LH + LG); }
+
+setup(W, H, stages, (P, s) => {
+  header('Several pages at once', 'orchestrer-pages: the main session is the master; one agent per page, each in its own worktree.');
+
+  // Master
+  const mx = 230, my = 96, mw = 440, mh = 76;
+  box(mx, my, mw, mh, { r: 12, fill: C.orangeSoft, stroke: C.orange, sw: 2 });
+  txt(mx + 20, my + 28, 'Main session: the master', { size: 16, weight: 700 });
+  txt(mx + 20, my + 50, 'loads every agent\'s skills, keeps the shared files,', { size: 13, fill: C.ink });
+  txt(mx + 20, my + 67, 'commits, and talks to Voky', { size: 13, fill: C.ink });
+
+  // progress of each agent's chain
+  const work = ease(P(2));
+  const prog = SPEED.map((sp) => work * sp);
+  if (s >= 4) prog[1] = 1;
+  if (s >= 6) prog[2] = Math.max(prog[2], 0.6 + 0.4 * P(6));
+
+  // status at the master's check: null, 'ok', 'bad'
+  const status = [null, null, null];
+  if (s >= 3) status[0] = 'ok';
+  if (s >= 4 && s < 6) status[1] = P(4) >= 1 || s > 4 ? 'bad' : null;
+  if (s >= 6) { status[1] = 'ok'; status[2] = P(6) >= 1 || s > 6 ? 'ok' : null; }
+
+  AGENTS.forEach(([name, page], k) => {
+    const shown = s > 1 ? 1 : s === 1 ? clamp(P(1) * 3 - k) : 0;
+    if (shown <= 0) return;
+    const y = laneY(k);
+    const lg = g({ opacity: shown });
+    el('path', { d: `M${mx},${my + mh / 2} L36,${my + mh / 2} L36,${y + LH / 2}`, fill: 'none', stroke: C.orange, 'stroke-width': 1.8 }, lg);
+    arrow(36, y + LH / 2, LX - 2, y + LH / 2, { color: C.orange, sw: 1.8 }, lg);
+    const fixing = k === 1 && s === 5;
+    box(LX, y, LW, LH, { r: 12, fill: C.card, stroke: fixing ? C.red : C.line, sw: fixing ? 2.2 : 1.5 }, lg);
+    txt(LX + 18, y + 26, `${name}`, { size: 15, weight: 700 }, lg);
+    txt(LX + 92, y + 26, `${page}, own worktree`, { size: 13, fill: C.muted }, lg);
+    // the chain
+    const cw = 90, cg = 6;
+    CHAIN.forEach((c, j) => {
+      const x = LX + 18 + j * (cw + cg), cy = y + 46;
+      const fill = clamp(prog[k] * CHAIN.length - j);
+      el('rect', { x, y: cy, width: cw, height: 26, rx: 6, fill: C.faint }, lg);
+      if (fill > 0) el('rect', { x, y: cy, width: cw * fill, height: 26, rx: 6, fill: C.blueSoft }, lg);
+      txt(x + cw / 2, cy + 18, c, { size: 13, weight: 600, anchor: 'middle', fill: fill >= 1 ? C.blue : C.muted }, lg);
+    });
+    if (fixing) pill(LX + LW - 74, y + 24, 'fixing', { size: 13, fill: C.redSoft, color: C.red, w: 70 }, lg);
+  });
+
+  // Master's check column
+  if (s >= 3) {
+    box(KX, LY - 2, KW, 3 * LH + 2 * LG + 4, { r: 12, fill: C.card, stroke: C.orange, sw: 1.8 });
+    txt(KX + 18, LY + 22, 'The master checks each delivery', { size: 14, weight: 700 });
+    txt(KX + 18, LY + 41, 're-runs the checks, looks at captures', { size: 13, fill: C.muted });
+    AGENTS.forEach(([name], k) => {
+      const y = laneY(k) + 58 + (k === 0 ? 14 : 0);
+      const st = status[k];
+      if (!st) return;
+      arrow(LX + LW + 4, laneY(k) + LH / 2 + 6, KX + 14, y - 5, { color: st === 'bad' ? C.red : C.green, sw: 1.6, head: 7 });
+      if (st === 'ok') { check(KX + 30, y - 5, 10); txt(KX + 48, y, `${name}: 0 defects`, { size: 13.5, weight: 600, fill: C.green }); }
+      else { cross(KX + 30, y - 5, 10); txt(KX + 48, y, `${name}: character cut`, { size: 13.5, weight: 600, fill: C.red }); }
+    });
+  }
+
+  // Defect sent back to the same agent
+  if (s === 5) {
+    const y = laneY(1);
+    const a = g({ opacity: Math.min(1, P(5) * 2) });
+    arrow(KX - 2, y + 22, LX + LW + 6, y + 22, { color: C.red, sw: 2.4 }, a);
+    txt(KX + 48, y + 78, 'sent back by SendMessage,', { size: 13, weight: 600, fill: C.red }, a);
+    txt(KX + 48, y + 95, 'with its zoom, to the same agent', { size: 13, weight: 600, fill: C.red }, a);
+  }
+
+  // Bottom: verifier-montage, apply, relay
+  const by = 548;
+  const BX = 24;
+  if (s >= 7) {
+    const a = g({ opacity: s === 7 ? P(7) : 1 });
+    box(BX, by, 268, 64, { r: 12, fill: C.greenSoft, stroke: C.green, sw: 1.8 }, a);
+    txt(BX + 16, by + 26, 'verifier-montage, every page', { size: 14, weight: 700 }, a);
+    txt(BX + 16, by + 46, 'French and English: 0 defects', { size: 13, fill: C.green, weight: 600 }, a);
+  }
+  if (s >= 8) {
+    const p = P(8);
+    const a1 = g({ opacity: Math.min(1, p * 2) });
+    arrow(BX + 274, by + 32, BX + 300, by + 32, { color: C.muted }, a1);
+    box(BX + 306, by, 268, 64, { r: 12, fill: C.card }, a1);
+    txt(BX + 322, by + 26, 'Patches applied', { size: 14, weight: 700 }, a1);
+    txt(BX + 322, by + 46, 'one commit per task', { size: 13, fill: C.muted }, a1);
+    const a2 = g({ opacity: clamp(p * 2 - 1) });
+    arrow(BX + 580, by + 32, BX + 606, by + 32, { color: C.muted }, a2);
+    box(BX + 612, by, 240, 64, { r: 12, fill: C.orangeSoft, stroke: C.orange, sw: 1.8 }, a2);
+    txt(BX + 628, by + 26, 'Batch shown to Voky', { size: 14, weight: 700 }, a2);
+    txt(BX + 628, by + 46, 'he chooses, the master relays', { size: 13, fill: C.ink }, a2);
+  }
+});
+</script></body></html>

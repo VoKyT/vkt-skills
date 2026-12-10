@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>map</title>
+<style>html,body{margin:0;background:#FBF8F3}</style></head>
+<body><div id="stage"></div>
+<script src="common.js"></script>
+<script>
+const W = 900, H = 868;
+
+const PAGES = [
+  ['fouiller-le-contexte', 'A context file before any prompt'],
+  ['maquette-par-reference', 'Reference image to an overlaying page'],
+  ['isoler-par-redessin', 'Each element redrawn alone, transparent'],
+  ['composer-le-fond', 'Background built layer by layer'],
+  ['repeter-en-trois-formes', 'Three shapes, mirrored, sown by script'],
+  ['etirer-en-tranches', 'Painted shape stretched to its text'],
+  ['respecter-les-proportions', 'Decor at real height, checked'],
+  ['animer-en-gif', 'Isolated elements animated as GIFs'],
+  ['verifier-montage', 'Page checked until zero defects'],
+  ['orchestrer-pages', 'One agent per page, master checks'],
+  ['redecrire-un-ecran', 'Remove blocks by redescribing the screen'],
+  ['enquete-profil-metier', 'Job market survey to profile page copy'],
+];
+const RETIRED = [
+  ['decor-en-calques', 'Decor cut into layers by computation'],
+  ['repeindre-le-fond', 'Background repainted under a mask'],
+  ['verifier-decoupe', 'Layer cut checked, no stray pixels'],
+];
+const RC = [
+  ['creer-session-rc', 'Named phone session that survives restarts'],
+  ['relancer-apres-limite', 'Watcher resumes sessions after a limit'],
+  ['basculer-compte', 'All sessions moved to the other account'],
+  ['caler-fenetres', '5-hour windows reset at fixed hours'],
+];
+const EXT = [
+  ['piocher-extensions', 'Add what a project needs'],
+  ['elaguer-extensions', 'Remove what it does not need'],
+];
+
+function sign(kind, cx, cy) {
+  if (kind === 'plugin') el('circle', { cx, cy, r: 7, fill: C.orange });
+  else if (kind === 'retired') el('circle', { cx, cy, r: 7, fill: C.orange, opacity: 0.38 });
+  else el('circle', { cx, cy, r: 6.5, fill: C.bg, stroke: C.blue, 'stroke-width': 2.2, 'stroke-dasharray': '3 2.2' });
+}
+
+function entry(kind, x, y, name, gloss) {
+  sign(kind, x + 8, y - 5);
+  txt(x + 24, y, name, { size: 14.5, weight: 700, fill: kind === 'retired' ? C.muted : C.ink });
+  txt(x + 24, y + 19, gloss, { size: 13, fill: C.muted });
+}
+
+function family(x, y, w, h, title, n, kind) {
+  box(x, y, w, h, { r: 14, fill: C.card, stroke: kind === 'read' ? C.blue : C.line, dash: kind === 'read' ? '7 5' : undefined, sw: 1.6 });
+  txt(x + 20, y + 32, title, { size: 17, weight: 700 });
+  txt(x + w - 20, y + 32, `${n} skills`, { size: 13, fill: C.muted, anchor: 'end', weight: 600 });
+}
+
+setup(W, H, [{ tween: 1, hold: 1000 }], () => {
+  header('21 skills in three families', 'The page skills install as a plugin. The other six run on my machine: read them, adapt them.');
+
+  // Key: every sign shown with its meaning.
+  const ky = 108;
+  sign('plugin', 40, ky - 5); txt(54, ky, 'in the plugin', { size: 13.5, weight: 600 });
+  sign('retired', 200, ky - 5); txt(214, ky, 'in the plugin, retired, kept as fallback', { size: 13.5, weight: 600 });
+  sign('read', 520, ky - 5); txt(534, ky, 'to read: tied to my machine', { size: 13.5, weight: 600 });
+
+  // Family 1
+  const fy = 132;
+  family(24, fy, 852, 452, 'Pages from a reference image', 15, 'plugin');
+  PAGES.forEach(([n, gl], i) => {
+    const col = Math.floor(i / 6), row = i % 6;
+    entry('plugin', 44 + col * 420, fy + 74 + row * 46, n, gl);
+  });
+  const ry = fy + 74 + 6 * 46 - 4;
+  el('line', { x1: 44, y1: ry, x2: 856, y2: ry, stroke: C.faint, 'stroke-width': 1.5 });
+  txt(44, ry + 26, 'Retired, kept as fallback', { size: 13, weight: 700, fill: C.muted });
+  RETIRED.forEach(([n, gl], i) => entry('retired', 44 + i * 276, ry + 60, n, gl));
+
+  // Families 2 and 3
+  const by = 604;
+  family(24, by, 470, 242, 'Remote Control sessions', 4, 'read');
+  RC.forEach(([n, gl], i) => entry('read', 44, by + 70 + i * 44, n, gl));
+  family(512, by, 364, 242, 'Extensions per project', 2, 'read');
+  EXT.forEach(([n, gl], i) => entry('read', 532, by + 70 + i * 46, n, gl));
+  txt(532, by + 186, 'A session loads a shared base\nplus its project\'s selection.', { size: 13, fill: C.muted, italic: true });
+});
+</script></body></html>

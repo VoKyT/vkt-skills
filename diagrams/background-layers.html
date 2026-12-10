@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>background-layers</title>
+<style>html,body{margin:0;background:#FBF8F3}</style></head>
+<body><div id="stage"></div>
+<script src="common.js"></script>
+<script>
+const W = 900, H = 700;
+const PW = 300, PH = 190;          // the page, flat
+const SPREAD = 56;                 // height between two open layers
+const ISO = [0.80, 0.30, -0.62, 0.30];   // x axis, y axis of the tilted page
+const OX = 200, OY = 652;          // origin (top-left corner of layer 0, tilted)
+
+// Order from composer-le-fond, back to front.
+const LAYERS = [
+  ['0  Sky', 'one CSS colour, no image', (p) => { el('rect', { x: 0, y: 0, width: PW, height: PH, fill: C.sky }, p); }],
+  ['1  Repeated objects', 'three cloud shapes, mirrored, resized', (p) => {
+    cloudShape(40, 30, 11, 0, {}, p); cloudShape(255, 28, 9, 1, { mirror: true }, p);
+    cloudShape(150, 92, 7, 2, {}, p); cloudShape(60, 96, 7, 1, {}, p); cloudShape(262, 92, 8, 0, { mirror: true }, p);
+  }],
+  ['2  Ground band', 'redrawn whole by the image API', (p) => {
+    el('path', { d: `M0,128 Q90,104 180,128 T300,120 L300,${PH} L0,${PH} Z`, fill: C.hill, stroke: C.ink, 'stroke-width': 1.4 }, p);
+    el('rect', { x: 0, y: 150, width: PW, height: 40, fill: C.grass }, p);
+  }],
+  ['3  Decor', 'at real height against the characters', (p) => {
+    tree(44, 150, 84, {}, p); bush(258, 152, 20, {}, p); bush(118, 156, 16, {}, p);
+  }],
+  ['4  Title shape', 'left cap + repeated loop + right cap', (p) => {
+    titleShape(150, 46, 170, 34, null, { slices: !FLAT, sw: 1.5 }, p);
+  }],
+  ['5  Title', 'real text, any length', (p) => {
+    txt(150, 54, 'Hello, world', { size: 20, weight: 800, anchor: 'middle', fill: '#C2552A' }, p).dataset.overlapOk = '1';
+  }],
+  ['6  Characters', 'isolated elements, in front', (p) => {
+    mascot(96, 168, 50, {}, p); mascot(138, 170, 38, {}, p);
+  }],
+  ['7  Interface', 'HTML on top', (p) => {
+    el('rect', { x: 110, y: 78, width: 80, height: 22, rx: 11, fill: C.orange }, p);
+    txt(150, 93, 'Start', { size: 13, weight: 700, anchor: 'middle', fill: '#fff' }, p).dataset.overlapOk = '1';
+    [0, 1, 2].forEach((k) => el('rect', { x: 206 + k * 28, y: 8, width: 22, height: 6, rx: 3, fill: C.ink, opacity: 0.55 }, p));
+  }],
+];
+const N = LAYERS.length;
+let FLAT = false;
+
+const stages = [{ tween: 1, hold: 1300 }];
+for (let k = 0; k < N - 1; k++) stages.push({ tween: 3, hold: 1050 });
+stages.push({ tween: 1, hold: 1300 });   // last label
+stages.push({ tween: 4, hold: 300 });    // close
+stages.push({ tween: 5, hold: 200 });    // turn flat
+stages.push({ tween: 1, hold: 2600 });   // finished page
+const S_CLOSE = N + 1, S_FLAT = N + 2, S_DONE = N + 3;
+
+setup(W, H, stages, (P, s) => {
+  header('A page background, composed in layers', 'composer-le-fond: each layer is placed by us, never repainted under a mask.');
+
+  // open amount o (0..N-1), flatness f (0 tilted, 1 flat)
+  let o = 0;
+  for (let k = 0; k < N - 1; k++) o += ease(P(k + 1));
+  if (s >= S_CLOSE) o = (N - 1) * (1 - ease(P(S_CLOSE)));
+  const f = ease(P(S_FLAT));
+  FLAT = f > 0.5;
+  const labelsOn = s < S_CLOSE ? 1 : 0;
+
+  const FS = 1.7, FX = W / 2 - (PW * FS) / 2, FY = 170;
+  const M = [lerp(ISO[0], FS, f), lerp(ISO[1], 0, f), lerp(ISO[2], 0, f), lerp(ISO[3], FS, f)];
+
+  for (let k = 0; k < N; k++) {
+    const z = SPREAD * Math.min(k, o);
+    const ex = lerp(OX, FX, f), ey = lerp(OY - z - 150, FY, f) ;
+    const grp = g({ transform: `matrix(${M.join(',')},${ex},${ey})` });
+    const clip = clipTo(0, 0, PW, PH, 4, grp);
+    LAYERS[k][2](clip);
+    // glass outline of every layer while the stack is tilted
+    el('rect', { x: 0, y: 0, width: PW, height: PH, rx: 4, fill: k === 0 ? 'none' : '#fff', 'fill-opacity': 0.12 * (1 - f), stroke: C.ink, 'stroke-opacity': k === 0 ? 0.9 : 0.35 * (1 - f), 'stroke-width': 1.4, 'stroke-dasharray': k === 0 ? undefined : '5 4' }, grp);
+
+    // label: shown once the layer is open (layer k opens when o passes k, last one at its own stage)
+    const shown = k < N - 1 ? clamp(o - k) : P(N);
+    const a = Math.min(shown, labelsOn);
+    if (a > 0.05) {
+      const rx = ex + PW * M[0], ry = ey + PW * M[1];   // right corner of the layer
+      const ly = 150 + (N - 1 - k) * 60;
+      const lg = g({ opacity: a });
+      el('path', { d: `M${rx + 4},${ry} L${598},${ly - 5}`, stroke: C.muted, 'stroke-width': 1.2, fill: 'none', 'stroke-dasharray': '2 3' }, lg);
+      el('circle', { cx: rx + 2, cy: ry, r: 3, fill: C.muted }, lg);
+      txt(606, ly, LAYERS[k][0], { size: 14.5, weight: 700 }, lg);
+      txt(606, ly + 19, LAYERS[k][1], { size: 13, fill: C.muted }, lg);
+    }
+  }
+
+  let cap = 'Eight layers, back to front';
+  if (s >= 1 && s <= N) cap = `Layer ${s - 1}: ${LAYERS[s - 1][0].replace(/^\d\s+/, '')}`;
+  if (s === S_CLOSE) cap = 'Closed again…';
+  if (s === S_FLAT) cap = 'Seen from the front…';
+  if (s === S_DONE) cap = 'The finished page: every layer can be redone alone';
+  txt(32, H - 24, cap, { size: 15, weight: 700, fill: s === S_DONE ? C.green : C.orange });
+});
+</script></body></html>

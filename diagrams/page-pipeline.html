@@ -1,0 +1,166 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>page-pipeline</title>
+<style>html,body{margin:0;background:#FBF8F3}</style></head>
+<body><div id="stage"></div>
+<script src="common.js"></script>
+<script>
+const W = 900, H = 580;
+
+const STEPS = [
+  { t: 'A context file, each fact with its source', s: ['fouiller-le-contexte'], h: 54 },
+  { t: 'Mockup in Claude Design, desktop + mobile', sub: 'compared until it overlays the reference', s: ['maquette-par-reference'], h: 72 },
+  { t: 'Each element redrawn alone, transparent', s: ['isoler-par-redessin'], h: 54 },
+  { t: 'Background composed layer by layer', s: ['composer-le-fond, repeter-en-trois-formes,', 'etirer-en-tranches, respecter-les-proportions'], h: 72 },
+  { t: 'Elements animated as GIFs', s: ['animer-en-gif'], h: 54 },
+  { t: 'Checked in a loop until zero defects', s: ['verifier-montage'], h: 54 },
+];
+
+const LAYERS = [
+  ['sky', 'Sky: one CSS colour'],
+  ['clouds', 'Three cloud shapes, mirrored, sown by script'],
+  ['ground', 'Ground band, redrawn whole'],
+  ['decor', 'Decor at its real height'],
+  ['title', 'Title on a shape stretched to its text'],
+  ['chars', 'Characters in front'],
+  ['ui', 'Interface in HTML on top'],
+];
+
+// stage 0 intro, 1..6 the steps, 7 done
+const stages = [
+  { tween: 1, hold: 1400 },
+  { tween: 2, hold: 1500 },
+  { tween: 5, hold: 1600 },
+  { tween: 3, hold: 1600 },
+  { tween: 7, hold: 1600 },
+  { tween: 6, hold: 300 },
+  { tween: 4, hold: 1400 },
+  { tween: 1, hold: 2600 },
+];
+
+function stepCard(i, x, y, w, state) {
+  const st = STEPS[i];
+  const active = state === 'active', done = state === 'done';
+  box(x, y, w, st.h, { r: 10, fill: active ? '#fff' : done ? C.card : C.bg, stroke: active ? C.orange : C.line, sw: active ? 2.4 : 1.4 });
+  const cy = y + 25;
+  if (done) check(x + 24, cy, 12);
+  else {
+    el('circle', { cx: x + 24, cy, r: 12, fill: active ? C.orange : C.faint });
+    txt(x + 24, cy + 5, String(i + 1), { size: 13.5, weight: 700, anchor: 'middle', fill: active ? '#fff' : C.muted });
+  }
+  const ink = state === 'todo' ? C.muted : C.ink;
+  txt(x + 48, y + 22, st.t, { size: 14.5, weight: 700, fill: ink });
+  let ly = y + 41;
+  if (st.sub) { txt(x + 48, ly, st.sub, { size: 13, fill: C.muted }); ly += 18; }
+  st.s.forEach((n, k) => txt(x + 48, ly + k * 18, n, { size: 13, weight: 600, fill: state === 'todo' ? '#A8A196' : C.orange }));
+}
+
+setup(W, H, stages, (P, s, f) => {
+  header('A reference image becomes a page', 'One skill per step; each step ends on a check you can see.');
+
+  // Left: the steps
+  let y = 100;
+  STEPS.forEach((st, i) => {
+    const k = i + 1;
+    const state = s > k ? 'done' : s === k ? 'active' : 'todo';
+    stepCard(i, 24, y, 404, state);
+    y += st.h + 8;
+  });
+
+  // Right: the reference, the context file, the page
+  const RX = 448;
+  storyPage(RX, 100, 132, 88, ALL_LAYERS, { fsw: 1.2 });
+  txt(RX, 208, 'Reference image', { size: 13, weight: 600, fill: C.muted });
+
+  if (s >= 1) {
+    const o = s === 1 ? P(1) : 1;
+    const grp = g({ opacity: o });
+    box(600, 100, 132, 88, { r: 8, fill: '#fff' }, grp);
+    txt(612, 120, 'context.md', { size: 13, weight: 700 }, grp);
+    [0, 1, 2, 3].forEach((k) => {
+      el('rect', { x: 612, y: 132 + k * 13, width: [70, 56, 64, 48][k], height: 5, rx: 2.5, fill: '#C9C2B4' }, grp);
+      el('rect', { x: 612 + [70, 56, 64, 48][k] + 6, y: 132 + k * 13, width: 22, height: 5, rx: 2.5, fill: C.blue, opacity: 0.6 }, grp);
+    });
+    txt(600, 208, 'Facts + sources', { size: 13, weight: 600, fill: C.muted }, grp);
+  }
+
+  // Page frames
+  const DX = RX, DY = 228, DW = 300, DH = 190;
+  const MX = 772, MW = 88;
+  let layers = null, wob = 0, slices = false;
+  if (s === 2 || s === 3) layers = ALL_LAYERS;
+  if (s === 4) {
+    const n = Math.round(P(4) * LAYERS.length);
+    layers = {}; LAYERS.slice(0, n).forEach(([k]) => (layers[k] = 1));
+    slices = n >= 5;
+  }
+  if (s >= 5) layers = ALL_LAYERS;
+  if (s === 5) wob = P(5);
+  if (s === 2 || s >= 1) {
+    const grp = g({ opacity: s === 2 ? Math.min(1, P(2) * 3) : s < 2 ? 0.0 : 1 });
+    if (s >= 2) {
+      storyPage(DX, DY, DW, DH, layers || {}, { wob, slices }, grp);
+      storyPage(MX, DY, MW, DH, layers || {}, { wob, slices }, grp);
+      txt(DX, DY + DH + 20, 'Desktop 1920 × 1080', { size: 13, weight: 600, fill: C.muted }, grp);
+      txt(MX + MW, DY + DH + 20, 'Mobile 393 × 852', { size: 13, weight: 600, fill: C.muted, anchor: 'end' }, grp);
+    }
+  }
+
+  // Stage 2: the reference slides over the mockup until it overlays
+  if (s === 2) {
+    const t = ease(P(2));
+    const off = (1 - t) * 26;
+    const gh = g({ opacity: 0.45 });
+    storyPage(DX + off, DY + off * 0.6, DW, DH, ALL_LAYERS, { frame: C.orange, fsw: 2.5 }, gh);
+  }
+
+  // Stage 3+: isolated elements on a transparent background
+  const TY = 470, TS = 62;
+  if (s >= 3) {
+    const n = s === 3 ? Math.round(P(3) * 3) : 3;
+    const tiles = [
+      (x, y) => mascot(x + TS / 2, y + TS - 8, TS * 0.62),
+      (x, y) => tree(x + TS / 2, y + TS - 6, TS * 0.78),
+      (x, y) => titleShape(x + TS / 2, y + TS / 2, TS * 0.8, TS * 0.3, true, { slices: s >= 4 }),
+    ];
+    for (let k = 0; k < n; k++) {
+      const x = DX + k * (TS + 10);
+      checker(x, TY, TS, TS, 7);
+      const ph = s === 5 ? P(5) : 0;
+      const grp = g({ transform: k === 0 && ph ? `translate(0 ${-Math.abs(Math.sin(ph * Math.PI * 2)) * 5})` : undefined });
+      SVG.appendChild(grp);
+      const keep = SVG; SVG = grp; tiles[k](x, TY); SVG = keep;
+      if (s >= 5) pill(x + TS - 6, TY + 4, 'GIF', { size: 13, fill: C.purple, color: '#fff', w: 40 });
+    }
+    txt(DX + 3 * (TS + 10) + 4, TY + 26, 'Isolated elements', { size: 13, weight: 600, fill: C.muted });
+    txt(DX + 3 * (TS + 10) + 4, TY + 44, 'transparent background', { size: 13, fill: C.muted });
+  }
+
+  // Stage 6: the check loop
+  if (s === 6) {
+    const p = P(6);
+    if (p <= 0.5) {
+      // defect found: a character cut by the edge of its image
+      box(DX + DW * 0.7 - 32, DY + DH * 0.5, 64, DH * 0.42, { r: 4, fill: 'none', stroke: C.red, sw: 2.5 });
+      cross(DX + DW * 0.7 + 32, DY + DH * 0.5, 10);
+    } else {
+      box(DX + DW * 0.7 - 32, DY + DH * 0.5, 64, DH * 0.42, { r: 4, fill: 'none', stroke: C.green, sw: 2.5 });
+      check(DX + DW * 0.7 + 32, DY + DH * 0.5, 10);
+    }
+  }
+  if (s === 7 || (s === 6 && P(6) === 1)) {
+    pill(DX + DW - 52, DY + 18, '0 defects', { size: 13.5, fill: C.green, color: '#fff', w: 92 });
+  }
+
+  // Caption: what is happening now
+  let cap = '';
+  if (s === 0) cap = 'Start: one reference image to reproduce';
+  if (s === 1) cap = 'Facts on the project and the page, with sources';
+  if (s === 2) cap = P(2) < 1 ? 'Compared with the reference…' : 'It overlays: only named gaps left';
+  if (s === 3) cap = 'Each element redrawn alone by the image model';
+  if (s === 4) cap = LAYERS[Math.max(0, Math.round(P(4) * LAYERS.length) - 1)][1];
+  if (s === 5) cap = 'Each element moves in place; a still copy is kept';
+  if (s === 6) cap = P(6) <= 0.5 ? 'Defect: a character cut at its edge' : P(6) < 1 ? 'Fixed at its cause, checked again' : 'Zero defects';
+  if (s === 7) cap = 'Page done, desktop and mobile';
+  txt(RX, 562, cap, { size: 14.5, weight: 700, fill: s === 6 && P(6) <= 0.5 ? C.red : s === 7 ? C.green : C.orange });
+});
+</script></body></html>

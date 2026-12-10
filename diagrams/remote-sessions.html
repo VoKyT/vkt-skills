@@ -1,0 +1,153 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>remote-sessions</title>
+<style>html,body{margin:0;background:#FBF8F3}</style></head>
+<body><div id="stage"></div>
+<script src="common.js"></script>
+<script>
+const W = 900, H = 660;
+const NAMES = ['BUBU1', 'BUBU2', 'BUBU3'];
+
+const stages = [
+  { tween: 3, hold: 1300 },  // 0 sessions created
+  { tween: 2, hold: 900 },   // 1 PC restarts
+  { tween: 2, hold: 1300 },  // 2 they come back
+  { tween: 4, hold: 600 },   // 3 work, account B fills
+  { tween: 1, hold: 1700 },  // 4 limit hit
+  { tween: 3, hold: 1500 },  // 5 watcher switches to account A
+  { tween: 2, hold: 1700 },  // 6 watcher types "resume"
+  { tween: 4, hold: 900 },   // 7 fixed hours
+  { tween: 1, hold: 2600 },  // 8 hold
+];
+
+const STATE_STYLE = {
+  idle: [C.faint, C.muted, 'idle'],
+  working: [C.blueSoft, C.blue, 'working'],
+  limit: [C.redSoft, C.red, '5-hour limit hit'],
+  resumed: [C.greenSoft, C.green, 'resumed'],
+  off: [C.faint, '#A8A196', 'stopped'],
+};
+
+function gauge(x, y, label, pct, o = {}) {
+  txt(x, y, label, { size: 14, weight: 700, fill: o.active ? C.ink : C.muted });
+  if (o.active) pill(x + 132, y - 5, 'active', { size: 13, fill: C.orange, color: '#fff', w: 60 });
+  const bw = 160, by = y + 10;
+  el('rect', { x, y: by, width: bw, height: 16, rx: 8, fill: C.faint });
+  el('rect', { x, y: by, width: Math.max(0.001, bw * pct), height: 16, rx: 8, fill: pct >= 0.99 ? C.red : C.blue });
+  if (o.cap) {
+    el('line', { x1: x + bw * o.cap, y1: by - 3, x2: x + bw * o.cap, y2: by + 19, stroke: C.ink, 'stroke-width': 2 });
+  }
+  txt(x, by + 34, o.note, { size: 13, fill: C.muted });
+}
+
+setup(W, H, stages, (P, s) => {
+  header('Sessions I drive from my phone', 'Remote Control sessions on the PC that survive restarts and plan limits.');
+
+  // ---------- state of each session ----------
+  let acct = s >= 5 && P(5) > 0.5 ? 'A' : 'B';
+  if (s > 5) acct = 'A';
+  const shown = s === 0 ? Math.round(P(0) * 3) : 3;
+  const restarting = s === 1 || (s === 2 && P(2) < 0.5);
+  let st = ['idle', 'idle', 'idle'];
+  if (s === 3) st = ['working', 'working', 'idle'];
+  if (s === 4) st = ['limit', 'limit', 'idle'];
+  if (s === 5) st = P(5) < 0.67 ? ['limit', 'limit', 'idle'] : ['off', 'off', 'idle'];
+  if (s >= 6) st = P(6) < 1 && s === 6 ? ['off', 'off', 'idle'] : ['resumed', 'resumed', 'idle'];
+  if (s >= 7) st = ['working', 'working', 'idle'];
+  if (restarting) st = ['off', 'off', 'off'];
+
+  // ---------- PC ----------
+  const PX = 24, PY = 96, PWd = 452, PHd = 236;
+  box(PX, PY, PWd, PHd, { r: 14, fill: C.card });
+  txt(PX + 20, PY + 30, 'PC: WSL, one tmux session each', { size: 15, weight: 700 });
+  txt(PX + 20, PY + 50, 'creer-session-rc', { size: 13, weight: 600, fill: C.orange });
+  for (let k = 0; k < shown; k++) {
+    const y = PY + 66 + k * 54;
+    const [bg, fg, lab] = STATE_STYLE[st[k]];
+    box(PX + 20, y, PWd - 40, 44, { r: 10, fill: bg, stroke: 'none' });
+    txt(PX + 36, y + 28, NAMES[k], { size: 14.5, weight: 700, fill: restarting ? '#A8A196' : C.ink });
+    txt(PX + 112, y + 28, restarting ? 'stopped' : lab, { size: 13.5, weight: 600, fill: fg });
+    pill(PX + PWd - 74, y + 22, `account ${acct}`, { size: 13, fill: '#fff', color: C.ink, w: 92, stroke: C.line });
+  }
+  if (restarting) {
+    const a = g({ opacity: 0.94 });
+    box(PX + 110, PY + 120, 232, 50, { r: 12, fill: C.ink, stroke: 'none' }, a);
+    txt(PX + 226, PY + 151, 'PC restart', { size: 15, weight: 700, fill: '#fff', anchor: 'middle' }, a);
+  }
+  if (s === 2 && P(2) >= 1) {
+    txt(PX + 150, PY + 50, 'back by themselves, same names', { size: 13.5, weight: 600, fill: C.green });
+  }
+
+  // ---------- Phone ----------
+  const FX = 506, FY = 96, FW = 132, FH = 236;
+  box(FX, FY, FW, FH, { r: 20, fill: C.ink, stroke: 'none' });
+  box(FX + 7, FY + 18, FW - 14, FH - 30, { r: 12, fill: '#fff', stroke: 'none' });
+  el('rect', { x: FX + FW / 2 - 18, y: FY + 7, width: 36, height: 5, rx: 2.5, fill: '#555' });
+  txt(FX + FW / 2, FY + 42, 'Claude app', { size: 13, weight: 700, anchor: 'middle' });
+  for (let k = 0; k < shown; k++) {
+    const y = FY + 60 + k * 40;
+    const on = !restarting;
+    box(FX + 15, y, FW - 30, 32, { r: 8, fill: C.bg, stroke: C.line, sw: 1 });
+    el('circle', { cx: FX + 29, cy: y + 16, r: 5, fill: on ? C.green : '#C9C2B4' });
+    txt(FX + 41, y + 21, NAMES[k], { size: 13, weight: 700, fill: on ? C.ink : C.muted });
+  }
+  if (shown) {
+    for (let k = 0; k < shown; k++) {
+      el('line', { x1: PX + PWd - 26, y1: PY + 88 + k * 54, x2: FX - 2, y2: FY + 76 + k * 40, stroke: restarting ? C.line : C.green, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' });
+    }
+  }
+  txt(FX + FW / 2, FY + FH - 22, 'Remote Control', { size: 13, weight: 600, anchor: 'middle', fill: C.muted });
+
+  // ---------- Accounts ----------
+  const AX = 666;
+  let usedB = 0.35, usedA = 0.1;
+  if (s === 3) usedB = lerp(0.35, 1, P(3));
+  if (s >= 4) usedB = 1;
+  if (s >= 6) usedA = 0.1 + 0.15 * (s === 6 ? P(6) : 1);
+  gauge(AX, 116, 'Account B', usedB, { active: acct === 'B', note: usedB >= 1 ? '5-hour window used up' : 'its 5-hour window' });
+  gauge(AX, 200, 'Account A', usedA, { active: acct === 'A', cap: 0.8, note: 'kept under 80% (the bar)' });
+  txt(AX, 280, 'Usable: under 90% of its', { size: 13, fill: C.muted });
+  txt(AX, 298, '5-hour window and its caps', { size: 13, fill: C.muted });
+
+  // ---------- Watcher ----------
+  const WX = 24, WY = 352, WW = 852, WH = 92;
+  const wActive = s >= 4 && s <= 6;
+  box(WX, WY, WW, WH, { r: 14, fill: wActive ? C.purpleSoft : C.card, stroke: wActive ? C.purple : C.line, sw: wActive ? 2 : 1.5 });
+  txt(WX + 20, WY + 30, 'The watcher', { size: 15, weight: 700 });
+  txt(WX + 122, WY + 30, 'relancer-apres-limite: a script, no AI, every minute', { size: 13.5, fill: C.muted });
+  let line1 = 'Watches each session and the two accounts.', line2 = '', col = C.ink;
+  if (s === 4) { line1 = 'BUBU1 and BUBU2 hit the 5-hour limit on account B.'; line2 = 'Account A is usable: switch.'; col = C.red; }
+  if (s === 5) { line1 = 'basculer-compte: every session closed and relaunched on account A,'; line2 = 'same names, same conversations.'; col = C.purple; }
+  if (s === 6) { line1 = 'Types "you were cut off, resume" into the sessions that were working,'; line2 = 'only once they are idle.'; col = C.purple; }
+  if (s >= 7) { line1 = 'No usable account left: it waits for the reset + 1 min, then types the same message.'; line2 = 'Weekly limit: switch only, never a resume on the same account.'; col = C.muted; }
+  txt(WX + 20, WY + 56, line1, { size: 13.5, weight: 600, fill: col });
+  if (line2) txt(WX + 20, WY + 76, line2, { size: 13.5, weight: 600, fill: col });
+
+  // ---------- Fixed hours ----------
+  const TY = 470;
+  const tActive = s >= 7;
+  const ta = g({ opacity: tActive ? 1 : 0.35 });
+  txt(24, TY + 18, 'caler-fenetres: one-word message at fixed hours, so resets fall at fixed hours', { size: 15, weight: 700 }, ta);
+  const x0 = 44, x1 = 856, hx = (h) => x0 + ((h - 6) / 24) * (x1 - x0);
+  const ay = TY + 96;
+  el('line', { x1: x0, y1: ay, x2: x1, y2: ay, stroke: C.muted, 'stroke-width': 1.5 }, ta);
+  [6, 9, 12, 15, 18, 21, 24, 27, 30].forEach((h) => {
+    el('line', { x1: hx(h), y1: ay - 4, x2: hx(h), y2: ay + 4, stroke: C.muted, 'stroke-width': 1.2 }, ta);
+    txt(hx(h), ay + 22, `${String(h % 24).padStart(2, '0')}:00`, { size: 13, anchor: 'middle', fill: C.muted }, ta);
+  });
+  const pings = [7, 12, 17, 22];
+  const nOn = tActive ? (s === 7 ? Math.round(P(7) * 4) : 4) : 4;
+  pings.forEach((h, k) => {
+    const on = !tActive || k < nOn;
+    const wg = g({ opacity: on ? 1 : 0.15 }, ta);
+    el('rect', { x: hx(h) + 1, y: ay - 46, width: hx(h + 5) - hx(h) - 2, height: 22, rx: 6, fill: k % 2 ? C.blueSoft : C.orangeSoft }, wg);
+    txt((hx(h) + hx(h + 5)) / 2, ay - 30, '5-hour window', { size: 13, anchor: 'middle', fill: C.ink }, wg);
+    el('circle', { cx: hx(h), cy: ay, r: 6, fill: C.orange }, wg);
+    el('path', { d: `M${hx(h + 5) - 6},${ay - 14} L${hx(h + 5) + 6},${ay - 14} L${hx(h + 5)},${ay - 4} Z`, fill: C.blue }, wg);
+  });
+  // key
+  el('circle', { cx: 50, cy: TY + 142, r: 6, fill: C.orange }, ta);
+  txt(62, TY + 147, 'message sent: 07:00, 12:00, 17:00, 22:00', { size: 13 }, ta);
+  el('path', { d: `M444,${TY + 136} L456,${TY + 136} L450,${TY + 146} Z`, fill: C.blue }, ta);
+  txt(464, TY + 147, 'reset: 12:00, 17:00, 22:00, 03:00', { size: 13 }, ta);
+});
+</script></body></html>

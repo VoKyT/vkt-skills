@@ -1,0 +1,12 @@
+{
+  "name": "vkt-skills-diagrams",
+  "private": true,
+  "type": "module",
+  "description": "Renders the README visuals (PNG and GIF) from the HTML diagrams in this folder.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.57.0"
+  }
+}

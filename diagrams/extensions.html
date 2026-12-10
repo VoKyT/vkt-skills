@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>extensions</title>
+<style>html,body{margin:0;background:#FBF8F3}</style></head>
+<body><div id="stage"></div>
+<script src="common.js"></script>
+<script>
+const W = 900, H = 572;
+
+// Grid of n tiny squares; marks: index -> colour.
+function grid(x, y, cols, n, cell, gap, base, marks = {}) {
+  for (let i = 0; i < n; i++) {
+    const c = i % cols, r = Math.floor(i / cols);
+    el('rect', { x: x + c * (cell + gap), y: y + r * (cell + gap), width: cell, height: cell, rx: 1.2, fill: marks[i] || base });
+  }
+}
+
+setup(W, H, [{ tween: 1, hold: 1000 }], () => {
+  header('Each project loads only the skills it uses', 'Installed once for the whole machine; switched on per project.');
+
+  // 1. Installed
+  box(24, 100, 236, 262, { r: 14 });
+  txt(44, 132, 'Installed', { size: 15, weight: 700 });
+  txt(44, 176, '574', { size: 40, weight: 800, fill: C.ink });
+  txt(126, 174, 'skills', { size: 18, weight: 700 });
+  txt(44, 200, 'from about 60 sources', { size: 13, fill: C.muted });
+  grid(44, 216, 32, 574, 4, 1.6, '#C9C2B4');
+
+  arrow(266, 230, 300, 230, { color: C.muted });
+
+  // 2. Per project selection
+  box(306, 100, 316, 262, { r: 14 });
+  txt(326, 132, 'Each project picks its own', { size: 15, weight: 700 });
+  const projects = [['acme-site', { 3: C.orange, 7: C.orange, 12: C.orange, 18: C.orange, 22: C.orange, 29: C.orange, 33: C.green, 40: C.red }],
+                    ['kumo', { 1: C.orange, 9: C.orange, 15: C.orange, 26: C.orange, 31: C.green, 36: C.red, 43: C.orange }]];
+  projects.forEach(([name, marks], k) => {
+    const y = 150 + k * 82;
+    box(326, y, 276, 68, { r: 10, fill: C.bg });
+    txt(342, y + 24, name, { size: 14, weight: 700 });
+    grid(342, y + 36, 22, 44, 8, 3, C.faint, marks);
+  });
+  // key for the squares
+  const ky = 330;
+  el('rect', { x: 326, y: ky - 9, width: 9, height: 9, rx: 1.5, fill: C.orange }); txt(340, ky, 'on here', { size: 13 });
+  el('rect', { x: 410, y: ky - 9, width: 9, height: 9, rx: 1.5, fill: C.green }); txt(424, ky, 'added', { size: 13 });
+  el('rect', { x: 482, y: ky - 9, width: 9, height: 9, rx: 1.5, fill: C.red }); txt(496, ky, 'removed', { size: 13 });
+  el('rect', { x: 326, y: ky + 9, width: 9, height: 9, rx: 1.5, fill: C.faint }); txt(340, ky + 18, 'off here', { size: 13 });
+
+  arrow(628, 230, 662, 230, { color: C.muted });
+
+  // 3. One session
+  box(668, 100, 208, 262, { r: 14 });
+  txt(688, 132, 'One session loads', { size: 15, weight: 700 });
+  box(688, 150, 168, 92, { r: 10, fill: C.faint, stroke: 'none' });
+  txt(704, 180, 'Shared base', { size: 14, weight: 700 });
+  txt(704, 202, '40 skills', { size: 13, fill: C.muted });
+  txt(704, 222, 'in every project', { size: 13, fill: C.muted });
+  txt(772, 262, '+', { size: 18, weight: 700, anchor: 'middle', fill: C.muted });
+  box(688, 274, 168, 70, { r: 10, fill: C.orangeSoft, stroke: 'none' });
+  txt(704, 302, 'Its project\'s', { size: 14, weight: 700 });
+  txt(704, 322, 'selection', { size: 14, weight: 700 });
+
+  // The two skills that keep the selection right
+  const sy = 384;
+  box(24, sy, 852, 62, { r: 12, fill: C.card });
+  pill(108, sy + 31, '+ piocher-extensions', { fill: C.greenSoft, color: C.green, size: 13.5, w: 156 });
+  txt(196, sy + 36, 'adds what the project needs', { size: 13.5 });
+  pill(530, sy + 31, '− elaguer-extensions', { fill: C.redSoft, color: C.red, size: 13.5, w: 156 });
+  txt(618, sy + 36, 'removes what it does not need', { size: 13.5 });
+
+  // Measured cost
+  const by = 470;
+  txt(24, by, 'Skill listing sent with every message (measured 2026-12-09)', { size: 14, weight: 700 });
+  const full = 17100, scale = 600 / full;
+  el('rect', { x: 24, y: by + 14, width: full * scale, height: 24, rx: 5, fill: '#C9C2B4' });
+  txt(24 + full * scale + 12, by + 31, 'everything on: about 17,100 tokens', { size: 13.5, weight: 600 });
+  el('rect', { x: 24, y: by + 46, width: 3100 * scale, height: 24, rx: 5, fill: C.orange });
+  txt(24 + 3100 * scale + 12, by + 63, 'one project\'s selection: about 3,100 tokens', { size: 13.5, weight: 600 });
+});
+</script></body></html>
