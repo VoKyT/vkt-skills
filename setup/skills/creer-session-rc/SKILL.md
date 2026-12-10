@@ -6,7 +6,7 @@ description: Use when Voky asks to create, start or add a Remote Control (rc) Cl
 # Créer une session rc durable
 
 Une session rc durable est une session tmux `NOM` où tourne
-`claude --dangerously-skip-permissions --effort xhigh --remote-control NOM`, dans `~/projects`, avec le projet donné
+`claude --dangerously-skip-permissions --effort high --remote-control NOM`, dans `~/projects`, avec le projet donné
 au lancement (sa sélection d'extensions, en plus de l'union de `projects`, et ses skills locaux). Le hook `SessionStart` de
 `~/.claude/settings.json` écrit sa fiche, projet compris ; le service de relance la reprend au démarrage de
 WSL (`~/.claude/SPEC.md` § Reprise) ; si elle travaillait, le veilleur lui dit de reprendre (skill `relancer-apres-limite`). Une seule commande la crée, dans la forme de la relance.

@@ -1,6 +1,6 @@
 # Credits
 
-The other skills installed on my machine: 554 skills from 60 sources, written by other people. Install them from their authors. Generated from my local catalogue on 2026-12-10; most of them are switched on only in the projects that need them.
+The other skills installed on my machine: 554 skills from 60 sources, written by other people. Install them from their authors. Generated from my local catalogue on 2026-12-11; most of them are switched on only in the projects that need them.
 
 ## Working method
 
