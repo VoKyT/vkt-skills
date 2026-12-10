@@ -131,7 +131,9 @@ créer nos applications ».
   en rapports au titre de la page et en largeur des textes repères ; sur l'image, une boîte serrée par texte repère, la largeur de
   l'encre, puis `scripts/mesurer-texte.mjs` (kumo : `maquette/outils/mesurer_tailles.py`) ; un écart de plus de 25 % ou un texte
   aussi grand que le titre de la page est un défaut. Avec les seuls px, les textes sortaient 1,5 à 2,1 fois trop grands et le titre
-  d'un bloc dépassait celui de la page. La règle d'avant, pour mémoire :
+  d'un bloc dépassait celui de la page. Les rapports et les largeurs remettent l'ordre (titre de page le plus grand) ; les
+  tailles absolues restent 1,3 à 2,1 fois trop grandes, en 3840 × 2160 comme en 1920 × 1088, et demander des tailles 1,7 fois
+  plus petites n'y change presque rien (4 pages mesurées, 2026-12-10) : les nombres du prompt ne règlent pas la taille peinte. La règle d'avant, pour mémoire :
 - **Jusqu'au 2026-12-07, une page refaite partait d'une feuille de neuf miniatures, et Voky choisissait sur la feuille** (Voky, « 1b », 2026-11-20 : « On
   fait déjà une planche qui contient plusieurs miniatures et ensuite on la découpe » ; 2026-11-21 : « je veux 9 miniatures, donc une
   grille de 3×3 cases […] tout en ne dépensant qu'une seule image », « 3a ») : un appel peint neuf propositions de la page en grille,
