@@ -50,7 +50,7 @@ stages.push({ tween: 5, hold: 200 });    // turn flat
 stages.push({ tween: 1, hold: 2600 });   // finished page
 const S_CLOSE = N + 1, S_FLAT = N + 2, S_DONE = N + 3;
 
-setup(W, H, stages, (P, s) => {
+setup(W, H, stages, (P, s, fr) => {
   header('A page background, composed in layers', 'composer-le-fond: each layer is placed by us, never repainted under a mask.');
 
   // open amount o (0..N-1), flatness f (0 tilted, 1 flat)
@@ -91,7 +91,8 @@ setup(W, H, stages, (P, s) => {
   if (s >= 1 && s <= N) cap = `Layer ${s - 1}: ${LAYERS[s - 1][0].replace(/^\d\s+/, '')}`;
   if (s === S_CLOSE) cap = 'Closed again…';
   if (s === S_FLAT) cap = 'Seen from the front…';
+  if (s === N && fr.ms === 2500) cap = 'Eight layers, back to front';
   if (s === S_DONE) cap = 'The finished page: every layer can be redone alone';
   txt(32, H - 24, cap, { size: 15, weight: 700, fill: s === S_DONE ? C.green : C.orange });
-});
+}, 110, N);
 </script></body></html>

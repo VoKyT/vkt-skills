@@ -162,5 +162,5 @@ setup(W, H, stages, (P, s, f) => {
   if (s === 6) cap = P(6) <= 0.5 ? 'Defect: a character cut at its edge' : P(6) < 1 ? 'Fixed at its cause, checked again' : 'Zero defects';
   if (s === 7) cap = 'Page done, desktop and mobile';
   txt(RX, 562, cap, { size: 14.5, weight: 700, fill: s === 6 && P(6) <= 0.5 ? C.red : s === 7 ? C.green : C.orange });
-});
+}, 110, 7);
 </script></body></html>

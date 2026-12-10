@@ -95,12 +95,14 @@ function header(title, sub) {
 }
 
 // stages: [{tween, hold}] ; a stage with tween n gives n frames (progress 1/n .. 1), the last held `hold` ms.
-function setup(W, H, stages, draw, tweenMs = 110) {
+// poster: index of a stage whose finished state is shown first (2.5 s): GitHub shows frame 0 when motion is reduced.
+function setup(W, H, stages, draw, tweenMs = 110, poster = null) {
   const frames = [];
   stages.forEach((st, si) => {
     const n = Math.max(1, st.tween || 1);
     for (let k = 1; k <= n; k++) frames.push({ s: si, p: k / n, ms: k === n ? (st.hold || 900) : tweenMs });
   });
+  if (poster !== null) frames.unshift({ s: poster, p: 1, ms: 2500 });
   const root = document.getElementById('stage');
   window.FRAMES = frames.length;
   window.DURATIONS = frames.map((f) => f.ms);
