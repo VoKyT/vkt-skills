@@ -520,15 +520,23 @@ cliquer sur le bouton, puis les mentions légales. Jamais « premier écran », 
   - Seul l'écran 2 d'une page longue change ; les écrans 1 et 3 sont de la vitrine et gardent leurs grandes tailles
     (Voky : « l'écran numéro 1, c'est des écrans de landing page […] On retaffe que les écrans 2 »).
   - Jamais réduire la page peinte d'un bloc : ça donne une colonne étroite de mobile (Voky : « c'est comme si tu as fait un truc du
-    style mobile »). Jamais supposer un écran par partie (Voky : « t'es en train de penser que chaque partie a besoin d'un écran entier »).
+    style mobile »).
+  - Un écran de 1 080 px par groupe de parties, choisi par Voky sur la maquette basse fidélité (Voky, 2026-12-11 : « on scrollera par
+    chapitre […] Je t'assure que ça rentre », « il faut juste réduire un peu les espaces ») : jamais une partie par écran d'office, jamais un
+    défilement continu. La maquette porte les vrais textes ; on ne joue que sur le blanc, jamais sur les tailles ; un texte à côté d'une
+    vignette se centre en hauteur sur elle. Profil pilote : 4 écrans pour 8 parties.
   - Seul le bureau se refait : le mobile garde sa version actuelle, qui s'adapte déjà bien (Voky, 2026-12-11 : « on va garder la
     version actuelle […] c'est juste le desktop qu'on est en train de refaire »). Un mobile tiré du bureau se fige avant.
   - Mesurer avant de proposer : une maquette filaire des vrais textes aux tailles d'usage, en grilles sur 1920 px, rendue dans
     Chromium, donne la hauteur en écrans. Profils : 8,6 écrans peints, 3,7 sans image, 4,3 vignette à côté,
     5,2 vignette dessus. Modèle : `acme-site`, `paillasse/essai-polices/mesure-agent/` (non suivi).
   - Mesurer aussi le format (largeur ÷ hauteur) et la taille de chaque illustration et GIF avant de choisir les vignettes : profils,
-    157 images de 0,5 à 8, toutes plus grandes que leur vignette (on réduit, rien à régénérer).
-  - Choix de Voky : chaque image garde son format, vignette à côté du texte, défilement continu de l'écran 2.
+    157 images de 0,5 à 8, toutes plus grandes que leur vignette.
+  - **Une illustration se génère au format exact de sa place** (Voky, 2026-12-11 : « tu vas pas mettre du 16:9 dans un carré. Il
+    faut que tu remplisses carrément l'espace blanc ») : la place remplit d'abord le blanc de sa carte en CSS ; un agent la mesure dans
+    Chromium (largeur × hauteur) ; la taille d'appel garde ce format à 0,5 % près, côtés multiples de 16, au moins le double de la
+    place, dans les limites de l'API ; une place au-delà de 3:1, ou dont la hauteur suit le texte (à remesurer par langue), se dit avant
+    l'appel. Modèle : `acme-site`, `paillasse/ecran2-chapitres/maquette/` (`mesure-places.mjs`, `construire-places.py`).
 - La page entière se régénère à neuf (jamais par retouches) quand son contenu change ou dépasse la réserve, ou quand Voky veut voir le décor
   autour d'un ajout.
 - Limites de `gpt-image-2.6-sunburst`, mesurées les 2026-11-18 et 19 : côtés multiples de 16, bord de
