@@ -97,9 +97,11 @@ coupes (814 à 1 294 px sur fond magenta).
 1. **Découpe** : la plaque peinte de la page, vide (ni texte, ni grille, ni symbole, ni liseré), dehors le ciel.
 2. **Kit** : prompt `<projet>/maquette/prompts-images/kit-plaque-<nom>.txt` : neuf morceaux en grille 3 × 3 séparés par du
    transparent ; quatre coins, quatre bords dessinés en motif répétable (petites bosses, trait qui se raccorde à lui-même), le centre
-   en aplat ; côtés coupés ouverts ; couleurs en hexadécimal. Codex s'il a une place, sinon
-   `generer-image-api.sh <prompt> <dossier neuf> <taille> --genre=element --destination=<zone> --transparent <découpe>` en effort medium, complexité basse (plus jamais
-   l'effort bas). Un essai ; Voky juge les neuf morceaux. *Fini : regardé sur orange.*
+   en aplat ; côtés coupés ouverts ; couleurs en hexadécimal. **Par l'API payante, sans demander** (Voky, 2026-12-11 : « tous les
+   blocs […] doivent être dessinés par l'API payante. Avec un kit futurement étirable ») : Nano Banana 3, `maquette-par-reference/scripts/generer-nb3.py <prompt> <kit.png>
+   <format> <classe> --genre=kit --destination=<zone de la plaque, px CSS> [découpe ou kit de style]` (le vérificateur refuse tout autre
+   outil et toute classe plus haute que la plus proche) ; jamais une forme dessinée en CSS à la place. Une partie qui ne s'étire pas (reliure, ruban, pieds) se dessine
+   sur la même image, à part, et se pose dessus. Un essai ; Voky juge les neuf morceaux. *Fini : regardé sur orange.*
 3. **Morceaux** : `trancher.py <kit.png> <sortie/> --grille 3x3 --ajuster` écrit les neuf PNG (`coin-hg`, `haut`, `coin-hd`,
    `gauche`, `centre`, `droite`, `coin-bg`, `bas`, `coin-bd`), imprime `raccords`, `morceaux` (tailles), `centre` ; code 1 au-delà
    d'un seuil, code 2 sans kit. WebP sans perte avec `exact=True`.
