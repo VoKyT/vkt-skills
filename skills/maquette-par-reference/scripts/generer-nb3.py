@@ -1,8 +1,10 @@
 """Une image par l'API payante de Nano Banana 3, après le vérificateur neutre (verifier-appel.py) : la seule route partagée, au lieu d'une
 copie par agent (paillasse/agents/*/generer-nb3.py de kumo, 2026-12-10 et 11).
-Usage : generer-nb3.py <prompt.txt> <sortie.png> <format> <classe> --genre=<gif|decor|colline> --destination=LxH [--grille=CxR] [image…]
+Usage : generer-nb3.py <prompt.txt> <sortie.png> <format> <classe> --genre=<gif|decor|colline|kit> --destination=LxH [--grille=CxR]
+        [--fond=transparent|opaque] [image…]
   format : rapport demandé (« 3:4 », « 16:9 ») ; classe : 1K, 2K, 4K ou 8K (la planche entière) ; --destination : la zone où une image
-  s'affiche, px CSS ; --grille : images de la planche (colonnes × rangées), 1x1 par défaut.
+  s'affiche, px CSS ; --grille : images de la planche (colonnes × rangées), 1x1 par défaut ; --fond : transparent par défaut, opaque
+  pour une fenêtre (l'illustration entière d'une case, son ciel peint compris : animer-gif.py --reposer --fenetre la pose).
 Projet Google Cloud, nom de la clé et chemin de gcloud lus dans ~/.config/maquette-par-reference/nb3.json ({"gcloud", "projet", "cle"},
 hors de tout dépôt) ; la clé est lue au moment de l'appel, jamais affichée ni écrite. Fond transparent,
 PNG. Écrit <sortie>.usage.json et <sortie>.job.json (classe, genre, zone, jetons, coût), imprime la durée et le coût (tarif publié : 1,50 / 7,50 / 30 $ le million). Code 3 : refusé par le
@@ -25,6 +27,8 @@ def registre(sortie):
 def main(argv):
     options = {a.split('=', 1)[0]: a.split('=', 1)[1] for a in argv if a.startswith('--') and '=' in a}
     pos = [a for a in argv if not a.startswith('--')]
+    if options.get('--fond', 'transparent') not in ('transparent', 'opaque'):
+        print('--fond : transparent ou opaque', file=sys.stderr); return 2
     if len(pos) < 4 or '--genre' not in options or '--destination' not in options:
         print(__doc__, file=sys.stderr); return 2
     prompt, sortie, fmt, classe, *images = pos; sortie = pathlib.Path(sortie).resolve(); sortie.parent.mkdir(parents=True, exist_ok=True)
@@ -42,7 +46,7 @@ def main(argv):
     entree = [{'type': 'text', 'text': open(prompt).read().rstrip('\n')}] + [
         {'type': 'image', 'mime_type': 'image/png', 'data': base64.b64encode(open(i, 'rb').read()).decode()} for i in images]
     corps = json.dumps({'model': 'gemini-nano-banana-3', 'input': entree, 'store': False, 'response_format': {
-        'type': 'image', 'background': 'transparent', 'mime_type': 'image/png', 'aspect_ratio': fmt, 'image_size': classe}}).encode()
+        'type': 'image', 'background': options.get('--fond', 'transparent'), 'mime_type': 'image/png', 'aspect_ratio': fmt, 'image_size': classe}}).encode()
     req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/interactions', data=corps, method='POST',
                                  headers={'x-goog-api-key': cle, 'Api-Revision': '2026-05-20', 'Content-Type': 'application/json'})
     t = time.time()
