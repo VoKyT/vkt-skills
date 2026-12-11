@@ -590,10 +590,33 @@ def attente_429(essai, retry_after, base=ATTENTE_429, plafond=300.0, alea=None):
     except (TypeError, ValueError): pass
     import random
     return min(base * 2 ** essai, plafond) * (1 + 0.5 * (random.random() if alea is None else alea))
-def appel_images(point, champs, fichiers, relances=RELANCES_429):
-    """Un appel à l'API d'images d'OpenAI (point : 'edits' ou 'generations') ; rend la réponse JSON. Un 429 de cadence attend
-    (attente_429) et se relance, relances fois au plus ; tout autre refus, quota compris (insufficient_quota), s'arrête aussitôt."""
+def verifier_appel(champs, verification):
+    """Le vérificateur neutre (maquette-par-reference/scripts/verifier-appel.py) sur un appel d'OpenAI : verification = dict(genre,
+    destination=(l, h) px CSS de la zone d'affichage, essai_rate=None, prompt=None). Refusé : SystemExit, aucun appel ; la décision
+    va au journal du projet (Voky, 2026-12-11 : « avant chaque appel de API payante, il faut qu'il y ait un vérificateur »)."""
+    import subprocess, sys
+    if not verification:
+        raise SystemExit("appel payant sans vérification : verification=dict(genre=…, destination=(l, h)) exigé (verifier-appel.py)")
+    if str(champs.get('n', '1')) != '1' or champs.get('model') != 'gpt-image-2.6-sunburst' or 'quality' not in champs:
+        raise SystemExit(f"appel refusé : une image (n=1), modèle gpt-image-2.6-sunburst, effort explicite ; reçu n={champs.get('n')}, "
+                         f"model={champs.get('model')}, quality={champs.get('quality')} (réfutateur, 2026-12-11)")
+    script = pathlib.Path(__file__).resolve().parents[2] / 'maquette-par-reference/scripts/verifier-appel.py'
+    assert script.exists(), script
+    l, h = verification['destination']
+    cmd = [sys.executable, str(script), '--outil', 'openai', '--genre', verification['genre'], '--destination', f'{l}x{h}',
+           '--effort', str(champs.get('quality', EFFORT)), '--taille', str(champs['size'])]
+    if verification.get('prompt'): cmd += ['--prompt', str(verification['prompt'])]
+    if verification.get('essai_rate'): cmd += ['--essai-rate', str(verification['essai_rate'])]
+    if subprocess.run(cmd).returncode != 0:
+        raise SystemExit('appel refusé par le vérificateur (raisons ci-dessus)')
+
+
+def appel_images(point, champs, fichiers, relances=RELANCES_429, verification=None):
+    """Un appel à l'API d'images d'OpenAI (point : 'edits' ou 'generations') ; rend la réponse JSON. Le vérificateur passe d'abord
+    (verifier_appel, verification exigée). Un 429 de cadence attend (attente_429) et se relance, relances fois au plus ; tout autre
+    refus, quota compris (insufficient_quota), s'arrête aussitôt."""
     import json, sys, time, urllib.request, urllib.error
+    verifier_appel(champs, verification)
     corps, borne = corps_images(champs, fichiers)
     for essai in range(relances + 1):
         req = urllib.request.Request(f'https://api.openai.com/v1/images/{point}', data=corps, method='POST',

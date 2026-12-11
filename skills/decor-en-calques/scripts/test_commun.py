@@ -258,26 +258,67 @@ def _faux_api(monkeypatch, reponses):
     return appels, attentes
 
 
+VERIF = {'genre': 'element', 'destination': (500, 500)}
+
+
+def _verif_neutre(monkeypatch):
+    monkeypatch.setattr(commun, 'verifier_appel', lambda champs, verification: None)
+
+
+def test_appel_images_exige_la_verification(monkeypatch):
+    """Sans verification, aucun appel (Voky, 2026-12-11)."""
+    import pytest
+    appels, _ = _faux_api(monkeypatch, [{'data': [1]}])
+    with pytest.raises(SystemExit): commun.appel_images('generations', {'model': 'm', 'size': '1024x1024'}, [])
+    assert appels == []
+
+
+def test_appel_images_refuse_par_le_verificateur(monkeypatch, tmp_path):
+    """Le cas du 2026-12-11 : un élément de 187 × 140 px en max : refusé, aucun appel."""
+    import pytest
+    monkeypatch.setenv('MAQUETTE_REGISTRE', str(tmp_path))
+    appels, _ = _faux_api(monkeypatch, [{'data': [1]}])
+    with pytest.raises(SystemExit):
+        commun.appel_images('generations', {'model': 'gpt-image-2.6-sunburst', 'size': '944x704', 'quality': 'max'}, [], verification={'genre': 'element', 'destination': (187, 140)})
+    assert appels == []
+    j = (tmp_path / 'verifications.jsonl').read_text()
+    assert '"conforme": false' in j and 'max' in j, j
+
+
+def test_appel_images_une_image_un_modele_un_effort(monkeypatch):
+    """Réfutateur, 2026-12-11 : n=10, un autre modèle ou un effort absent passaient sans contrôle."""
+    import pytest
+    appels, _ = _faux_api(monkeypatch, [{'data': [1]}])
+    for champs in ({'model': 'gpt-image-2.6-sunburst', 'size': '944x704', 'quality': 'medium', 'n': '10'},
+                   {'model': 'un-autre-modele', 'size': '944x704', 'quality': 'medium'},
+                   {'model': 'gpt-image-2.6-sunburst', 'size': '944x704'}):
+        with pytest.raises(SystemExit): commun.appel_images('generations', champs, [], verification=VERIF)
+    assert appels == []
+
+
 def test_appel_images_relance_sur_429(monkeypatch):
     """Un 429 de cadence (rate_limit_exceeded) attend puis se relance : deux refus, puis la réponse."""
+    _verif_neutre(monkeypatch)
     appels, attentes = _faux_api(monkeypatch, [(429, 'rate_limit_exceeded'), (429, 'rate_limit_exceeded'), {'data': [1]}])
-    assert commun.appel_images('generations', {'model': 'm'}, []) == {'data': [1]}
+    assert commun.appel_images('generations', {'model': 'm'}, [], verification=VERIF) == {'data': [1]}
     assert len(appels) == 3 and len(attentes) == 2
 
 
 def test_appel_images_ne_relance_pas_le_quota(monkeypatch):
     """Un 429 de quota (insufficient_quota) ne passera pas en attendant : arrêt au premier refus, aucune attente."""
+    _verif_neutre(monkeypatch)
     import pytest
     appels, attentes = _faux_api(monkeypatch, [(429, 'insufficient_quota')])
-    with pytest.raises(SystemExit): commun.appel_images('generations', {'model': 'm'}, [])
+    with pytest.raises(SystemExit): commun.appel_images('generations', {'model': 'm'}, [], verification=VERIF)
     assert len(appels) == 1 and attentes == []
 
 
 def test_appel_images_s_arrete_apres_les_relances(monkeypatch):
     """Des 429 sans fin : relances fois au plus, puis arrêt."""
+    _verif_neutre(monkeypatch)
     import pytest
     appels, attentes = _faux_api(monkeypatch, [(429, 'rate_limit_exceeded')])
-    with pytest.raises(SystemExit): commun.appel_images('generations', {'model': 'm'}, [], relances=2)
+    with pytest.raises(SystemExit): commun.appel_images('generations', {'model': 'm'}, [], relances=2, verification=VERIF)
     assert len(appels) == 3 and len(attentes) == 2
 
 

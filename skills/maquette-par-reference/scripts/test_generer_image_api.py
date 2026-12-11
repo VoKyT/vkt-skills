@@ -30,8 +30,12 @@ def _lance(tmp_path, scenario, *options, **env_plus):
     cle = tmp_path / '.env'; cle.write_text('OPENAI_API_KEY=sk-test\n')
     prompt = tmp_path / 'prompt.txt'; prompt.write_text('un fantome\n')
     env = dict(os.environ, FORGE_ROUTE_MEDIA_FAKE=str(faux), FAUX_COMPTE=str(tmp_path / 'compte'), FAUX_SCENARIO=scenario,
-               MAQUETTE_CLE_ENV=str(cle), MAQUETTE_REGISTRE=str(tmp_path / 'registre'), MAQUETTE_ATTENTE_429='0', **env_plus)
-    sortie = tmp_path / 'gen' / 'essai'
+               MAQUETTE_CLE_ENV=str(cle), MAQUETTE_REGISTRE=str(tmp_path / 'registre'), MAQUETTE_ATTENTE_429='0', **{'MAQUETTE_IMAGES_MAX': '0', **env_plus})
+    sortie = tmp_path / 'gen' / 'essai'; options = list(options)
+    if not any(o.startswith('--genre=') or o in ('--page', '--feuille', '--ecran') for o in options): options.append('--genre=element')
+    page = any(o in ('--page', '--feuille', '--ecran') for o in options)
+    if not any(o.startswith('--destination=') for o in options): options.append('--destination=1920x1080' if page else '--destination=1000x700')
+    if '--sans-verification' in options: options = [o for o in options if not o.startswith(('--genre=', '--destination=', '--sans'))]
     p = subprocess.run(['bash', str(SCRIPT), str(prompt), str(sortie), '1024x1024', *options], env=env, capture_output=True, text=True, timeout=300)
     appels = int((tmp_path / 'compte').read_text()) if (tmp_path / 'compte').exists() else 0
     return p, appels, sortie
@@ -102,12 +106,35 @@ def test_effort_bas_refuse(tmp_path):
     assert p.returncode == 2 and appels == 0 and 'effort bas' in p.stderr, p.stderr
 
 
+def _essai_rate(d, qualite):
+    import hashlib, json
+    e = d / f'essai-{qualite}'; e.mkdir()
+    (e / 'job.json').write_text(json.dumps({'options': {'quality': qualite}, 'status': 'done', 'promptSha256': hashlib.sha256(b'un fantome\n').hexdigest()}))
+    (e / 'rejet.txt').write_text('trop flou à la taille d\'affichage\n'); (e / 'generated.png').write_bytes(b'PNG')
+    j = d / 'registre' / 'verifications.jsonl'; j.parent.mkdir(exist_ok=True)
+    with open(j, 'a') as f: f.write(json.dumps({'conforme': True, 'outil': 'openai', 'genre': 'element', 'destination': [1000, 700], 'effort': qualite}) + '\n')
+    return e
+
+
 def test_monter_l_effort_d_un_cran(tmp_path):
-    """Un premier essai qui ne convient pas monte d'un cran, sans second essai au même effort : high, puis xhigh, puis max."""
-    for i, (option, effort) in enumerate((('--effort-haut', 'high'), ('--effort-extra', 'xhigh'), ('--effort-max', 'max'))):
+    """Un premier essai qui ne convient pas monte d'un cran, sans second essai au même effort : high, puis xhigh, puis max ; le
+    dossier de l'essai raté au cran du dessous est exigé (verifier-appel.py, Voky « 4a », 2026-12-11)."""
+    for i, (option, effort, dessous) in enumerate((('--effort-haut', 'high', 'medium'), ('--effort-extra', 'xhigh', 'high'),
+                                                   ('--effort-max', 'max', 'xhigh'))):
         d = tmp_path / str(i); d.mkdir()
-        args = _args(d, option)
+        args = _args(d, option, f'--essai-rate={_essai_rate(d, dessous)}')
         assert f'openai:quality={effort}' in args and 'openai:quality=medium' not in args, (option, args)
+
+
+def test_monter_sans_essai_rate_refuse(tmp_path):
+    """Le cas du 2026-12-11 : 28 vignettes de 187 × 140 px en max sans essai medium ; refusé en code 3, sans appel."""
+    p, appels, _ = _lance(tmp_path, 'ok', '--effort-max', '--destination=187x140')
+    assert p.returncode == 3 and appels == 0 and 'refus' in p.stderr, p.stderr
+
+
+def test_genre_et_destination_exiges(tmp_path):
+    p, appels, _ = _lance(tmp_path, 'ok', '--sans-verification')
+    assert p.returncode == 2 and appels == 0 and '--destination' in p.stderr, p.stderr
 
 
 def test_complexite_sur_demande(tmp_path):
@@ -128,3 +155,21 @@ def test_transparent_retire_le_voile(tmp_path):
     assert p.returncode == 0, p.stderr
     a = np.asarray(Image.open(sortie / 'generated.png'))[..., 3]
     assert not ((a > 0) & (a <= 15)).any() and not ((a >= 240) & (a < 255)).any() and (sortie / 'generated-brut.png').exists()
+
+
+def test_element_refuse_tant_que_codex_a_des_places(tmp_path):
+    """Un élément redessiné passe par Codex, gratuit, tant qu'il a des places ; --codex-impossible=<raison> le permet ici."""
+    (tmp_path / 'a').mkdir(); (tmp_path / 'b').mkdir()
+    p, appels, _ = _lance(tmp_path / 'a', 'ok', MAQUETTE_IMAGES_MAX='16')
+    assert p.returncode == 3 and appels == 0 and 'Codex' in p.stderr, p.stderr
+    p, appels, _ = _lance(tmp_path / 'b', 'ok', '--codex-impossible=taille 2048x512 que Codex ne rend pas', MAQUETTE_IMAGES_MAX='16')
+    assert p.returncode == 0 and appels == 1, p.stderr
+
+
+def test_genre_contradictoire_ou_repete_refuse(tmp_path):
+    """Réfutateur, 2026-12-11 : « --genre=element --genre=feuille » et « --feuille --genre=element » ne passent plus."""
+    (tmp_path / 'a').mkdir(); (tmp_path / 'b').mkdir()
+    p, appels, _ = _lance(tmp_path / 'a', 'ok', '--genre=element', '--genre=feuille')
+    assert p.returncode == 2 and appels == 0, p.stderr
+    p, appels, _ = _lance(tmp_path / 'b', 'ok', '--feuille', '--genre=element')
+    assert p.returncode == 2 and appels == 0, p.stderr

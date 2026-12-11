@@ -47,7 +47,7 @@ les personnages et les éléments de l'application ») : le fond (ciel, nuages, 
    sol du bas de la page en bas ; sous la dernière poche de ciel, l'effacé devient sol plein. Le haut de la toile prend le ciel
    qui touche la bande. Imprime et écrit `<toile>.json` : `hauteur` (rangées de la bande dans la toile), `sol` (ligne du sol),
    `ciel`. *Fini : toile regardée, aucun trou, aucun magenta, aucun objet.*
-5. **Redessiner** par l'API : `generer-image-api.sh <prompt> <dossier neuf> 1920x640 --transparent <toile>`,
+5. **Redessiner** par l'API (avant le 2026-12-10 ; depuis, la colline passe par Nano Banana 3, `generer-nb3.py --genre=colline`, et le vérificateur refuse ce genre chez OpenAI) : `generer-image-api.sh <prompt> <dossier neuf> 1920x640 --transparent <toile>`,
    effort medium et complexité basse (la norme ; en bas, des restes flous) ; le prompt ci-dessous. Environ 15 s et 1 860 jetons par appel : deux appels en parallèle,
    le meilleur gardé. *Fini : `generated.png` en 1920 × 640.*
 6. **Extraire** : `bande.py extraire <generated.png> <hauteur> <bande.webp> --sol <sol> --ciel <ciel>` : le ciel retiré, la largeur

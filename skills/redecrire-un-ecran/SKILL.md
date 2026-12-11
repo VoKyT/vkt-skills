@@ -38,7 +38,7 @@ qualité, complexité, lanceur. Seule la description change.
    l'image d'avant. Chez kumo : `prompts.py page-description <page> <description.txt> <sortie.txt>`. Un
    projet dont le constructeur n'a pas ce mode le reçoit, avec son test (modèle : `prompt_page(…, brouillon=False)`).
 4. **Générer** avec le même lanceur, la même taille et les mêmes options
-   (`generer-image-api.sh <prompt> <dossier neuf> <taille> --page <références>`).
+   (`generer-image-api.sh <prompt> <dossier neuf> <taille> --page --destination=<page, px CSS> <références>`).
 5. **Vérifier** : ciel mesuré (`mesurer-ciel.py`), page regardée en taille réelle. Chaque changement est fait,
    aucune place n'est vide, rien de ce qui est parti n'est revenu, le reste est fidèle. Un défaut se corrige
    dans la description (étape 2) puis se régénère, jamais en joignant l'image d'avant.

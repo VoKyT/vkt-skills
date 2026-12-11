@@ -28,7 +28,7 @@ fonction de ma chaîne de caractères ». Une forme peinte à la longueur d'un t
    remplis rangée par rangée de la couleur médiane de la forme (le plus proche voisin laisse des fantômes en flocons) ; dehors, le
    ciel uni. *Fini : la forme seule, sans lettre, son contour fermé.*
 2. **Kit** : prompt `<projet>/maquette/prompts-images/kit-<nom>.txt` (« Le prompt du kit ») ; Codex (`generer-image.sh` de
-   `maquette-par-reference`), plafond fermé : `generer-image-api.sh <prompt> <dossier neuf> 1536x1024 --transparent
+   `maquette-par-reference`), plafond fermé : `generer-image-api.sh <prompt> <dossier neuf> 1536x1024 --genre=element --destination=<zone> --transparent
    <découpe.png>` (effort medium, complexité basse, la norme ; un cran de plus par essai raté) (voile d'alpha retiré). Rang : la page plus une. *Fini : regardé sur orange, trois morceaux, coupes droites et
    ouvertes, aucun texte ni voisin ; sinon une seconde génération, le défaut écrit dans le prompt.*
 3. **Tranches** : `uv run -q --with Pillow --with numpy python scripts/trancher.py <kit.png> <sortie/> --ajuster`. Imprime le
@@ -98,7 +98,7 @@ coupes (814 à 1 294 px sur fond magenta).
 2. **Kit** : prompt `<projet>/maquette/prompts-images/kit-plaque-<nom>.txt` : neuf morceaux en grille 3 × 3 séparés par du
    transparent ; quatre coins, quatre bords dessinés en motif répétable (petites bosses, trait qui se raccorde à lui-même), le centre
    en aplat ; côtés coupés ouverts ; couleurs en hexadécimal. Codex s'il a une place, sinon
-   `generer-image-api.sh <prompt> <dossier neuf> <taille> --transparent <découpe>` en effort medium, complexité basse (plus jamais
+   `generer-image-api.sh <prompt> <dossier neuf> <taille> --genre=element --destination=<zone> --transparent <découpe>` en effort medium, complexité basse (plus jamais
    l'effort bas). Un essai ; Voky juge les neuf morceaux. *Fini : regardé sur orange.*
 3. **Morceaux** : `trancher.py <kit.png> <sortie/> --grille 3x3 --ajuster` écrit les neuf PNG (`coin-hg`, `haut`, `coin-hd`,
    `gauche`, `centre`, `droite`, `coin-bg`, `bas`, `coin-bd`), imprime `raccords`, `morceaux` (tailles), `centre` ; code 1 au-delà

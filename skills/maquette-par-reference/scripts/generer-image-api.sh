@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Une image par l'API OpenAI : toujours pour une page (Voky, 2026-11-19), et pour un élément quand le plafond de Codex est fermé.
-# Usage : generer-image-api.sh <prompt.txt> <dossier de sortie neuf> <taille> [--effort-haut|--effort-extra|--effort-max] [--complexite-moyenne|--complexite-haute] [--transparent] [--dry-run] [référence…]
+# Usage : generer-image-api.sh <prompt.txt> <dossier de sortie neuf> <taille> --genre=<genre> --destination=LxH [--essai-rate=<dossier>] [--effort-haut|--effort-extra|--effort-max] [--complexite-moyenne|--complexite-haute] [--transparent] [--dry-run] [référence…]
+#   --genre (page, feuille, ecran, element, objet-neuf, trous ; --page, --feuille, --ecran le donnent) et --destination (la zone où
+#   l'image s'affiche, px CSS) sont exigés : verifier-appel.py juge l'outil, la taille et l'effort avant l'envoi et refuse en code 3
+#   (Voky, 2026-12-11 : « avant chaque appel de API payante, il faut qu'il y ait un vérificateur ») ; --essai-rate : le dossier de
+#   l'essai raté au cran du dessous, exigé pour monter d'un cran au-dessus de l'effort du genre.
 #   taille     : LARGEURxHAUTEUR, les deux multiples de 16 (2048x1152 en 16:9, 1536x1024 en 3:2, 1024x1024 en carré) ;
 # Un élément (décor, isolement, kit, forme, bande) part en effort (quality) medium ; un premier essai qui ne convient pas monte d'un
 # cran, sans second essai au même effort : --effort-haut (high), puis --effort-extra (xhigh), puis --effort-max (max) ; --effort-bas
@@ -18,11 +22,14 @@
 # garde-fou sans plafond. MAQUETTE_PAYANTES_MAX=N en remet un (N appels payants en tout par projet).
 # Il annonce les places Codex libres : une place libre et une taille que Codex sait rendre → generer-image.sh.
 set -uo pipefail
-[ $# -ge 3 ] || { echo "usage : generer-image-api.sh <prompt.txt> <dossier neuf> <taille> [--effort-haut|--effort-extra|--effort-max] [--complexite-moyenne|--complexite-haute] [--transparent] [--dry-run] [référence…]" >&2; exit 2; }
+[ $# -ge 3 ] || { echo "usage : generer-image-api.sh <prompt.txt> <dossier neuf> <taille> --genre=<genre> --destination=LxH [--essai-rate=<dossier>] [--effort-haut|--effort-extra|--effort-max] [--complexite-moyenne|--complexite-haute] [--transparent] [--dry-run] [référence…]" >&2; exit 2; }
 prompt=$(realpath "$1"); sortie=$(realpath -m "$2"); taille=$3; shift 3
 case "${1:-}" in low|medium|high) echo "complexité « $1 » ignorée : basse, ou --complexite-moyenne, --complexite-haute (Voky, 2026-12-09)" >&2; shift;; esac
-extra=(); refs=(); effort=medium; complexite=low
-for a in "$@"; do case "$a" in --page|--feuille) effort=max;; --ecran) effort=xhigh;; --complexite-basse) ;; --effort-haut) effort=high;; --effort-extra) effort=xhigh;; --effort-max) effort=max;; --complexite-moyenne) complexite=medium;; --complexite-haute) complexite=high;; --effort-bas) echo "effort bas retiré (Voky, 2026-12-09) : medium par défaut, puis --effort-haut, --effort-extra, --effort-max" >&2; exit 2;; --transparent|--dry-run) extra+=("$a");; *) refs+=(--reference "$(realpath "$a")");; esac; done
+extra=(); refs=(); effort=medium; complexite=low; genre=; drapeau=; destination=; essai=(); codex_impossible=
+for a in "$@"; do case "$a" in --page|--feuille) effort=max; drapeau=${a#--};; --ecran) effort=xhigh; drapeau=ecran;; --genre=*) [ -z "$genre" ] || { echo "--genre= donné deux fois" >&2; exit 2; }; genre=${a#--genre=};; --destination=*) destination=${a#--destination=};; --essai-rate=*) essai=(--essai-rate "$(realpath "${a#--essai-rate=}")");; --codex-impossible=*) codex_impossible=${a#--codex-impossible=};; --ordre=*) essai+=(--ordre "${a#--ordre=}");; --complexite-basse) ;; --effort-haut) effort=high;; --effort-extra) effort=xhigh;; --effort-max) effort=max;; --complexite-moyenne) complexite=medium;; --complexite-haute) complexite=high;; --effort-bas) echo "effort bas retiré (Voky, 2026-12-09) : medium par défaut, puis --effort-haut, --effort-extra, --effort-max" >&2; exit 2;; --transparent|--dry-run) extra+=("$a");; *) refs+=(--reference "$(realpath "$a")");; esac; done
+[ -n "$drapeau" ] && [ -n "$genre" ] && [ "$genre" != "$drapeau" ] && { echo "--$drapeau et --genre=$genre se contredisent" >&2; exit 2; }
+genre=${genre:-$drapeau}
+[ -n "$genre" ] && [ -n "$destination" ] || { echo "--genre=<genre> et --destination=LxH exigés (la zone où l'image s'affiche, px CSS) : verifier-appel.py juge l'appel avant l'envoi" >&2; exit 2; }
 mkdir -p "$(dirname "$sortie")"
 # Même registre que generer-image.sh : un par projet, hors du dépôt, commun à ses worktrees.
 commun=$(git -C "$(dirname "$sortie")" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) \
@@ -49,7 +56,17 @@ n = sum(1 for d in prises.values() if d["status"] != "not_sent"
 plafond = int(os.environ.get("MAQUETTE_IMAGES_MAX", "16")); libres = max(0, plafond - n)
 conseil = " ; une taille que Codex sait rendre passe par generer-image.sh" if libres else ""
 print(f"places Codex libres : {libres} sur {plafond}{conseil}", file=sys.stderr)
-'
+print(libres)
+' > "$forge/.libres" || true
+libres=$(cat "$forge/.libres" 2>/dev/null || echo 0)
+# Un élément redessiné passe par Codex, gratuit, tant qu'il a des places (maquette-par-reference, « Les pages par l'API, les éléments
+# par Codex ») ; --codex-impossible=<raison> le permet ici (taille que Codex ne rend pas, refus de Codex), raison au journal.
+if [ "$genre" = element ] && [ "${libres:-0}" -gt 0 ] && [ -z "$codex_impossible" ]; then
+  echo "vérificateur : refus : $libres places Codex libres : un élément passe par generer-image.sh (gratuit) ; sinon --codex-impossible=<raison>" >&2; exit 3
+fi
+# Le vérificateur neutre, avant tout envoi (--dry-run compris) ; sa décision va au journal du projet.
+python3 "$(dirname "$(realpath "$0")")/verifier-appel.py" --outil openai --genre "$genre" --destination "$destination" --effort "$effort" \
+  --taille "$taille" --prompt "$prompt" ${essai[@]+"${essai[@]}"} --journal "$forge/verifications.jsonl" || exit 3
 if [ -n "${MAQUETTE_PAYANTES_MAX:-}" ]; then plafond=(env FORGE_MAX_PAID_REQUESTS="$MAQUETTE_PAYANTES_MAX"); else plafond=(env -u FORGE_MAX_PAID_REQUESTS); fi
 # Relance d'un refus 429 de cadence (« : rate_limit: » dans l'erreur de route_media.py ; jamais « : quota: », qui ne passera
 # pas en attendant). Mêmes variables et mêmes défauts que decor-en-calques/scripts/commun.py (RELANCES_429, ATTENTE_429,

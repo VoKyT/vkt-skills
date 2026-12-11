@@ -23,7 +23,7 @@ scripts/generer-image.sh prompts/mascotte.txt paillasse/gen/mascotte logo.png re
 - **La clé** est celle de MyApp : `OPENAI_API_KEY` dans `~/projects/my-app/.env`. Le script
   la lit à chaque appel ; elle reste dans ce fichier, hors de toute sortie et de tout dépôt. Clé refusée ou absente :
   s'arrêter, dire l'heure où Codex se rouvre, appeler Voky.
-- **L'appel par l'API** : `scripts/generer-image-api.sh <prompt.txt> <dossier neuf> <taille> [--transparent] [références…]`,
+- **L'appel par l'API** : `scripts/generer-image-api.sh <prompt.txt> <dossier neuf> <taille> --genre=<genre> --destination=LxH [--transparent] [références…]`,
   La taille se donne ici (Codex la lisait dans le prompt), les deux côtés multiples de 16 ; `--transparent` pour une
   image à part.
 - **Modèle : toujours `gpt-image-2.6-sunburst`** (Voky, 2026-11-18), fixé dans le script.
@@ -171,7 +171,7 @@ qu'un écran »).
 
 #### La feuille de miniatures (2026-11-21, « 1b », neuf en grille)
 
-Une image 1920 × 3840 par page du site (`generer-image-api.sh … 1920x3840 --page`, effort `max` : la seule forme 1 pour 2 dans
+Une image 1920 × 3840 par page du site (`generer-image-api.sh … 1920x3840 --page --destination=1920x3840`, effort `max` : la seule forme 1 pour 2 dans
 les limites), neuf
 pages en grille de 3 × 3 ; joints : la mascotte sans bras ([SKILL.md](SKILL.md), « Une mascotte kawaii »), et pour une page de
 produits l'icône de chaque produit, dans l'ordre du prompt. Le prompt `feuille-<clé>.txt`, dans cet ordre :

@@ -61,7 +61,7 @@ créer nos applications ».
   une page ou une feuille de miniatures en `max` (`--page`, `--feuille`), un écran seul en `xhigh` (`--ecran`) (« les grandes
   images, elles comportent 9 éléments […] il faut un effort vraiment maximal ») ; un élément (décor, isolement, kit, forme, bande)
   en `medium`, et un premier essai qui ne convient pas repart aussitôt un cran plus haut, jamais un second essai au même effort :
-  `--effort-haut` (high), puis `--effort-extra` (xhigh), puis `--effort-max` ; `--effort-bas` s'arrête en code 2. Un « effort max » de Voky vaut pour l'objet qu'il nomme : une illustration de case, même tirée d'une page dite en max, part en `medium`, et `--effort-max` ne se passe jamais à la main sur un lot d'éléments (2026-12-11 : 28 vignettes de 187 px en max, sans essai medium, 16 fois le prix). Les GIF partent
+  `--effort-haut` (high), puis `--effort-extra` (xhigh), puis `--effort-max` ; `--effort-bas` s'arrête en code 2. Un « effort max » de Voky vaut pour l'objet qu'il nomme : une illustration de case, même tirée d'une page dite en max, part en `medium`, et `--effort-max` ne se passe jamais à la main sur un lot d'éléments (2026-12-11 : 28 vignettes de 187 px en max, sans essai medium, 16 fois le prix). **Un vérificateur neutre juge chaque appel payant avant l'envoi** (`scripts/verifier-appel.py`, Voky, 2026-12-11 : « il ne faut pas qu'il y ait de gaspillage d'argent ») : le bon outil (GIF, décor, colline : Nano Banana 3), une taille au plus égale à la zone d'affichage × 2, un effort au-dessus du genre seulement avec `--essai-rate=<dossier de l'essai raté au cran du dessous>` (son `job.json` au cran juste en dessous, son `rejet.txt` : le défaut vu à la taille d'affichage ; un essai vaut pour tout son lot), jamais max sous 400 px sans `--ordre="<citation datée de Voky pour CET objet>"` ; un élément payant refusé tant que Codex a des places (`--codex-impossible=<raison>` sinon) ; refus en code 3, décision au journal `verifications.jsonl` du registre. L'essai : medium rend la même finition, 4,7 fois moins cher. Les GIF partent
   en high (`animer-en-gif` : medium coupait les oreilles de Yier, mesuré). Complexité `--complexite-moyenne` ou `--complexite-haute`
   sur demande seulement (medium du 2026-12-07 au 2026-12-08, high avant). Défauts fixés dans les scripts (`commun.EFFORT`, `commun.COMPLEXITE` de `decor-en-calques`, copiés dans
   `generer-image-api.sh`). Effort `xhigh`
@@ -607,7 +607,7 @@ Chaque étape finit sur son critère. Le bureau d'abord, en entier.
 | Geste | Commande |
 |---|---|
 | Une image par Codex | `scripts/generer-image.sh <prompt.txt> <dossier neuf> [références…]` : le voile d'alpha de Codex (1 à 15 sur toute la toile, plein à 240-254) y est retiré par `scripts/nettoyer-alpha.py`, l'original en `generated-brut.png` |
-| Une image par l'API (une page ; un élément quand Codex est fermé) | `scripts/generer-image-api.sh <prompt.txt> <dossier neuf> <taille> [--transparent] [références…]` |
+| Une image par l'API (une page ; un élément quand Codex est fermé) | `scripts/generer-image-api.sh <prompt.txt> <dossier neuf> <taille> --genre=<genre> --destination=LxH [--essai-rate=<dossier>] [--transparent] [références…]` (vérifié avant l'envoi : `verifier-appel.py`) |
 | Référence contre capture | `scripts/comparer.sh <référence> <capture> <sortie.png> [cote\|pile] [l:h:x:y]` |
 | Taille d'un texte | `node scripts/mesurer-texte.mjs <mesures.json> "<adresse Google Fonts>"` |
 | Contour d'une image détourée | `scripts/contour-alpha.sh <image>…` |

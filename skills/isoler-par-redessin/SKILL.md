@@ -36,7 +36,7 @@ découpe carrée de notre page, avec l'élément au milieu », jamais « morceau
    (kumo : la phrase `OURS` de `maquette/outils/prompts.py`).
 4. **Génération** : Codex, `${CLAUDE_SKILL_DIR}/../maquette-par-reference/scripts/generer-image.sh <prompt> <dossier neuf> <decoupe.png>`
    (16 places par 12 heures, registre du projet ; environ 1 minute par image) ; plafond fermé, l'API (effort medium, complexité basse, la norme ;
-   un cran de plus par essai raté) : `generer-image-api.sh <prompt> <dossier neuf> 1024x1024 --transparent <decoupe.png>` (environ 2 000 jetons en bas ; le voile
+   un cran de plus par essai raté) : `generer-image-api.sh <prompt> <dossier neuf> 1024x1024 --genre=element --destination=<zone où l'élément s'affiche, px CSS> --transparent <decoupe.png>` (environ 2 000 jetons en bas ; le voile
    d'alpha y est retiré comme chez Codex ; un voile plus fort, alpha 16 à 27, passe le seuil 15 de `nettoyer-alpha.py` et élargit la
    boîte : tout pixel à plus de 8 px du dessin plein passe à 0, kumo, 82 630 px sur un nuage, 2026-12-08). La découpe carrée
    seule en entrée.

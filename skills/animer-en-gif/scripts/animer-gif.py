@@ -281,7 +281,8 @@ def main():
     Image.fromarray(envoi(O), 'RGBA').save(out / 'envoi.png'); P = prompt(a.details, a.sans_fantome, a.fenetre, a.personnages)
     champs = dict(model='gpt-image-2.6-sunburst', prompt=P, size=f'{L}x{H}', quality=a.effort, complexity=commun.COMPLEXITE, n='1',
                   output_format='gif', frame_count=str(a.images), frame_duration_ms=str(a.ms), background='transparent')
-    r = commun.appel_images('edits', champs, [('image[]', str(out / 'envoi.png'))])
+    # le vérificateur refuse un GIF par OpenAI : les GIF passent par Nano Banana 3 (Voky, 2026-12-10 ; generer-nb3.py) ; --reposer reste permis
+    r = commun.appel_images('edits', champs, [('image[]', str(out / 'envoi.png'))], verification=dict(genre='gif', destination=(l, h)))
     (out / 'brut.gif').write_bytes(base64.b64decode(r['data'][0]['b64_json']))
     (out / 'element.gif').unlink(missing_ok=True)                 # celui d'un passage d'avant ne correspond plus à ce brut.gif
     brut = dict(images=a.images, ms=a.ms, usage=r.get('usage'), prompt=P, sans_fantome=a.sans_fantome,

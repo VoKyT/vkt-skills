@@ -267,7 +267,8 @@ def _repeindre(P, p, T, m, s, garde, envoi, trous, out, prompt, entiere, h_tranc
         with tempfile.TemporaryDirectory() as tmp:
             Image.fromarray(envoi).save(f'{tmp}/page.png')
             r = commun.appel_images('edits', dict(model=MODELE, prompt=prompt, size=taille, quality=EFFORT, complexity=commun.COMPLEXITE, n='1'),
-                                    [('image[]', f'{tmp}/page.png'), ('mask', trous)])
+                                    [('image[]', f'{tmp}/page.png'), ('mask', trous)],
+                                    verification=dict(genre='trous', destination=(W // 2, H // 2)))   # la page s'affiche à la moitié de ses px
         (out / 'retouche.png').write_bytes(base64.b64decode(r['data'][0]['b64_json']))
         json.dump(dict(usage=r.get('usage'), taille=taille, prompt=prompt), open(out / 'job.json', 'w'), indent=1, ensure_ascii=False)
         brute = Image.open(out / 'retouche.png').resize(P.size); part = noire(brute, m)
@@ -288,7 +289,7 @@ def _repeindre(P, p, T, m, s, garde, envoi, trous, out, prompt, entiere, h_tranc
             Image.fromarray(envoi[b]).save(fp); Image.fromarray(Tk).save(fm)
             taille = f'{W}x{h_tranche}'
             r = commun.appel_images('edits', dict(model=MODELE, prompt=prompt, size=taille, quality=EFFORT, complexity=commun.COMPLEXITE, n='1'),
-                                    [('image[]', fp), ('mask', fm)])
+                                    [('image[]', fp), ('mask', fm)], verification=dict(genre='trous', destination=(W // 2, h_tranche // 2)))
             (out / f'tranche-{k}.png').write_bytes(base64.b64decode(r['data'][0]['b64_json']))
             brute = Image.open(out / f'tranche-{k}.png').resize((W, h_tranche)); t = np.asarray(brute.convert('RGB'))
             zone = np.isin(lab[b], groupes); retouche[b][zone] = t[zone]   # ses groupes, en entier

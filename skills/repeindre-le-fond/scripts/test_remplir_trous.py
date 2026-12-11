@@ -23,7 +23,8 @@ class Double:
     une retouche unie, d'une couleur par appel, à la taille demandée ; ou, avec rendu, l'image que rendu(l, h) donne."""
     def __init__(self, rendu=None): self.appels, self.rendu = [], rendu
 
-    def __call__(self, point, champs, fichiers):
+    def __call__(self, point, champs, fichiers, verification=None):
+        assert verification and verification['genre'] == 'trous', verification   # le vérificateur reçoit chaque appel
         envoi = {nom: np.asarray(Image.open(f)) for nom, f in fichiers}
         self.appels.append(dict(point=point, champs=dict(champs), fichiers=list(fichiers), envoi=envoi))
         l, h = map(int, champs['size'].split('x')); b = io.BytesIO()
@@ -128,7 +129,7 @@ def test_un_trou_plus_haut_qu_une_tranche_se_repeint_en_morceaux_raccordes(tmp_p
     page = np.repeat(ligne[None], H, 0).round().astype(np.uint8)
     trous = _trous(H, L, [(600, 1000, 1000, 4900)]); m = trous[..., 3] < 128
     appels = []
-    def double(point, champs, fichiers):                                             # l'API continue le ciel, avec une dérive de ton
+    def double(point, champs, fichiers, verification=None):                                             # l'API continue le ciel, avec une dérive de ton
         envoi = {nom: np.asarray(Image.open(f)) for nom, f in fichiers}; appels.append(envoi)
         img = envoi['image[]'][..., :3].astype(int); trou = envoi['mask'][..., 3] < 128
         img[trou] = np.broadcast_to(ligne[None].round(), img.shape)[trou]
