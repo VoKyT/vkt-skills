@@ -118,19 +118,17 @@ coupes (814 à 1 294 px sur fond magenta).
 | Morceaux | trois bandes de rangées, trois morceaux par bande ; chaque côté coupé rogné de sa frange (alpha partiel, filet gris, filet clair décalé en bloc : `FILET`) ; 4 px transparents gardés côté dehors (au ras, une crête touchait la rangée 0 et ne se pliait plus) |
 | Aplat | le dedans (relié au côté intérieur du morceau) à la couleur du centre au-delà de 6 px du bord dessiné ; contour, rebord et reflet du rebord gardés |
 | Recoupe | chaque coin recoupé à sa courbe (là où tous ses traits restent à l'ondulation du bord près, plus 1 px, de leur hauteur près de la coupe) plus `MARGE_COIN`, côté dehors gardé, jamais sous le bord dessiné plus l'aplat ; une bande sans trait dessous (fin du bord, dedans relié) qui courbe plus loin que les traits garde sa courbe plus la largeur du fondu (calendrier papier) ; les bords à la même épaisseur. L'intérieur retiré est de l'aplat que le centre et les bords répétés couvrent |
-| Trios | chaque bord et ses deux coins, le dehors ramené en haut : bord coupé sur une période (`FENETRE_KIT`), replié sur son début, coins pliés sur lui. Le pli suit tous les traits (`_traits` : bords du contour et du trait du rebord, passages bruts au sous-pixel) |
-| Fondu | aux trois joints d'un bord, l'écart de couleur par rangée ajouté en rampe douce aux pixels clairs |
+| Débord | un morceau dont le contour, près des joints, dépasse celui d'un voisin de plus de `DEBORD` (8 px) est décalé d'autant côté dehors, jamais plié ; une coupe ne s'y pose pas (barre de l'éphéméride plus large que la carte de 33 px : pliée, elle perdait son débord ; Nano Banana 3, 21 px : coupée dans la barre) |
+| Trios | chaque bord et ses deux coins, le dehors ramené en haut : bord coupé sur une période (`FENETRE_KIT`), replié sur son début, coins pliés sur lui. Le pli suit tous les traits (`_traits` : bords du contour et du trait du rebord, passages bruts au sous-pixel). Colonne pleine : médiane plus claire qu'un trait (`TRAIT`) ; à 150, la barre rose (luma 148) ne se coupait pas, son trait marchait d'1 px |
+| Fondu | aux trois joints d'un bord, l'écart de couleur par rangée ajouté en rampe douce aux pixels clairs, et à une bande d'un ton moyen loin d'un trait (la barre rose : ΔE 1,07 → 0,55) |
 | Égalisation | coins égaux par rangée et par colonne ; chaque bord aussi épais que ses coins (grille 3 × 3 franche) |
-| Raccords | `coin\|bord`, `bord\|bord` (contour et fin du bord, px), `ecart` et `bord\|centre` (ΔE), `traits` (saut d'un trait à un joint, `TRAITS_MAX`), `dents` (zigzag d'un trait près d'une coupe, `DENTS_MAX`), `taches` (saut de clarté d'une bande claire là où le fondu peint, `TACHES_MAX`) |
+| Raccords | `coin\|bord`, `bord\|bord` (contour et fin du bord, px), `ecart` et `bord\|centre` (ΔE), `traits` (saut d'un trait à un joint, `TRAITS_MAX`), `dents` (zigzag d'un trait près d'une coupe, `DENTS_MAX`), `taches` (saut de clarté d'une bande claire là où le fondu peint, `TACHES_MAX`) ; côté coin, lus où il prolonge le bord (`_droit` : traits, contour et fin à `DEBORD` près), le bout d'une barre est du dessin |
 
 Écartés : le panneau entier coupé en 3 × 3 et posé en `border-image` (fuites) ; plier sur le contour et la fin du bord seuls (la
 fin du bord, entière et bruitée, dentait les coins de 0,8 à 2,1 px ; le trait violet du mois gardait une marche de 1,4 px) ; lisser
 les traits (le joint glissait d'un tiers de pixel) ; fondre en recopiant la boucle rangée par rangée (le rebord d'une autre
-profondeur y posait des plaques claires). Les deux kits du mois, le calendrier papier et le trieur-feuille sont les cas réels des tests (`scripts/kits-reels/`).
-
-**Défaut connu, non corrigé** (2026-12-11, face de l'éphéméride de kumo) : une bande du haut qui déborde de la carte (barre rose
-plus large de 11 px de chaque côté) perd ce débord au recadrage des morceaux ; le trait sous la bande descend d'un pixel entre coin et
-bord (code 1 : `bord|centre` 69, `dents` 99, `traits` 1,3). En attendant : une bande à la largeur exacte de la carte dans le prompt.
+profondeur y posait des plaques claires). Cas réels des tests (`scripts/kits-reels/`) : les deux kits du mois, le calendrier papier,
+le trieur-feuille, la face de l'éphéméride (Codex) et sa version Nano Banana 3 (barre qui déborde de 33 et 21 px).
 
 ## Mesures
 
@@ -155,3 +153,4 @@ Plaques de kumo (2026-12-09, `paillasse/agents/panneaux/` de `kumo-maquettes`) :
 | Nano Banana 3 | kit du mois d'un autre agent, ajusté : traits 0,12 px, dents 0,34, taches 0,84 ; son rebord porte un reflet clair dessiné, gardé |
 | Poids | WebP sans perte 86, 31 et 42 Ko (huit morceaux ; le centre est une couleur CSS) |
 | Mobile | plus petite plaque : mois 173 × 177 px, blanche 116 × 125, carte 162 × 143 (avant la recoupe : 295 × 259, 278 × 277, 258 × 256) |
+| Éphéméride | face Codex (2026-12-11) : code 0, traits 0,17, taches 0,27, ΔE 0,55 ; plus petite plaque 426 × 289 px au trait du kit, débord compris |

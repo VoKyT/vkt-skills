@@ -450,3 +450,69 @@ def test_aplat_garde_le_reflet_du_rebord():
     q = _aplat(p.copy(), np.array(centre, float), 'gdb')
     assert np.array_equal(q[4:22], p[4:22]), 'le rebord et son reflet ne bougent pas'
     assert (q[34:, :, :3] == centre).all(), 'le dedans, loin du trait, est à la couleur du centre'
+
+
+def assembler_rangee(m, largeur, haut='haut', coins=('coin-hg', 'coin-hd')):
+    """La rangée d'un bord posée comme le CSS : ses deux coins fixes, le bord répété en `round` (un nombre entier de tuiles, chacune
+    étirée à sa place) entre eux ; RGBA, et la colonne de chaque joint coin|bord (la première du bord, la première du coin droit)."""
+    g, b, d = m[coins[0]], m[haut], m[coins[1]]; h = max(g.height, b.height, d.height); libre = largeur - g.width - d.width
+    n = max(1, round(libre / b.width)); toile = Image.new('RGBA', (largeur, h))
+    for i in range(n):
+        a, z = g.width + round(i * libre / n), g.width + round((i + 1) * libre / n)
+        toile.alpha_composite(b.resize((z - a, b.height), Image.LANCZOS), (a, 0))
+    toile.alpha_composite(g, (0, 0)); toile.alpha_composite(d, (largeur - d.width, 0))
+    return np.asarray(toile), (g.width, largeur - d.width)
+
+
+def rangees_sombres(p, x, sous):
+    """Rangées (début, fin) du premier trait sombre (luma < 110, opaque) sous la rangée `sous` dans la colonne x."""
+    c = p[:, x].astype(int); s = (c[:, :3] @ np.array([299, 587, 114]) // 1000 < 110) & (c[:, 3] > 200); s[:sous] = False
+    y = np.flatnonzero(s); y0 = int(y[0]); y1 = y0
+    while y1 + 1 < len(s) and s[y1 + 1]: y1 += 1
+    return y0, y1
+
+
+def premiere_opaque(im, rangees, f=np.median):
+    """Première colonne opaque (alpha ≥ 128), médiane (ou `f`) sur les rangées données."""
+    a = np.asarray(im)[rangees, :, 3] >= 128; return float(f(a.argmax(1)[a.any(1)]))
+
+
+def test_kit_reel_bande_debordante(tmp_path):
+    """Le kit réel de la face de l'éphéméride (Codex, kumo, 2026-12-11) : une barre rose en haut, plus large que la carte de 33 px
+    de chaque côté, et un trait sombre sous elle. La barre (luma 148) ne comptait pas comme une colonne pleine : le bord du haut ne se
+    coupait ni ne se pliait, le trait sous la barre descendait d'1 px au joint ; les bords gauche et droit pliaient le coin sur eux et
+    le débord se perdait. Ajusté : code 0, le débord gardé (bords et coins du bas décalés d'autant côté dehors), le trait sous la barre
+    au même niveau des deux côtés de chaque joint coin|bord de la rangée posée comme le CSS, la barre sans couture de couleur."""
+    from trancher import trancher_kit, _traits, TRAITS_MAX
+    brut = trancher_kit(Image.open(KITS_REELS / 'ephemeride.webp')); hb = brut['coin-hg'].height
+    debord = premiere_opaque(brut['coin-hg'], slice(hb - 16, hb)) - premiere_opaque(brut['coin-hg'], slice(0, hb), np.min)
+    assert debord >= 30, debord
+    r, j = cli_kit(tmp_path, Image.open(KITS_REELS / 'ephemeride.webp'), '--ajuster')
+    assert r.returncode == 0, r.stdout + r.stderr
+    from trancher import COUTURE_MAX
+    assert j['raccords']['ecart'] <= COUTURE_MAX, j['raccords']           # la barre (luma 148) fondue aussi : ΔE 1,07, une couture au zoom ×3
+    m = {n: Image.open(tmp_path / 'sortie' / f'{n}.png').convert('RGBA') for n in NOMS}
+    for coin, bord, bas, miroir in (('coin-hg', 'gauche', 'coin-bg', False), ('coin-hd', 'droite', 'coin-bd', True)):
+        c, e, k = (m[n].transpose(Image.Transpose.FLIP_LEFT_RIGHT) if miroir else m[n] for n in (coin, bord, bas))
+        carte = premiere_opaque(c, slice(c.height - 16, c.height)); barre = premiere_opaque(c, slice(0, c.height), np.min)
+        assert abs((carte - barre) - debord) <= 2, (coin, carte - barre, debord)              # le débord gardé
+        assert abs(premiere_opaque(e, slice(0, e.height)) - carte) <= 1, (bord, premiere_opaque(e, slice(0, e.height)), carte)
+        assert abs(premiere_opaque(k, slice(0, 16)) - carte) <= 1, (bas, premiere_opaque(k, slice(0, 16)), carte)
+    for largeur in (900, 1100, 1337):
+        p, joints = assembler_rangee(m, largeur); t = _traits(p)
+        assert t.shape[0] == 4, t.shape                                          # contour (2 bords), trait sous la barre (2 bords)
+        for x in joints:
+            assert np.abs(t[2:, x - 1] - t[2:, x]).max() <= TRAITS_MAX, (largeur, x, t[2:, x - 2:x + 2])
+            assert rangees_sombres(p, x - 1, int(t[1, x]) + 4) == rangees_sombres(p, x, int(t[1, x]) + 4), (largeur, x)
+
+
+def test_kit_reel_bande_debordante_nb3_garde_son_trait():
+    """Le kit Nano Banana 3 de la même face (débord de 21 px) : ajusté, la rangée du haut se recoupait à 106 px, dans la barre (le
+    coin plié de 21 px sur le bord gauche) ; le trait sous la barre et le dedans disparaissaient. Il reste, sous la barre, sur toute
+    la rangée du haut."""
+    from trancher import trancher_kit, ajuster_kit, _traits, APLAT
+    m = ajuster_kit(trancher_kit(Image.open(KITS_REELS / 'ephemeride-nb3.webp')))
+    for n in ('coin-hg', 'haut', 'coin-hd'):
+        t = _traits(np.asarray(m[n])); x = slice(m[n].width // 2, m[n].width) if n == 'coin-hg' else slice(0, m[n].width // 2) if n == 'coin-hd' else slice(None)
+        assert t.shape[0] == 4 and np.isnan(t[:, x]).mean() < 0.05, (n, t.shape)
+        assert m[n].height >= np.nanmax(t[3]) + APLAT[1], (n, m[n].height, np.nanmax(t[3]))

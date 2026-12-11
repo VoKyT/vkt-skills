@@ -127,13 +127,15 @@ def _prend(v, x):
     x = np.asarray(x); ok = (x >= 0) & (x < len(v)); out = np.full(x.shape, np.nan); out[ok] = v[x[ok]]; return out
 
 
-def _coupes(gauche, boucle, droite, profil=None, fenetre=FENETRE):
+def _coupes(gauche, boucle, droite, profil=None, fenetre=FENETRE, debord=None):
     """Les quatre coupes (i, j, cg, cd) choisies ensemble : la boucle gardée en [i, j), l'embout gauche jusqu'à cg compris, le droit
     depuis cd. La colonne j (début de la boucle suivante) a le contour de i sur FENETRE colonnes de part et d'autre, à 1 px près (2
     si rien ne tient), sa pente est douce ; la fin de l'embout gauche a la forme de la boucle avant j, le début du droit celle de
     la boucle depuis i (FORME colonnes, à un décalage près, compté PLI fois : le pli le rattrape), rognés de BORD_MAX de leur
     largeur au plus côté coupe. Parmi les coupes dont les embouts raccordent le mieux : écart de couleur entre i et j sous la
-    moitié du seuil, puis la boucle la plus large. None sans coupe possible."""
+    moitié du seuil, puis la boucle la plus large. debord (kit 3 × 3) : une coupe d'embout dont le contour s'écarte de plus de
+    `debord` de celui de la boucle (médiane) n'en est pas une (le coin de Nano Banana 3, coupé dans sa barre, s'y pliait de 20 px).
+    None sans coupe possible."""
     profil = profil or _contours                                                 # un kit 3 × 3 donne le sien (_profil_kit)
     hb, bb, pb = profil(boucle); hg, bg, pg = profil(gauche); hd, bd, pd = profil(droite); w = boucle.width
     I = np.arange(0, int(w * 0.35)); J = np.arange(int(w * 0.65), w)
@@ -144,6 +146,8 @@ def _coupes(gauche, boucle, droite, profil=None, fenetre=FENETRE):
     ok = pb[I][:, None] & pb[J][None] & (pente[J][None] <= 1) & ~np.isnan(D)
     CG = [x for x in range(gauche.width - 1, gauche.width - 1 - max(1, int(gauche.width * BORD_MAX)), -1) if pg[x]]
     CD = [x for x in range(0, max(1, int(droite.width * BORD_MAX))) if pd[x]]
+    if debord is not None:
+        niveau = np.nanmedian(hb); CG = [x for x in CG if abs(hg[x] - niveau) <= debord]; CD = [x for x in CD if abs(hd[x] - niveau) <= debord]
     if not CG or not CD: return None
     # l'embout gauche a la forme de la boucle d'avant j : g(cg - k) - g(cg) ~ boucle(j - 1 - k) - boucle(j - 1), k < FORME ; le droit,
     # celle d'après i : d(cd + k) - d(cd) ~ boucle(i + k) - boucle(i) ; plus PLI fois le décalage à plier
@@ -281,6 +285,9 @@ DEDANS = 8.0                   # ΔE à la couleur du centre au-delà duquel un 
 APLAT = (2, 6)                 # le dedans passe à la couleur du centre à partir de 6 px du bord dessiné, en fondu depuis 2 px
 DEHORS = 4                     # px transparents gardés du côté du dehors de chaque morceau : au ras, le contour d'une crête touchait la
                                # rangée 0, son sous-pixel était faux (−0,5) et un pli ne pouvait pas le remonter (une marche de 1 px)
+DEBORD = 8                     # px : un morceau dont le contour, près d'un joint, est plus haut que celui d'un voisin de plus que cela
+                               # déborde (barre plus large que la carte, face de l'éphéméride : 33 px) ; les écarts de dessin des kits
+                               # réels sans débord font 2 px au plus (huit kits, 2026-12-11), le pli les rattrape ; débords : 21 à 33 px
 MARGE_COIN = 16               # px gardés après la courbe d'un coin (là où ses traits deviennent droits), côté coupe ; à 8, le reflet
                                # dessiné d'un coin de Nano Banana 3 entrait dans le fondu, 12 tient sur les quatre kits ; 16 en réserve
 FILET = 1.0                    # ΔE médian des pixels clairs d'une ligne coupée à la ligne trois pixels plus loin au-delà duquel elle est
@@ -374,14 +381,15 @@ def _fins(bord):
 
 def _profil_kit(couleur):
     """Le profil d'un morceau ramené le dehors en haut, par colonne : contour extérieur (au sous-pixel), fin du bord dessiné (trait,
-    rebord, trait intérieur : la première rangée du dedans), colonne pleine (opaque du contour au bas, claire)."""
+    rebord, trait intérieur : la première rangée du dedans), colonne pleine (opaque du contour au bas, de médiane plus claire qu'un
+    trait : luma ≥ TRAIT). Au seuil de 150, la barre rose de l'éphéméride (luma 148) n'était pas pleine : son bord ne se coupait pas."""
     lab = _lab(couleur)
     def profil(im):
         p = _rgba(im); haut, _, _ = _contours(im); op = p[..., 3] >= OPAQUE
         fin = _fins((p[..., 3] < 250) | (np.linalg.norm(_lab(p[..., :3]) - lab, axis=-1) > DEDANS))
         luma = p[..., :3].astype(int) @ np.array([299, 587, 114]) // 1000; pleine = np.zeros(im.width, bool)
         for x in np.flatnonzero(~np.isnan(haut)):
-            t = int(math.ceil(haut[x])); pleine[x] = op[t:, x].all() and np.median(luma[t:, x]) > 150
+            t = int(math.ceil(haut[x])); pleine[x] = op[t:, x].all() and np.median(luma[t:, x]) >= TRAIT
         return haut, fin, pleine
     profil.couleur = couleur                                                    # la couleur du centre, pour _courbe_bande
     return profil
@@ -538,15 +546,46 @@ def _recouper_coins(g, b, d, profil):
     return g, d
 
 
+def _niveau(e, cote):
+    """Hauteur médiane du contour d'un morceau (le dehors en haut) sur 16 colonnes près de son joint (cote 'droit' ou 'gauche'), ou
+    sur tout le morceau (None : le bord) ; None sans contour."""
+    h = _contours(e)[0]; h = h[-16:] if cote == 'droit' else h[:16] if cote == 'gauche' else h
+    return None if np.isnan(h).all() else float(np.nanmedian(h))
+
+
+def _droit(e, cote, b, profil):
+    """Colonnes d'un coin (le dehors en haut), comptées depuis sa coupe (cote 'droit' ou 'gauche'), qui prolongent le bord b : son
+    compte de traits, contour et fin du bord dessiné à DEBORD des siens ; au-delà, le dessin propre du coin (le bout d'une barre qui
+    déborde, sa courbe)."""
+    (h, f, _), (hb, fb, _), tb = profil(e), profil(b), _traits(_rgba(b))
+    if np.isnan(hb).all() or np.isnan(fb).all() or not tb.shape[0]: return e.width
+    ok = ((np.abs(h - np.nanmedian(hb)) <= DEBORD) & (np.abs(f - np.nanmedian(fb)) <= DEBORD)
+          & ~np.isnan(_traits(_rgba(e), tb.shape[0])).any(0))
+    ok = ok[::-1] if cote == 'droit' else ok
+    return int((~ok).argmax()) if not ok.all() else e.width
+
+
+def _aligner_debord(pieces):
+    """Le trio (le dehors en haut) aligné sur le morceau dont le contour, près des joints, est le plus bas : chaque morceau plus haut
+    de plus de DEBORD est descendu d'autant, arrondi au pixel (rangées transparentes du côté du dehors) ; le pli rattrape le reste.
+    Sans cela, un coin dont la barre déborde de la carte (face de l'éphéméride, 33 px) se pliait sur le bord et perdait son débord,
+    ou se coupait dans la barre (Nano Banana 3, 21 px : la rangée du haut perdait le trait sous la barre)."""
+    niveaux = [_niveau(e, c) for e, c in zip(pieces, ('droit', None, 'gauche'))]
+    if None in niveaux: return pieces
+    bas = max(niveaux)
+    return [Image.fromarray(np.pad(_rgba(e), ((round(bas - v), 0), (0, 0), (0, 0))), 'RGBA') if bas - v > DEBORD else e
+            for e, v in zip(pieces, niveaux)]
+
+
 def _ajuster_trio(g, b, d, profil):
     """Un bord et ses deux coins, le dehors en haut, réglés comme le kit du nuage-titre : coins recoupés à leur courbe
     (_recouper_coins) ; même hauteur (celle du plus haut coin : le
     plus court prolongé de sa coupe, le bord rogné de son dedans), le bord coupé sur deux colonnes de même profil (contour et fin du
     bord) puis replié sur son début (_replier_bande), les coins rognés côté coupe et pliés sur lui (le gauche sur sa fin, le droit sur
     son début), tous leurs traits suivis (_plier_bord), le rebord fondu à ses joints par écart (_fondre_kit)."""
-    g, d = _recouper_coins(g, b, d, profil)
+    g, d = _recouper_coins(g, b, d, profil); g, b, d = _aligner_debord([g, b, d])
     h = max(g.height, d.height); g, b, d = _hauteur(g, h), _hauteur(b, h), _hauteur(d, h)
-    coupes = _coupes(g, b, d, profil, FENETRE_KIT)
+    coupes = _coupes(g, b, d, profil, FENETRE_KIT, DEBORD)
     if coupes is None: return g, b, d
     i, j, cg, cd = coupes
     b = _replier_bande(b.crop((i, 0, j, h))); tb = _combler(_traits(_rgba(b))); w = b.width; k = np.arange(max(g.width, d.width))
@@ -566,7 +605,10 @@ def _fondre_kit(g, b, d):
     clairs des n colonnes qui y mènent : la fin du bord vers son début, le coin gauche vers la fin du bord, le droit vers son début.
     Un écart et non une recopie : la boucle recopiée rangée par rangée posait le rebord d'une autre profondeur, une plaque claire."""
     n = _largeur_fondu(b.height); monte = np.array([((k + 1) / n) ** 2 * (3 - 2 * (k + 1) / n) for k in range(n)])   # 1 au joint
-    def clairs(p): return (p[..., 3] >= 250) & (p[..., :3].astype(int) @ np.array([299, 587, 114]) // 1000 > 150)
+    def clairs(p):
+        op = p[..., 3] >= 250; luma = p[..., :3].astype(int) @ np.array([299, 587, 114]) // 1000; trait = op & (luma < TRAIT); pres = trait.copy()
+        for k in (1, 2): pres[k:] |= trait[:-k]; pres[:-k] |= trait[k:]
+        return op & ((luma > 150) | ((luma >= TRAIT) & ~pres))     # une bande d'un ton moyen (la barre rose, luma 148), pas la frange d'un trait
     def ecart(pa, xa, pb, xb):
         ok = clairs(pa)[:, xa].all(1) & clairs(pb)[:, xb].all(1)
         o = np.where(ok[:, None], pb[:, xb, :3].astype(float).mean(1) - pa[:, xa, :3].astype(float).mean(1), 0.0).clip(-24, 24)
@@ -631,15 +673,22 @@ def defauts_kit(m):
     DENTS_MAX, sur ZONE_KIT colonnes de chaque côté d'un joint, la moitié d'un morceau au plus ; une colonne d'un autre compte de
     traits vaut 99 ; une courbe, de seconde différence d'un seul signe, n'en a pas), taches (L*, plus grand saut de la clarté
     médiane d'une bande claire entre deux traits, ou du dedans, d'une colonne à la suivante, là où le fondu peint : _largeur_fondu
-    colonnes de chaque côté ; plus loin, un reflet dessiné, comme ceux des coins de Nano Banana 3, n'est pas un défaut de l'outil)."""
-    tr, de, ta = [0.0], [0.0], [0.0]
+    colonnes de chaque côté ; plus loin, un reflet dessiné, comme ceux des coins de Nano Banana 3, n'est pas un défaut de l'outil).
+    Côté coin, la zone s'arrête où le coin cesse de prolonger le bord (_droit) : au-delà, c'est son dessin (le bout d'une barre qui
+    déborde y valait dents 99, taches 40) ; les taches s'arrêtent APLAT[1] px plus tôt, l'aplat y suit encore ce dessin (l'ombre du
+    trait sous la barre, au coin intérieur qu'il fait avec la carte, sautait de 2 à 2,5)."""
+    tr, de, ta = [0.0], [0.0], [0.0]; profil = _profil_kit(_couleur_centre(m['centre']))
     for trio, sens in TRIOS:
         g, b, d = (_tourner(m[n], sens) for n in trio); h = max(x.height for x in (g, b, d)); nf = _largeur_fondu(b.height)
         A = np.concatenate([np.pad(_rgba(x), ((0, h - x.height), (0, 0), (0, 0))) for x in (g, b, b, d)], 1)
         t = _traits(A); n, w = t.shape; Lab = _lab(A[..., :3])[..., 0]
         bandes = [(k, k + 1) for k in range(1, n - 1, 2)] + [(n - 1, None)]
         for j, (la, lb) in zip((g.width, g.width + b.width, g.width + 2 * b.width), ((g, b), (b, b), (b, d))):
-            za, zb = min(ZONE_KIT, la.width // 2), min(ZONE_KIT, lb.width // 2)
+            za, zb = min(ZONE_KIT, la.width // 2), min(ZONE_KIT, lb.width // 2); ta_, tb_ = za, zb
+            if la is g:
+                r = _droit(g, 'droit', b, profil); za = min(za, r); ta_ = min(za, r - APLAT[1]) if r < g.width else za
+            if lb is d:
+                r = _droit(d, 'gauche', b, profil); zb = min(zb, r); tb_ = min(zb, r - APLAT[1]) if r < d.width else zb
             tr.append(float(np.abs(t[:, j - 1] - t[:, j]).max()) if n and not np.isnan(t[:, j - 1:j + 1]).any() else 99.0)
             for lo, hi in ((j - za, j), (j, j + zb)):
                 z = t[:, lo:hi]
@@ -648,7 +697,7 @@ def defauts_kit(m):
                 if zig.size: de.append(float(np.where(zig, np.minimum(np.abs(d2[:, 1:]), np.abs(d2[:, :-1])), 0).max()))
             for a, c in bandes:
                 cl = []
-                for x in range(j - min(za, nf), j + min(zb, nf)):
+                for x in range(j - min(ta_, nf), j + min(tb_, nf)):
                     if np.isnan(t[:, x]).any(): cl.append(np.nan); continue
                     y0 = int(np.ceil(t[a, x])) + 1; y1 = int(np.floor(t[c, x])) - 1 if c is not None else y0 + 8
                     cl.append(float(np.median(Lab[y0:y1 + 1, x])) if y1 >= y0 else np.nan)
@@ -672,7 +721,9 @@ def raccords_kit(m):
         cb += [ecart(P[0], g.width - 1, P[1], 0), ecart(P[1], b.width - 1, P[2], 0)]; bb.append(ecart(P[1], b.width - 1, P[1], 0))
         ec += [_delta(G, g.width - 1, B, 0), _delta(B, b.width - 1, B, 0), _delta(B, b.width - 1, D, 0)]
         for x, (t, f, _) in ((b, P[1]), (g, P[0])):
-            q = _rgba(x); y0 = int(np.nanmax(f)) + APLAT[1] if not np.all(np.isnan(f)) else q.shape[0]
+            q = _rgba(x)
+            if x is g: k = x.width - _droit(g, 'droit', b, profil); q, f = q[:, k:], f[k:]   # la part du coin qui prolonge le bord, pas sa barre
+            y0 = int(np.nanmax(f)) + APLAT[1] if not np.all(np.isnan(f)) else q.shape[0]
             z = q[y0:][q[y0:, :, 3] >= 250][:, :3]
             if z.size: dc.append(float(np.linalg.norm(np.median(_lab(z), 0) - _lab(couleur))))
     return {'coin|bord': max(cb), 'bord|bord': max(bb), 'ecart': round(max(ec), 2), 'bord|centre': round(max(dc) if dc else 0.0, 2),
