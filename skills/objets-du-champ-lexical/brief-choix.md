@@ -17,7 +17,10 @@ Ta tâche : choisis les objets de l'application, chacun tiré d'un de ces mots, 
 - **Un objet par bloc.** Le bloc principal est le vrai objet du sujet, vu de face.
 - **Une fenêtre qui s'ouvre d'un bloc prend l'objet de ce bloc** : ne lui en donne pas. **Une fenêtre qui s'ouvre de l'en-tête**
   (`"ouvre_depuis": "entete"`) **a le sien.**
-- **Le décor complète jusqu'à 10** : 10 moins les blocs, moins les fenêtres de l'en-tête.
+- **Le décor va jusqu'à 10, sans obligation de remplir** : 10 moins les blocs, moins les fenêtres de l'en-tête, au plus ; un mot
+  qui ne donne pas d'objet juste reste sans objet (Voky : « On n'est pas forcément obligé de toujours remplir notre vue »).
+- **Chaque objet tient au sujet lui-même**, jamais à une donnée du moment : un mois, un jour ou une valeur que la page affiche ne
+  donne pas d'objet (la feuille d'automne de « novembre » a été retirée : « le calendrier n'a pas toujours un rapport avec feuille »).
 - **Une seule forme par objet** (Voky : « Laissons tomber les deuxièmes formes »).
 - Chaque objet est concret et se dessine de face. Un mot abstrait (« mois ») ne compte que par un objet qui le dit clairement.
 - **Tous dissemblables**, c'est la règle qui compte le plus (Voky : « il faut pas des objets qui sont trop en lien entre eux, parce
@@ -30,5 +33,5 @@ Ta tâche : choisis les objets de l'application, chacun tiré d'un de ces mots, 
 Rends, dans ton dernier message, en français, sans rien écrire sur le disque : un tableau, une ligne par objet (rôle : bloc, fenêtre
 ou décor ; ce qu'il habille : la clé du bloc ou de la fenêtre, « — » pour le décor ; mot et rang ; l'objet ; sa description anglaise
 en une phrase, de face ; pourquoi il se lit comme « <sujet> »), puis, en trois lignes au plus, les mots hauts écartés et pourquoi.
-C'est fini quand chaque bloc et chaque fenêtre de l'en-tête a son objet, le décor complète jusqu'à 10, et les objets sont
-dissemblables deux à deux.
+C'est fini quand chaque bloc et chaque fenêtre de l'en-tête a son objet, le décor a ses objets justes (10 en tout au plus), et les
+objets sont dissemblables deux à deux.

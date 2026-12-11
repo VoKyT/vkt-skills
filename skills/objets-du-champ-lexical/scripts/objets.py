@@ -5,7 +5,7 @@ Usage : objets.py verifier <objets.json> <blocs.json>
 Sortie : une erreur par ligne et le code 1, ou « juste : N objets » et le code 0.
 
 Règles (Voky, 2026-12-10) : MAXIMUM objets au plus, fenêtres comprises ; un objet par bloc ; une fenêtre qui s'ouvre d'un bloc prend
-l'objet de ce bloc (elle n'en a pas à elle) ; une fenêtre de l'en-tête a le sien ; le décor complète jusqu'à MAXIMUM ; un seul
+l'objet de ce bloc (elle n'en a pas à elle) ; une fenêtre de l'en-tête a le sien ; le décor va jusqu'à MAXIMUM, sans obligation de remplir (« 5d ») ; un seul
 porte-titre, l'objet du bloc titre (aucun sans bloc titre) ; pas de visage sur un objet de décor.
 Schémas (plan PROMPT-20261210-002 de kumo, Task 2.1) :
   blocs.json  = {"application": {"titre_page", "terme" (le mot de mots.py), "histoire_en", "sujet_en", "ou_vit_en", "differences_en", "monde_en", "variantes_en",
@@ -69,9 +69,6 @@ def verifier(objets: dict, structure: dict) -> list[str]:
     requis = len(blocs) + entete
     if requis > MAXIMUM:
         e.append(f'{requis} blocs et fenêtres, {MAXIMUM} au plus')
-    else:
-        decor = sum(1 for o in obj if o.get('role') == 'decor')
-        if decor != MAXIMUM - requis: e.append(f'décor : {decor}, attendu {MAXIMUM - requis}')
 
     titres = [b['cle'] for b in blocs if b.get('titre')]
     porteurs = [o for o in obj if o.get('porte_titre')]

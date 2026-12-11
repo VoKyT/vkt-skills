@@ -16,7 +16,13 @@ Schémas des deux : `scripts/objets.py` (en-tête).
 - **Un objet par bloc** (`role: "bloc"`, `pour` : la clé du bloc) ; le titre compte comme un bloc (« 55a »).
 - **Une fenêtre qui s'ouvre d'un bloc prend l'objet de ce bloc** : elle n'a pas d'objet à elle.
 - **Une fenêtre qui s'ouvre de l'en-tête a le sien** (`role: "fenetre"`) ; l'en-tête et les personnages n'en ont pas.
-- **Le décor complète jusqu'à 10** (`role: "decor"`) ; si blocs et fenêtres de l'en-tête dépassent 10, la structure se revoit avec Voky.
+- **Le décor va jusqu'à 10, sans obligation de remplir** (`role: "decor"`) : « On n'est pas forcément obligé de toujours remplir
+  notre vue de l'application » (« 5d ») ; un mot qui ne donne pas d'objet juste reste sans objet. Si blocs et fenêtres de l'en-tête
+  dépassent 10, la structure se revoit avec Voky.
+- **Chaque objet tient au sujet lui-même, jamais à une donnée du moment** : la feuille d'automne venait de « novembre », le mois
+  affiché ; « le calendrier n'a pas toujours un rapport avec feuille » (Voky, « 5d »), elle est retirée.
+- **La page ne montre que les objets de la liste** : « il faut toujours respecter nos objets de notre liste » ; le prompt le dit, et
+  un objet hors liste peint par le générateur (arc-en-ciel, champignons) ne se redessine pas.
 - **Une seule forme par objet** : « Laissons tomber les deuxièmes formes ».
 - **Dissemblables** : « il faut pas des objets qui sont trop en lien entre eux, parce que sinon ça fait doublon » (pas deux livres, deux
   grilles, deux objets du ciel ; aucun qui double un bloc).
@@ -41,7 +47,7 @@ Schémas des deux : `scripts/objets.py` (en-tête).
 *Fini quand : `objets.py verifier` rend le code 0 et Voky a validé les objets, rangés dans `maquette/objets/<app>.json`.*
 
 ## Exemple mesuré
-Calendrier de kumo (2026-12-10, « 48a », « 64a ») : 3 blocs (mois, réglages, titre), 2 fenêtres de l'en-tête, 5 décors.
+Calendrier de kumo (2026-12-10, « 48a », « 64a ») : 3 blocs (mois, réglages, titre), 2 fenêtres de l'en-tête, 4 décors.
 Blocs : calendrier en papier (mois, 2), trieur à soufflets (organisation, 22), éphéméride porte-titre (10). En-tête : agenda (4),
-chevalet de planning (6). Décor : soleil (jour, 3), semainier (semaine, 5), tampon dateur (date, 7), sablier (temps, 21), feuille
-d'automne (novembre, 17). Écartés : les abstraits, l'almanach (doublon de l'agenda), le télescope (doublon du soleil).
+chevalet de planning (6). Décor : soleil (jour, 3), semainier (semaine, 5), tampon dateur (date, 7), sablier (temps, 21) ; la feuille
+d'automne (novembre, 17) retirée ensuite (« 5d »), sans remplaçant : 9 objets. Écartés : les abstraits, l'almanach (doublon de l'agenda), le télescope (doublon du soleil).

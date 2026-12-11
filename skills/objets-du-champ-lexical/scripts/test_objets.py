@@ -40,9 +40,12 @@ def test_dix_au_plus():
     assert '11 objets, 10 au plus' in verifier(o, s)
 
 
-def test_decor_complete_jusqu_au_maximum():
-    s = structure(); o = objets_justes(s, decor=4)
-    assert 'décor : 4, attendu 5' in verifier(o, s)
+def test_decor_sans_obligation_de_remplir():
+    """Voky, 2026-12-10 (« 5d ») : « On n'est pas forcément obligé de toujours remplir notre vue de l'application » : 3 + 2 + 4 = 9
+    objets passent, et un décor vide aussi."""
+    s = structure()
+    assert verifier(objets_justes(s, decor=4), s) == []
+    assert verifier(objets_justes(s, decor=0), s) == []
 
 
 def test_trop_de_blocs():

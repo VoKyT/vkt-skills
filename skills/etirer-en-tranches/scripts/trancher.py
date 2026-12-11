@@ -383,6 +383,7 @@ def _profil_kit(couleur):
         for x in np.flatnonzero(~np.isnan(haut)):
             t = int(math.ceil(haut[x])); pleine[x] = op[t:, x].all() and np.median(luma[t:, x]) > 150
         return haut, fin, pleine
+    profil.couleur = couleur                                                    # la couleur du centre, pour _courbe_bande
     return profil
 
 
@@ -462,6 +463,11 @@ def _dedans(p, couleur, cotes):
         r = e
 
 
+def _eroder(m):
+    """Le masque érodé d'un pixel (4-connexité)."""
+    e = m.copy(); e[1:] &= m[:-1]; e[:-1] &= m[1:]; e[:, 1:] &= m[:, :-1]; e[:, :-1] &= m[:, 1:]; return e
+
+
 def _aplat(p, couleur, cotes):
     """Le dedans (_dedans) à la couleur du centre : au-delà de APLAT[1] px du bord dessiné (érosions successives), en fondu depuis
     APLAT[0] px ; seuls les pixels opaques bougent, le trait, sa frange et le rebord (son reflet compris) jamais. Le centre et les
@@ -469,39 +475,66 @@ def _aplat(p, couleur, cotes):
     reflet du rebord aplati y faisait un rectangle clair (coins de Nano Banana 3, 2026-12-09)."""
     m = _dedans(p, couleur, cotes); d = np.zeros(m.shape)                       # 0 sur le bord dessiné
     for k in range(1, APLAT[1] + 1):
-        e = m.copy(); e[1:] &= m[:-1]; e[:-1] &= m[1:]; e[:, 1:] &= m[:, :-1]; e[:, :-1] &= m[:, 1:]
-        d[m & ~e] = k; m = e
+        e = _eroder(m); d[m & ~e] = k; m = e
     d[m] = APLAT[1] + 1
     poids = (np.clip((d - APLAT[0]) / (APLAT[1] - APLAT[0]), 0, 1) * (p[..., 3] >= 250))[..., None]
     q = p.astype(float); q[..., :3] += poids * (np.asarray(couleur, float) - q[..., :3])
     return q.round().clip(0, 255).astype(np.uint8)
 
 
-def _courbe(e, cote, n, ecart):
-    """Colonnes que prend la courbe d'un coin, le dehors en haut, comptées de son côté du dehors (cote : côté de sa coupe) : jusqu'à
-    la dernière colonne dont un trait (n traits, ceux du bord) s'écarte de plus de `ecart` de sa hauteur près de la coupe (médiane
-    de 16 colonnes), ou se compte autrement ; None sans traits lisibles près de la coupe."""
-    t = _traits(_rgba(e), n); w = e.width
-    if not n or w < 32: return None
-    ref = np.nanmedian(t[:, w - 16:] if cote == 'droit' else t[:, :16], 1) if not np.isnan(t[:, w - 16:] if cote == 'droit' else t[:, :16]).all() else None
-    if ref is None or np.isnan(ref).any(): return None
-    mauvais = np.flatnonzero(~(np.abs(t - ref[:, None]).max(0) <= ecart))
+def _etendue(v, cote, ecart):
+    """Colonnes que prend la courbe d'un coin, le dehors en haut, comptées de son côté du dehors (cote : côté de sa coupe), lue sur v
+    (une rangée par trait ou ligne suivie, une colonne par colonne du coin) : jusqu'à la dernière colonne dont une ligne s'écarte de
+    plus de `ecart` de sa hauteur près de la coupe (médiane de 16 colonnes), ou manque ; None sans lignes lisibles près de la coupe."""
+    w = v.shape[1]; z = v[:, w - 16:] if cote == 'droit' else v[:, :16]
+    if w < 32 or np.isnan(z).all(): return None
+    ref = np.nanmedian(z, 1)
+    if np.isnan(ref).any(): return None
+    mauvais = np.flatnonzero(~(np.abs(v - ref[:, None]).max(0) <= ecart))
     if not mauvais.size: return 0
     return int(mauvais.max() + 1) if cote == 'droit' else int(w - mauvais.min())
+
+
+def _courbe(e, cote, n, ecart):
+    """La courbe d'un coin (_etendue) lue sur ses n traits, ceux du bord (une colonne d'un autre compte n'en est pas)."""
+    return _etendue(_traits(_rgba(e), n), cote, ecart) if n else None
+
+
+def _courbe_bande(e, cote, couleur, ecart):
+    """La courbe d'un coin (_etendue) lue sur la fin de son bord dessiné : la première rangée du dedans relié au côté intérieur
+    (_dedans : un reflet enclos par le trait du rebord n'en est pas). Elle voit une bande sans trait sombre dessous, que _courbe ne
+    voit pas (la bande rose du calendrier papier, kumo, 2026-12-10). None sans bande : aucun pixel opaque, clair (luma ≥ TRAIT),
+    loin de la couleur du centre (DEDANS), sur 5 px d'épaisseur ; la frange d'un contour ondulé n'en est pas (lue comme bande, elle
+    recoupait 9 px plus loin le coin du trieur-feuille)."""
+    p = _rgba(e); lab = _lab(couleur); q = p.astype(float); a = q[..., 3] / 255
+    clair = a * (q[..., :3] @ np.array([.299, .587, .114])) + (1 - a) * 255 >= TRAIT
+    bande = (p[..., 3] >= 250) & clair & (np.linalg.norm(_lab(p[..., :3]) - lab, axis=-1) > DEDANS)
+    if not _eroder(_eroder(bande)).any(): return None
+    m = _dedans(p, couleur, 'db' if cote == 'droit' else 'gb')
+    return _etendue(np.where(m.any(0), m.argmax(0), np.nan)[None], cote, ecart)
 
 
 def _recouper_coins(g, b, d, profil):
     """Les deux coins d'un trio recoupés à leur courbe plus MARGE_COIN, côté du dehors gardé, jamais plus étroits que le bord
     dessiné plus l'aplat (APLAT) plus la marge : l'intérieur retiré est de l'aplat que le centre et les bords répétés couvrent. La
     courbe se lit à l'ondulation du bord près (son plus grand écart à sa médiane) plus 1 px. Coins dessinés de 311 px pour une courbe
-    de 120 : une plaque blanche ne descendait pas sous 277 px (2026-12-09)."""
+    de 120 : une plaque blanche ne descendait pas sous 277 px (2026-12-09). Une bande sans trait dont la fin courbe plus loin que les
+    traits (_courbe_bande, à 1 px de plus : la fin du bord est au pixel) garde aussi sa courbe, plus la largeur du fondu : le fondu et
+    les taches se lisent sur cette largeur avant un joint, et le bout effilé de la bande rose du calendrier papier y laissait une
+    tache de 8,7 ; recoupé sur les traits seuls, son coin coupait la bande (coin|bord 14 px, taches 20,9, 2026-12-10)."""
     tb = _traits(_rgba(b)); n = tb.shape[0]
     if not n: return g, d
     ecart = float(np.nanmax(np.abs(tb - np.nanmedian(tb, 1, keepdims=True)))) + 1
     fin = profil(b)[1]; plancher = (int(np.nanmax(fin)) if not np.isnan(fin).all() else 0) + APLAT[1]
-    cg, cd = _courbe(g, 'droit', n, ecart), _courbe(d, 'gauche', n, ecart)
-    if cg is not None: g = g.crop((0, 0, min(g.width, max(cg, plancher) + MARGE_COIN), g.height))
-    if cd is not None: d = d.crop((max(0, d.width - max(cd, plancher) - MARGE_COIN), 0, d.width, d.height))
+    fondu = max(MARGE_COIN, _largeur_fondu(max(g.height, d.height)) + 2)
+    def largeur(e, cote):
+        c = _courbe(e, cote, n, ecart)
+        if c is None: return None
+        k = _courbe_bande(e, cote, profil.couleur, ecart + 1); trait = max(c, plancher) + MARGE_COIN
+        return max(trait, k + fondu) if k is not None and k > c else trait
+    lg, ld = largeur(g, 'droit'), largeur(d, 'gauche')
+    if lg is not None: g = g.crop((0, 0, min(g.width, lg), g.height))
+    if ld is not None: d = d.crop((max(0, d.width - ld), 0, d.width, d.height))
     return g, d
 
 

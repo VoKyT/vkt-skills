@@ -401,6 +401,26 @@ def test_kit_reel_mois_sans_marche_dents_ni_taches(nom):
     assert d['traits'] <= TRAITS_MAX and d['dents'] <= DENTS_MAX and d['taches'] <= TACHES_MAX, d
 
 
+def test_kit_reel_bande_sans_trait_raccorde(tmp_path):
+    """Le kit réel du calendrier papier (Codex, kumo, 2026-12-10) : une bande rose en haut, sans trait sombre dessous. La recoupe
+    ne lisait que les traits sombres et coupait le coin dans la courbe de la bande : coin|bord 14 px, taches 20,9 (code 1). La fin
+    de la bande compte aussi dans la courbe du coin : tout raccorde (code 0)."""
+    r, j = cli_kit(tmp_path, Image.open(KITS_REELS / 'calendrier-papier.webp'), '--ajuster')
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert j['raccords']['coin|bord'] <= 2 and j['raccords']['taches'] <= 1, j['raccords']
+
+
+def test_kit_reel_contour_ondule_sans_bande():
+    """Le kit réel du trieur-feuille (kumo, 2026-12-10) : un contour ondulé, aucune bande sous lui. Sa frange, lue comme une bande
+    qui courbait 2 px plus loin que les traits, recoupait le coin 9 px plus loin (112 → 121 px) : aucun coin n'y a de bande."""
+    from trancher import trancher_kit, _aplat, _couleur_centre, _courbe_bande, _tourner, COUPES, TRIOS
+    m = trancher_kit(Image.open(KITS_REELS / 'trieur-feuille.webp')); couleur = _couleur_centre(m['centre'])
+    m = {n: Image.fromarray(_aplat(np.asarray(im).copy(), couleur, COUPES[n]), 'RGBA') for n, im in m.items()}
+    for trio, sens in TRIOS:
+        assert _courbe_bande(_tourner(m[trio[0]], sens), 'droit', couleur, 3) is None, trio
+        assert _courbe_bande(_tourner(m[trio[2]], sens), 'gauche', couleur, 3) is None, trio
+
+
 def test_kit_3x3_coins_recoupes_a_leur_courbe(tmp_path):
     """Un rectangle arrondi de rayon 40 dessiné en grands carreaux (coins de 200 px, l'arrondi n'en prend que 40) : --ajuster recoupe
     chaque coin à sa courbe plus MARGE_COIN, côté dehors gardé (DEHORS px transparents compris), et chaque bord à la même

@@ -5,7 +5,7 @@ description: Étirer une forme dessinée (nuage, ruban, plaque) à la longueur d
 
 # Étirer en tranches
 
-revu le : 2026-12-09
+revu le : 2026-12-11
 
 Technique de Voky (2026-12-08, « 8a ») : « peu importe la taille, je suis censé pouvoir mettre ce que je veux et ça agrandira en
 fonction de ma chaîne de caractères ». Une forme peinte à la longueur d'un titre ne va plus quand le texte change.
@@ -117,7 +117,7 @@ coupes (814 à 1 294 px sur fond magenta).
 |---|---|
 | Morceaux | trois bandes de rangées, trois morceaux par bande ; chaque côté coupé rogné de sa frange (alpha partiel, filet gris, filet clair décalé en bloc : `FILET`) ; 4 px transparents gardés côté dehors (au ras, une crête touchait la rangée 0 et ne se pliait plus) |
 | Aplat | le dedans (relié au côté intérieur du morceau) à la couleur du centre au-delà de 6 px du bord dessiné ; contour, rebord et reflet du rebord gardés |
-| Recoupe | chaque coin recoupé à sa courbe (là où tous ses traits restent à l'ondulation du bord près, plus 1 px, de leur hauteur près de la coupe) plus `MARGE_COIN`, côté dehors gardé, jamais sous le bord dessiné plus l'aplat ; les bords à la même épaisseur. L'intérieur retiré est de l'aplat que le centre et les bords répétés couvrent |
+| Recoupe | chaque coin recoupé à sa courbe (là où tous ses traits restent à l'ondulation du bord près, plus 1 px, de leur hauteur près de la coupe) plus `MARGE_COIN`, côté dehors gardé, jamais sous le bord dessiné plus l'aplat ; une bande sans trait dessous (fin du bord, dedans relié) qui courbe plus loin que les traits garde sa courbe plus la largeur du fondu (calendrier papier) ; les bords à la même épaisseur. L'intérieur retiré est de l'aplat que le centre et les bords répétés couvrent |
 | Trios | chaque bord et ses deux coins, le dehors ramené en haut : bord coupé sur une période (`FENETRE_KIT`), replié sur son début, coins pliés sur lui. Le pli suit tous les traits (`_traits` : bords du contour et du trait du rebord, passages bruts au sous-pixel) |
 | Fondu | aux trois joints d'un bord, l'écart de couleur par rangée ajouté en rampe douce aux pixels clairs |
 | Égalisation | coins égaux par rangée et par colonne ; chaque bord aussi épais que ses coins (grille 3 × 3 franche) |
@@ -126,7 +126,11 @@ coupes (814 à 1 294 px sur fond magenta).
 Écartés : le panneau entier coupé en 3 × 3 et posé en `border-image` (fuites) ; plier sur le contour et la fin du bord seuls (la
 fin du bord, entière et bruitée, dentait les coins de 0,8 à 2,1 px ; le trait violet du mois gardait une marche de 1,4 px) ; lisser
 les traits (le joint glissait d'un tiers de pixel) ; fondre en recopiant la boucle rangée par rangée (le rebord d'une autre
-profondeur y posait des plaques claires). Les deux kits du mois sont les cas réels des tests (`scripts/kits-reels/`).
+profondeur y posait des plaques claires). Les deux kits du mois, le calendrier papier et le trieur-feuille sont les cas réels des tests (`scripts/kits-reels/`).
+
+**Défaut connu, non corrigé** (2026-12-11, face de l'éphéméride de kumo) : une bande du haut qui déborde de la carte (barre rose
+plus large de 11 px de chaque côté) perd ce débord au recadrage des morceaux ; le trait sous la bande descend d'un pixel entre coin et
+bord (code 1 : `bord|centre` 69, `dents` 99, `traits` 1,3). En attendant : une bande à la largeur exacte de la carte dans le prompt.
 
 ## Mesures
 

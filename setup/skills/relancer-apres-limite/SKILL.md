@@ -14,14 +14,14 @@ Le quoi exact : `~/.claude/SPEC.md` § Veilleur ; le pourquoi : ADR 0016.
 
 - Un compte est **utilisable** s'il a moins de 90 % de sa fenêtre de 5 h et reste sous ses plafonds : account-b 80 % de sa
   fenêtre de 5 h et 80 % de sa semaine (20 % lui restent pour travailler), account-a 100 %.
-- **Heures protégées** : les plafonds de 80 % d'account-b et le retour ne valent que de **9 h à 17 h** (ses heures de travail,
+- **Heures protégées** : les plafonds de 80 % d'account-b ne valent que de **9 h à 17 h** (ses heures de travail,
   du lundi au vendredi) ; hors d'elles, account-b se consomme jusqu'à 100 % comme account-a, et seule une coupure fait basculer.
 - **Protection d'account-b** (9 h-17 h) : sur account-b à 80 % de sa fenêtre de 5 h ou de sa semaine, avec des sessions au travail (ou dont des agents
   ou shells de fond tournent : « ↓ to manage » dans la ligne de mode), il bascule directement sur account-a s'il est
   utilisable ; sinon il ferme puis relance chacune sur le même compte, une fois (`Escape` n'arrête pas les agents de
   fond). Elle reçoit plus tard le message « arret ». Adresse
   d'account-b illisible : il garde le dernier profil reconnu comme account-b ; jamais reconnu, aucune bascule autonome.
-- **Retour** (9 h-17 h) : sur account-b, dès qu'account-a redevient utilisable, il y revient.
+- **Pas de retour** : sous ses 80 %, account-b garde les sessions, même si account-a a du quota (Voky, 2026-12-11).
 - **Coupure** (message « You've hit your 5-hour limit » ou « weekly limit » de moins de 6 h) : l'autre compte
   utilisable → bascule ; sinon il attend le reset de 5 h du compte actif + 1 min, puis tape le message de reprise.
   Coupure de la semaine : bascule seulement ; sans autre compte, rien (jamais reprise sur le même compte), noté.

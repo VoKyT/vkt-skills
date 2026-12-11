@@ -40,7 +40,8 @@ Une session ne change pas de dossier : la déplacer, c'est la relancer (même no
 session sous le dépôt git de son dossier ; dans `~/projects` (pas un dépôt), elle est sous « Aucun dossier ».
 
 1. `cp ${CLAUDE_SKILL_DIR}/deplacer.sh ~/.local/state/claude-reprise/` (copie hors dépôt : l'attente dure).
-2. `tmux new-session -d -s deplace-NOM "bash ~/.local/state/claude-reprise/deplacer.sh NOM ~/projects/<projet>"`.
+2. `tmux new-session -d -s deplace-NOM "bash ~/.local/state/claude-reprise/deplacer.sh NOM ~/projects/<projet>"` ;
+   sans projet (« aucun », `projet=-`) : `deplacer.sh NOM ''` (vide : aucun drapeau de projet, BUBU7 le 2026-12-10).
 3. Rien n'est coupé : la relance part au `/exit` de Voky dans NOM (fin du `claude` du volet), passe le dialogue de
    confiance ; journal `~/.local/state/claude-reprise/deplacer-NOM.log` (« relancée : <URL> »). Un redémarrage de WSL
    avant le `/exit` tue l'attente : la relancer. Essai sans vraie session : `REPRISE` et `JOURNAL` (en tête du script).
