@@ -516,6 +516,19 @@ cliquer sur le bouton, puis les mentions légales. Jamais « premier écran », 
    fois plus haute que large, une seule image ne la couvre pas ; méthode à trancher avec Voky au
    moment du mobile.
 - **Une page dont tout le contenu tient dans l'écran 1 n'a pas d'écran 2.**
+- **Repasser une page montée aux tailles d'usage** (ACME, profils, 2026-12-10 et 11) :
+  - Seul l'écran 2 d'une page longue change ; les écrans 1 et 3 sont de la vitrine et gardent leurs grandes tailles
+    (Voky : « l'écran numéro 1, c'est des écrans de landing page […] On retaffe que les écrans 2 »).
+  - Jamais réduire la page peinte d'un bloc : ça donne une colonne étroite de mobile (Voky : « c'est comme si tu as fait un truc du
+    style mobile »). Jamais supposer un écran par partie (Voky : « t'es en train de penser que chaque partie a besoin d'un écran entier »).
+  - Seul le bureau se refait : le mobile garde sa version actuelle, qui s'adapte déjà bien (Voky, 2026-12-11 : « on va garder la
+    version actuelle […] c'est juste le desktop qu'on est en train de refaire »). Un mobile tiré du bureau se fige avant.
+  - Mesurer avant de proposer : une maquette filaire des vrais textes aux tailles d'usage, en grilles sur 1920 px, rendue dans
+    Chromium, donne la hauteur en écrans. Profils : 8,6 écrans peints, 3,7 sans image, 4,3 vignette à côté,
+    5,2 vignette dessus. Modèle : `acme-site`, `paillasse/essai-polices/mesure-agent/` (non suivi).
+  - Mesurer aussi le format (largeur ÷ hauteur) et la taille de chaque illustration et GIF avant de choisir les vignettes : profils,
+    157 images de 0,5 à 8, toutes plus grandes que leur vignette (on réduit, rien à régénérer).
+  - Choix de Voky : chaque image garde son format, vignette à côté du texte, défilement continu de l'écran 2.
 - La page entière se régénère à neuf (jamais par retouches) quand son contenu change ou dépasse la réserve, ou quand Voky veut voir le décor
   autour d'un ajout.
 - Limites de `gpt-image-2.6-sunburst`, mesurées les 2026-11-18 et 19 : côtés multiples de 16, bord de
