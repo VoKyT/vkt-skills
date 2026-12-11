@@ -20,6 +20,12 @@ buissons. »
 La colline de la bande du sol est l'arrière-plan ultime (Voky, 2026-12-10) : chaque objet du sol (buisson, fleur) se pose devant
 elle, sa base sur le sol, jamais derrière sa crête ni coupé par elle. *Vu sur la capture : chaque buisson entier, devant la colline.*
 
+## Au loin
+
+Un objet du fond (buisson, touffe de fleurs posés sur la crête) est plus petit qu'au premier plan : sa hauteur attendue × `loin`, un
+facteur écrit dans la table (`"loin": 0.45`), jamais dans le code (Voky, 2026-12-11 : « vu qu'ils sont au loin, ça veut dire que de
+notre point de vue ils vont être petits »). Il passe derrière les personnages et l'interface.
+
 ## Les étapes
 
 1. **Table** : la table du projet, dans son `docs/ui.md` (bloc JSON) ou dans un `proportions.json` à côté du montage :

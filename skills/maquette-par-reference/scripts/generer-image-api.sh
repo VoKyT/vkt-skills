@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Une image par l'API OpenAI : toujours pour une page (Voky, 2026-11-19), et pour un élément quand le plafond de Codex est fermé.
 # Usage : generer-image-api.sh <prompt.txt> <dossier de sortie neuf> <taille> --genre=<genre> --destination=LxH [--essai-rate=<dossier>] [--effort-haut|--effort-extra|--effort-max] [--complexite-moyenne|--complexite-haute] [--transparent] [--dry-run] [référence…]
-#   --genre (page, feuille, ecran, element, objet-neuf, trous ; --page, --feuille, --ecran le donnent) et --destination (la zone où
+#   --genre (page, feuille, ecran, element, objet-neuf, decor, trous ; --page, --feuille, --ecran le donnent) et --destination (la zone où
 #   l'image s'affiche, px CSS) sont exigés : verifier-appel.py juge l'outil, la taille et l'effort avant l'envoi et refuse en code 3
 #   (Voky, 2026-12-11 : « avant chaque appel de API payante, il faut qu'il y ait un vérificateur ») ; --essai-rate : le dossier de
 #   l'essai raté au cran du dessous, exigé pour monter d'un cran au-dessus de l'effort du genre.

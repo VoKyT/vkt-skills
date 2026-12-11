@@ -16,20 +16,44 @@ Le fond se compose de couches que nous posons nous-mêmes.
  1 nuages         trois formes, moitié haute, jamais derrière un bloc, derrière l'en-tête permis (skill repeter-en-trois-formes)
  2 soleil         grand objet du fond, commun aux applications, hors des objets de la page
  3 colline        kit en trois morceaux (Nano Banana 3), pleine largeur ; avant le 2026-12-10, une bande redessinée par l'API (ci-dessous)
- 4 grand arbre    planté dans la colline, sa couronne derrière les blocs
- 5 plantes        buissons, puis fleurs devant eux, devant l'arbre, à leur hauteur (skill respecter-les-proportions), visibles
- 6 personnages    éléments isolés (isoler-par-redessin), animés (animer-en-gif)
- 7 interface      HTML ; titre en vrai texte
+ 4 plantes        au loin, sur la crête : buissons, puis fleurs devant eux, à leur hauteur × « loin » (ci-dessous)
+ 5 personnages    éléments isolés (isoler-par-redessin), animés (animer-en-gif), au centre de l'espace vide
+ 6 interface      HTML ; titre en vrai texte
 ```
-Colline et plantes sont deux images : l'arbre passe entre elles (kumo, `bande-sol.py` : `bande.webp`, `plantes.webp`). Le fond
-(couches 1 à 5) passe derrière tout, sans la règle des 5 % ; ses tailles : soleil 1 m, arbre 4 m au calendrier de kumo (Voky,
-2026-12-11 : « le soleil, tu peux le mettre à 1 mètre, c'est suffisant », « réduis l'arbre […] 4 »).
+Colline et plantes sont deux images (kumo, `bande-sol.py` : `bande.webp`, `plantes.webp`). Le fond (couches 1 à 4) passe derrière
+tout, sans la règle des 5 % ; soleil 1 m (Voky, 2026-12-11 : « le soleil, tu peux le mettre à 1 mètre, c'est suffisant »). Pas de
+grand arbre qui ne sert pas l'application (Voky, 2026-12-11 : « enlève l'arbre stp il est inutile par rapport à notre application »).
 **Un élément de moins de 5 m tient entier dans l'écran ; de 5 m et plus, il peut dépasser sur le côté ou en haut** (Voky, 2026-12-11 :
 « à partir d'un certain nombre de mètres […] minimum 5 mètres, il peut dépasser l'écran. Mais inférieur à 5 mètres, il reste dans
-l'écran ») : soleil, nuages et arbre de 4 m compris. Kumo : `boites.dans_ecran()` lève une erreur sinon.
+l'écran ») : soleil, nuages, plantes compris. Kumo : `boites.dans_ecran()` lève une erreur sinon.
+
+**Les personnages se posent au centre de l'espace vide** (Voky, 2026-12-11 : « faut mettre toujours les persos au centre de l'espace
+vide ») : l'espace vide est la bande du sol libre de blocs, du bord du bloc voisin au bord de l'écran (kumo : du titre au bord
+droit, `boites.decor()`), jamais décalés vers un côté.
+
+**Les plantes sont au loin** (Voky, 2026-12-11 : « des buissons au loin […] ils vont être petits, donc faut les mettre au fond ») :
+- posées sur la crête de la colline, à leur hauteur réelle × `loin` (0,45 dans `proportions.json` de kumo, choix du maître), puis
+  × 1,5 pour les fleurs (« augmente la taille des fleurs stp de 50% ») et × 1,25 pour les buissons (× 1,5 demandé, mais seuls trois
+  tenaient visibles au fond : choix soumis à Voky) ;
+- **douze fleurs uniques chibi, toutes d'espèces différentes, chacune une fois, et quatre buissons différents** (« je veux 12 fleurs
+  uniques stp, et un quatrième type de buisson ») ; une fleur sur une tige, une ou deux feuilles : les touffes ont été essayées puis
+  refusées (« je préfère les fleurs en version sans touffe ») ;
+- **une distance entre deux plantes de même sorte** (10 px, « ne les colles pas entre eux ») ; une fleur peut passer devant un buisson ;
+- **les buissons au fond**, sur la crête, rangés de gauche à droite à la première place libre (au milieu des espaces libres, il n'en
+  tenait que trois) ; **les fleurs devant**, en rangées descendant la colline quand la crête est pleine (« fais en sorte que tous les
+  buissons soient derrière ») ;
+- **chaque plante visible et entière** (Voky, 2026-12-11 : « je veux que chaque buisson soit visible stp, et les fleurs aussi ») : 95 %
+  hors des personnages et des blocs (élargis de 8 px), entière dans l'écran, une fleur ne couvre pas plus de 15 % d'un buisson ;
+- **dessinées par OpenAI, jamais par Nano Banana 3** (Voky, 2026-12-11 : « nanobanana ne rend pas ça chibi avec des contours noirs de
+  merde […] les couleurs ne sont pas vives […] elles sont tristes ») : une planche de 4 × 4 en 1024 × 704 (`generer-image-api.sh
+  --genre=decor --transparent`), un buisson et une fleur OpenAI d'avant joints pour le style, le prompt exige un contour noir très
+  épais et des couleurs vives et saturées (kumo : `maquette/prompts-images/fleurs-buisson-openai.txt`, 2 223 jetons, environ
+  0,04 $ estimés) ; chaque plante se coupe par composantes connexes dans sa case.
 
 **La lueur blanche (outer glow) est aux personnages et à l'interface seuls** (Voky, 2026-12-11 : « Les outer glow blancs, c'est que pour
-les personnages et les éléments de l'application ») : le fond (ciel, nuages, colline, plantes, grand soleil, grand arbre) n'en a jamais.
+les personnages et les éléments de l'application ») : le fond (ciel, nuages, colline, plantes, grand soleil) n'en a jamais. Les boutons et
+capsules de l'interface non plus (Voky, 2026-12-11 : « lorsqu'ils sont compris dans des zones qui appartiennent à l'interface […] il
+n'y a pas besoin d'outer glow blanc ») ; le halo blanc reste aux textes et aux personnages.
 
 ## Les étapes
 

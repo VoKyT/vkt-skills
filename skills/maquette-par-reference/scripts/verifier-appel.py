@@ -15,7 +15,7 @@ DENSITE = 2                     # px réels par px CSS : écrans Retina (Voky, �
 # colline ; l'API d'OpenAI en effort medium pour toute création d'objets neufs (dont les 3 formes d'objets répétés) » ; pages, feuilles
 # et écrans par OpenAI ; un élément redessiné (isolement) par Codex tant qu'il a des places (generer-image.sh, gratuit), sinon OpenAI.
 OUTIL = {'page': 'openai', 'feuille': 'openai', 'ecran': 'openai', 'element': 'openai', 'objet-neuf': 'openai', 'forme': 'openai',
-         'trous': 'openai', 'gif': 'nb3', 'decor': 'nb3', 'colline': 'nb3', 'kit': 'nb3'}
+         'trous': 'openai', 'gif': 'nb3', 'decor': 'openai', 'colline': 'nb3', 'kit': 'nb3'}   # decor : OpenAI (Voky, 2026-12-11 : Nano Banana 3 « ne rend pas ça chibi »)
 PAGE_MIN = (380, 300_000)       # px CSS : une page, un écran ou une feuille a un petit côté et une aire au moins égaux à ceux d'un
                                 # téléphone (393 × 852) ; en dessous, c'est un élément (réfutateur, 2026-12-11 : vignette déclarée feuille)
 GRILLE_MAX = 32                 # images d'une planche de GIF au plus (norme : 24 ; essai de Voky : 32)
