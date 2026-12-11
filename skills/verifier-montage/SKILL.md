@@ -52,6 +52,13 @@ Le 2026-12-06, neuf autres (« la vérification est censée le faire ») : les c
 | 19 mobile | mobile (`compose-mobile.py`) qui diffère du bureau réduit (fenêtre de 8 px à plus de 10 % de pixels écartés de 64), débordement à 393 px | lancé par `controles_mobile.py` (sous `refonte/montage/place-rendu.sh`) ; les retours à la ligne des petits textes réduits par `zoom` sont acceptés (Voky, « 5a », 2026-12-07) |
 | 20 composants | élément `data-composant` ou `data-panneau` loin de `composants.SIGNATURES` (police, taille, padding, contour, rayon ; ± 0,5 px), bouton `--bouton` sans `data-composant` (« fait main ») ; sans objet sur un mobile | passer par `composants.bouton()`, `etiquette()`, `titre()`, `panneau()` ; jamais un style posé à la main par-dessus |
 
+## Le thème de la page
+
+Une partie remontée hors de son habit (maquette filaire, nouvelle disposition) se compare à la page d'avant, signe par signe : titres
+en plaque, pastilles et leurs couleurs, couleur de la série, flèches, puces, décor. Liste et seuils : [theme-de-la-page.md](theme-de-la-page.md)
+(Voky, 2026-12-11 : « Tu aurais normalement dû avoir un système de vérificateur concernant le thème »). L'outil ne la joue pas encore :
+un agent neuf la rejoue, avant de montrer.
+
 ## Écarts connus de l'outil
 
 - Le contrôle 4 compte un bord de cadre droit par dessin comme une coupe s'il touche le fichier sans anticrénelage : la planche tranche.

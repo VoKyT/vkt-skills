@@ -428,6 +428,9 @@ refusées, 2026-11-20 : « T'as généré pour la landing page 12 fois la même 
 - Une rafale suivante ne resserre jamais le prompt pour passer un contrôle : ce que le montage corrige (fantômes clairs, ciel à
   2 L* ou moins, panneaux inégaux, barre, écarts entre groupes) se nomme au lot, il n'élimine pas. Seul un défaut de mécanique
   (gouttières absentes, taille, page qui ne suit pas sa miniature) ajoute une phrase sur cette mécanique.
+- **Un prompt tiré d'un prompt validé se relit par diff, phrase à phrase, avant l'appel** : chaque phrase retirée est une règle
+  retirée, à remettre ou à remplacer (2026-12-11, feuille de quatre exemples du Product Manager : sans « texts big and very readable » ni
+  la phrase de la mascotte, textes petits et fantômes aux lunettes roses ; Voky : « tu lui as donné un mauvais prompt je pense »).
 - Relecture avant l'appel : `grep -nwiE "doors?|panels?|bands?|arrows?|grids?|columns?|five|ten|pixels?|[0-9]+" <prompt>` ne rend
   que la phrase des fantômes de l'écran 1 (mots entiers : les couleurs #… ne sortent pas).
 
@@ -538,6 +541,9 @@ cliquer sur le bouton, puis les mentions légales. Jamais « premier écran », 
     5,2 vignette dessus. Modèle : `acme-site`, `paillasse/essai-polices/mesure-agent/` (non suivi).
   - Mesurer aussi le format (largeur ÷ hauteur) et la taille de chaque illustration et GIF avant de choisir les vignettes : profils,
     157 images de 0,5 à 8, toutes plus grandes que leur vignette.
+  - **La maquette filaire fixe les places, jamais l'habit** (Voky, 2026-12-11 : « Je ne vois pas d'étiquettes […] les mêmes notions
+    de couleur […] la notion de décor ») : au montage, titres en plaque, pastilles, couleur de la série, flèches, puces et décor de la page
+    se gardent ; avant de montrer, le contrôle « thème de la page » (`verifier-montage`, `theme-de-la-page.md`) par un agent neuf.
   - **Une illustration se génère au format exact de sa place** (Voky, 2026-12-11 : « tu vas pas mettre du 16:9 dans un carré. Il
     faut que tu remplisses carrément l'espace blanc ») : la place remplit d'abord le blanc de sa carte en CSS ; un agent la mesure dans
     Chromium (largeur × hauteur) ; la taille d'appel garde ce format à 0,5 % près, côtés multiples de 16, au moins le double de la
