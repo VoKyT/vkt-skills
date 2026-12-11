@@ -34,34 +34,42 @@ def test_gif_par_openai_refuse():
 
 
 def test_gif_8_images():
-    """Voky, 2026-12-11 : 8 images par GIF ; son exemple : une image voulue de 1920 × 1080 (zone 960 × 540) → 4K (1752 × 1168 en 3:2)."""
-    assert juge(outil='nb3', genre='gif', destination=(960, 540), effort=None, classe='4K', grille=(2, 4))['conforme']
-    assert not juge(outil='nb3', genre='gif', destination=(960, 540), effort=None, classe='8K', grille=(2, 4))['conforme']
+    """Voky, 2026-12-11 : 8 images par GIF ; son exemple : une image voulue de 1920 × 1080 → 4K (1752 × 1168 en 3:2). La zone est
+    l'image voulue, sans × 2 (Voky, 2026-12-12 : « C'est quoi les dimensions les plus proches ? »)."""
+    assert juge(outil='nb3', genre='gif', destination=(1920, 1080), effort=None, classe='4K', grille=(2, 4))['conforme']
+    assert not juge(outil='nb3', genre='gif', destination=(1920, 1080), effort=None, classe='8K', grille=(2, 4))['conforme']
     r = juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='2K', grille=(3, 8))
     assert not r['conforme'] and any('8 par GIF' in m for m in r['refus'])
-    assert juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='2K', grille=(3, 8),
+    assert juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='1K', grille=(3, 8),
                 ordre='« garde 24 images pour ce GIF », Voky, 2026-12-11')['conforme']
 
 
 def test_gif_nb3_classe_la_plus_proche():
-    """Voky, 2026-12-11 : la classe dont une image (planche ÷ 8) est la plus proche de la zone × 2. Zone 200 × 100 : besoin 400 × 200
-    (80 000 px) ; 1K donne ~128 000 px par image sur 8, 2K ~512 000 : 1K est la plus proche."""
+    """Voky, 2026-12-11 et 12 : la classe dont une image (planche ÷ 8) est la plus proche de la zone, sans × 2. Zone 200 × 100
+    (20 000 px) ; 1K donne ~128 000 px par image sur 8 : 1K, la plus petite."""
     assert juge(outil='nb3', genre='gif', destination=(200, 100), effort=None, classe='1K', grille=(2, 4))['conforme']
     r = juge(outil='nb3', genre='gif', destination=(200, 100), effort=None, classe='2K', grille=(2, 4))
     assert not r['conforme'] and any('1K' in m for m in r['refus'])
 
 
 def test_gif_duo_du_calendrier():
-    """Le duo, affiché 401 × 212 : besoin 802 × 424 (340 000 px) ; 1K donne ~128 000 par image sur 8, 2K ~512 000 : 2K est la plus proche."""
-    assert juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='2K', grille=(2, 4))['conforme']
-    assert not juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='4K', grille=(2, 4))['conforme']
+    """Le duo, affiché 401 × 212 (85 000 px) ; 1K donne ~128 000 par image sur 8, 2K ~512 000 : 1K est la plus proche."""
+    assert juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='1K', grille=(2, 4))['conforme']
+    assert not juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='2K', grille=(2, 4))['conforme']
 
 
 def test_gif_ecran1_4k_conforme():
-    # scène de l'écran 1 affichée 1920 × 960 : ×2 par image = 3840 × 1920, grille 3 × 8 : au-delà de 8K, plafond 8K accepté ; 4K plus bas aussi
-    assert juge(outil='nb3', genre='gif', destination=(1920, 960), effort=None, classe='8K', grille=(2, 4))['conforme']
-    r = juge(outil='nb3', genre='gif', destination=(1920, 960), effort=None, classe='4K', grille=(2, 4))
+    # scène de l'écran 1 affichée 1920 × 960 (1,8 Mpx) : 4K donne ~2 Mpx par image sur 8, la plus proche ; 8K refusé ; 2K permis, dit
+    assert juge(outil='nb3', genre='gif', destination=(1920, 960), effort=None, classe='4K', grille=(2, 4))['conforme']
+    assert not juge(outil='nb3', genre='gif', destination=(1920, 960), effort=None, classe='8K', grille=(2, 4))['conforme']
+    r = juge(outil='nb3', genre='gif', destination=(1920, 960), effort=None, classe='2K', grille=(2, 4))
     assert r['conforme'] and r['avis']   # plus petite que la plus proche : permis, dit
+
+
+def test_gif_ecran_du_bas_du_product_manager():
+    """Voky, 2026-12-12 : l'île de l'écran du bas, affichée 1925 × 746 : 4K (~2 300 × 890 par image), jamais 8K (4 600 × 1 780)."""
+    assert juge(outil='nb3', genre='gif', destination=(1925, 746), effort=None, classe='4K', grille=(2, 4))['conforme']
+    assert not juge(outil='nb3', genre='gif', destination=(1925, 746), effort=None, classe='8K', grille=(2, 4))['conforme']
 
 
 def _essai(tmp_path, qualite, texte, rejet='les yeux flous à 187 px'):

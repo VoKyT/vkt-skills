@@ -87,15 +87,15 @@ def juger(outil, genre, destination, effort=None, taille=None, classe=None, gril
             refus.append(f'classe « {classe} » inconnue ; classes : {", ".join(CLASSES)}')
         else:
             import math
-            n = grille[0] * grille[1]; besoin = bl * bh                     # pixels voulus pour une image (zone × 2 par côté)
+            n = grille[0] * grille[1]; zl, zh = destination; besoin = zl * zh   # pixels voulus pour une image : la zone, sans × 2 (Voky, 2026-12-12)
             par_image = {c: px / n for c, px in CLASSES.items()}
             # la classe dont une image est la plus proche du besoin (Voky, 2026-12-11 : « faut que tu prennes la valeur qui est la plus
             # proche »), écart compté en côté (racine du rapport des pixels)
             juste = min(CLASSES, key=lambda c: abs(math.log(par_image[c] / besoin)))
-            detail = ', '.join(f'{c} : {round(math.sqrt(par_image[c] * bl / bh))} × {round(math.sqrt(par_image[c] * bh / bl))}'
+            detail = ', '.join(f'{c} : {round(math.sqrt(par_image[c] * zl / zh))} × {round(math.sqrt(par_image[c] * zh / zl))}'
                                for c in CLASSES)
             if CLASSES[classe] > CLASSES[juste]:
-                refus.append(f'classe {classe} : une image du GIF ({n} images) serait plus grande que la zone × 2 ({bl} × {bh}) ; '
+                refus.append(f'classe {classe} : une image du GIF ({n} images) serait plus loin de la zone ({zl} × {zh}) que {juste} ; '
                              f'la plus proche est {juste} (par image : {detail})')
             elif classe != juste:
                 avis.append(f'classe {classe} plus petite que la plus proche, {juste} (par image : {detail})')

@@ -58,7 +58,8 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
    1. **Mesurer la zone** où le GIF se pose dans la page (px CSS, la boîte du montage) : on ne choisit rien avant (« il faut déjà
       que tu mesures la zone dans laquelle ils seront déposés »).
    2. **La classe** (1K, 2K, 4K, 8K : un nombre de pixels pour TOUTE la planche, « 3K » refusé en 400) est celle dont une image
-      (planche ÷ 8) est la plus proche de la zone × 2 ; le vérificateur la juge avant l'appel et refuse une classe plus haute.
+      (planche ÷ 8) est la plus proche de la zone, **sans × 2** (Voky, 2026-12-12 : « C'est quoi les dimensions les plus proches ? » ; le
+      × 2 envoyait l'île de 1 925 × 746 en 8K, 4 600 px par image) ; le vérificateur la juge avant l'appel et refuse une classe plus haute.
       Une image sur 8, par forme :
 
       | Classe | 2:1 (grille 2 × 4, planche 1:1) | 3:2 (2 × 4, planche 3:4) | ~carré (2 × 4, planche 9:16) |
@@ -69,8 +70,8 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
       | 8K | 4046 × 2023 | 3504 × 2336 | 3034 × 2697 |
 
       2K = 1752 × 2336 et 4K = 3504 × 4672 en 3:4 sont mesurés ; 1K et 8K se déduisent (× 4 par classe), à mesurer au premier appel.
-      Exemple de Voky : une image voulue de 1920 × 1080 (zone 960 × 540) → 4K, 1752 × 1168 (en 24 images il aurait fallu du 8K : deux
-      fois le prix). Le duo du calendrier (zone 401 × 212) → 2K. Prix mesurés : 2K 0,07 $, 4K 0,13 $.
+      Exemple de Voky : une image voulue de 1920 × 1080 → 4K, 1752 × 1168 (en 24 images il aurait fallu du 8K : deux fois le prix).
+      L'île de l'écran du bas du Product Manager (1 925 × 746) → 4K. Le duo du calendrier (401 × 212) → 1K. Prix mesurés : 2K 0,07 $, 4K 0,13 $.
    3. **Générer** : `maquette-par-reference/scripts/generer-nb3.py <prompt> <planche.png> <format> <classe> --genre=gif
       --destination=<zone, px CSS> --grille=2x4 [--fond=opaque] [images]`. Le prompt dit « a grid of exactly 2 columns and exactly 4
       rows: 8 equal cells (count them: 4 rows of 2 frames, all 4 rows exactly the same height) » (sans « count them », une planche
