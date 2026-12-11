@@ -10,14 +10,28 @@ formes suffisent, variées par miroir et par taille, posées par un script dans 
 élément. Trois formes par page : le répertoire grandit de page en page (Voky l'accepte). Un personnage (la grande étoile souriante
 du calendrier de kumo) n'est pas un objet répété : il reste un élément.
 
+**Chaque forme une fois, plus de doublon** (Voky, 2026-12-11 : « tu vas mettre les 3 formes différentes en une seule fois […]
+Finalement, on ne fera plus de duplication ») : trois formes, trois objets posés (3 nuages, 3 buissons, 3 fleurs), jamais deux fois la
+même forme, miroir compris.
+
+**Les nuages dans la moitié haute de l'écran seulement** (Voky, 2026-12-11 : « la première moitié en partant du haut de l'écran et pas
+en bas ») : chaque nuage tient tout entier au-dessus de la moitié de la hauteur.
+
+**Le fond n'est pas du décor** (Voky, 2026-12-11 : « des choses qui ne sont pas comptées dans les éléments du décor ») : sans la règle
+des 5 %, dans l'ordre des couches de `composer-le-fond`. Un nuage ne touche jamais un grand bloc ; il passe derrière l'en-tête
+(« quand je dis pas cachés derrière l'interface, c'est pas les grands panneaux. Tu peux les mettre derrière le header »), tout entier
+dans l'écran (moins de 5 m, `composer-le-fond`), 25 % de lui au moins dans le ciel visible ; sans place à sa hauteur, il rapetisse
+par pas de 10 % (calendrier de kumo, le mois étiré au bord : 0,55 à 0,72 m entre l'en-tête et le haut de l'écran). Buissons, puis fleurs devant eux, devant l'arbre et derrière les personnages et
+les blocs, 60 % de chacun visible (« je les vois pas du tout » à 30 % derrière l'arbre). Kumo : `nuages-fond.py`, `bande-sol.py`.
+
 **Un visage seulement sur un objet unique** (Voky, 2026-12-10 : « le soleil, on est sûr de le voir qu'une seule fois, donc on va
 mettre un visage dessus », « mettre des fleurs partout comme ça, je suis pas fan ») : un objet répété (fleur, buisson, nuage,
 étincelle) n'a pas de visage ; le prompt de ses formes le dit (« no face »). Le mignon des formes répétées vient du style.
 
 **Le dépôt laisse de l'air** (Voky, 2026-12-10 : « trop d'éléments l'un par-dessus l'autre […] t'as même pas laissé d'espace pour
 mettre nos ours », puis « tous les éléments qui servent de décoration […] impactés par ces 5 % d'espace, afin que tous les objets
-aient un petit espace pour être visibles ») : entre deux objets de décor déposés (nuages, étincelles, plantes de la bande du sol,
-éléments posés au sol), au moins **5 % de la largeur de l'écran** d'un contour à l'autre (96 px à 1920, 20 px à 393 ; 10 % d'abord :
+aient un petit espace pour être visibles ») : entre deux objets de décor déposés (étincelles, éléments posés au sol ; le fond, plus haut,
+en est exempté depuis le 2026-12-11), au moins **5 % de la largeur de l'écran** d'un contour à l'autre (96 px à 1920, 20 px à 393 ; 10 % d'abord :
 7 objets seulement tenaient dans 1920 px, « 27d »), aucun objet sur un autre ; l'arrière-plan (colline, ciel) ne compte pas.
 `semer.py` le tient par défaut (`--ecart`, 5 % de la largeur de la capture). *Mesuré à chaque composition : le plus petit écart
 entre deux objets, dans le rendu.*

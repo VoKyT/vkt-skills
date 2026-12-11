@@ -137,3 +137,6 @@ Scripts du skill par leur chemin entier (`${CLAUDE_SKILL_DIR}/scripts/…`). `an
   et dans la planche de l'API (1 280 px de côté au plus pour 9 images) :
   scène de Recrutez, 960 × 960 et 9 images, 53 s, 5 930 jetons (environ 0,18 $), 1,4 Mo ; panneau de l'équipe, 592 × 544, 39 s,
   2 587 jetons (2026-11-20).
+- Yier et Bubu tenant le calendrier (kumo, 2026-12-11) : `animer-gif.py --personnages … --details …` (OpenAI, effort high, 9
+  images de 160 ms, planche 1280 × 640), 1 083 jetons d'entrée et 2 700 de sortie, 1 Mo, 20,5 % de pixels changés d'une image à la
+  suivante (la référence du QA Engineer : 21 %) ; Voky : « J'apprécie beaucoup ».

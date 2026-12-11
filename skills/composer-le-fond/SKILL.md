@@ -10,18 +10,26 @@ rendait des trous transparents au-delà de ~40 % de trous (84 % refusés dans le
 Le fond se compose de couches que nous posons nous-mêmes.
 
 ```
- de l'arrière vers l'avant
+ de l'arrière vers l'avant (Voky, 2026-12-11 : « l'ultime c'est la colline, mais juste après c'est l'arbre. Et ensuite là c'est les
+ buissons, les fleurs, etc. Et après c'est les personnages et l'interface »)
  0 ciel           couleur CSS (--ciel), aucune image
- 1 objets répétés trois formes semées dans le ciel libre (skill repeter-en-trois-formes)
- 2 bande du sol   une image par page, pleine largeur, redessinée entière par l'API (ci-dessous)
- ...             depuis le 2026-12-10 : une colline (kit en trois morceaux, Nano Banana 3) et ses plantes posées devant elle, jamais derrière sa
-                 crête, à leur hauteur (skill `respecter-les-proportions`), 5 % de la largeur entre deux objets (`repeter-en-trois-formes`)
- 3 décor          éléments isolés (isoler-par-redessin), animés (animer-en-gif)
- 4 nuage-titre    composant en tranches (skill etirer-en-tranches)
- 5 titre          vrai texte
- 6 personnages    éléments isolés, devant
- 7 interface      HTML
+ 1 nuages         trois formes, moitié haute, jamais derrière un bloc, derrière l'en-tête permis (skill repeter-en-trois-formes)
+ 2 soleil         grand objet du fond, commun aux applications, hors des objets de la page
+ 3 colline        kit en trois morceaux (Nano Banana 3), pleine largeur ; avant le 2026-12-10, une bande redessinée par l'API (ci-dessous)
+ 4 grand arbre    planté dans la colline, sa couronne derrière les blocs
+ 5 plantes        buissons, puis fleurs devant eux, devant l'arbre, à leur hauteur (skill respecter-les-proportions), visibles
+ 6 personnages    éléments isolés (isoler-par-redessin), animés (animer-en-gif)
+ 7 interface      HTML ; titre en vrai texte
 ```
+Colline et plantes sont deux images : l'arbre passe entre elles (kumo, `bande-sol.py` : `bande.webp`, `plantes.webp`). Le fond
+(couches 1 à 5) passe derrière tout, sans la règle des 5 % ; ses tailles : soleil 1 m, arbre 4 m au calendrier de kumo (Voky,
+2026-12-11 : « le soleil, tu peux le mettre à 1 mètre, c'est suffisant », « réduis l'arbre […] 4 »).
+**Un élément de moins de 5 m tient entier dans l'écran ; de 5 m et plus, il peut dépasser sur le côté ou en haut** (Voky, 2026-12-11 :
+« à partir d'un certain nombre de mètres […] minimum 5 mètres, il peut dépasser l'écran. Mais inférieur à 5 mètres, il reste dans
+l'écran ») : soleil, nuages et arbre de 4 m compris. Kumo : `boites.dans_ecran()` lève une erreur sinon.
+
+**La lueur blanche (outer glow) est aux personnages et à l'interface seuls** (Voky, 2026-12-11 : « Les outer glow blancs, c'est que pour
+les personnages et les éléments de l'application ») : le fond (ciel, nuages, colline, plantes, grand soleil, grand arbre) n'en a jamais.
 
 ## Les étapes
 

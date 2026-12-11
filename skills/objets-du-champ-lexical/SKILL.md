@@ -25,9 +25,12 @@ Schémas des deux : `scripts/objets.py` (en-tête).
   un objet hors liste peint par le générateur (arc-en-ciel, champignons) ne se redessine pas.
 - **Une seule forme par objet** : « Laissons tomber les deuxièmes formes ».
 - **Dissemblables** : « il faut pas des objets qui sont trop en lien entre eux, parce que sinon ça fait doublon » (pas deux livres, deux
-  grilles, deux objets du ciel ; aucun qui double un bloc).
+  grilles, deux objets du ciel ; aucun qui double un bloc). **Ni ce que l'interface montre déjà** : le semainier peignait L M M J V S D,
+  que la grille du mois affiche (Voky, 2026-12-11 : « dans notre calendrier, on voit déjà tous les jours de la semaine »), retiré.
 - **Un seul porte-titre : l'objet du bloc titre**, avec un padding généreux autour des mots ; sans bloc titre, aucun.
-- **Visage seulement sur un objet unique**, jamais sur un objet de décor (l'agent en mettait un au soleil) ; tout de face.
+- **Un objet unique trop uni porte un visage kawaii** (Voky, 2026-12-11 : « tous les objets uniques qui sont un peu trop unis,
+  fais-leur comporter un visage, comme par exemple le soleil », règle qui remplace « jamais de visage sur le décor ») : yeux en arcs,
+  petite bouche fermée en un trait, sans joues ni nez (« le soleil sans la bouche ouverte et sans les joues », 2026-12-11) ; un objet répété n'en a jamais (`repeter-en-trois-formes`) ; tout de face.
 
 ## Les étapes
 4. **Les 50 mots** : `scripts/mots.py <sujet> --n 50` (JeuxDeMots, LIRMM ; poids = vitesse à laquelle les joueurs y pensent). Pas 20 :

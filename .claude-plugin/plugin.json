@@ -1,6 +1,6 @@
 {
   "name": "vkt-skills",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Voky's Claude Code skills: turn a reference image into a finished web page (mockup, isolated elements, layered background, GIFs, checks), run several pages in parallel with agents, and research a job profile page.",
   "author": {
     "name": "Voky",
