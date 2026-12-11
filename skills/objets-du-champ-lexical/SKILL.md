@@ -37,7 +37,7 @@ Schémas des deux : `scripts/objets.py` (en-tête).
 6. **Je relis** le tableau : doublons et paires les plus proches nommées, visage retiré du décor, porte-titre unique ; puis j'écris
    `maquette/objets/<app>.json` et je lance `scripts/objets.py verifier maquette/objets/<app>.json maquette/blocs/<app>.json` jusqu'au
    code 0 (une erreur par ligne sinon).
-7. **Voky valide en QCM, expliqué par un artefact où chaque option est dessinée** (titre « ACME PLUS mockups · … » pour kumo) :
+7. **Voky valide en QCM, expliqué dans un onglet du « Brouillon des explications » où chaque option est dessinée** (`reference/artefact-brouillon.md`) :
    chaque objet avec son mot, son rang, sa forme, ce qu'il habille ; le bloc principal en vrai objet du sujet, vu de face (« 49a » :
    le mois est un vrai calendrier en papier).
 8. **Les objets validés restent dans `maquette/objets/<app>.json`**, seule source des prompts des grilles et des dessins ; rien ne se

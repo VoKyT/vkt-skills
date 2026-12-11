@@ -106,7 +106,7 @@ coupes (814 à 1 294 px sur fond magenta).
 4. **CSS** : la plaque est un calque `inset: 0; z-index: -1` sous le contenu d'un bloc `position: relative` qui isole son
    empilement. L'élément peint les bords du haut et du bas (`round`) et le centre (aplat glissé de 2 px sous les bords : Chrome
    arrondit à part la place et la taille d'une image de fond, un pixel de chevauchement s'y perdait) ; `::before` les bords de gauche
-   et de droite ; `::after` les quatre coins, débordant d'un pixel. Tailles des coins : copie imposée de `morceaux`. Échelle = trait
+   et de droite, glissés d'un pixel sous les coins ; `::after` les quatre coins à leur hauteur exacte, débordant d'un pixel en largeur seulement (agrandis d'un pixel en hauteur, ils décalaient d'un pixel le trait sous la barre de l'éphéméride à chaque joint coin|bord du haut ; mesuré 2026-12-11, kumo). Tailles des coins : copie imposée de `morceaux`. Échelle = trait
    voulu / trait dessiné. Lueur sur le bloc (`drop-shadow`, elle suit le dessin, même tourné). **Taille minimale d'une plaque** =
    somme de ses coins recoupés × échelle, en largeur et en hauteur (plus petite, le navigateur réduit les coins et le trait maigrit).
 5. **Preuve** : chaque plaque à trois tailles, une carte tournée, une survolée ; joints zoomés ×4 ; banc des fuites, rendu sur
