@@ -61,7 +61,7 @@ créer nos applications ».
   une page ou une feuille de miniatures en `max` (`--page`, `--feuille`), un écran seul en `xhigh` (`--ecran`) (« les grandes
   images, elles comportent 9 éléments […] il faut un effort vraiment maximal ») ; un élément (décor, isolement, kit, forme, bande)
   en `medium`, et un premier essai qui ne convient pas repart aussitôt un cran plus haut, jamais un second essai au même effort :
-  `--effort-haut` (high), puis `--effort-extra` (xhigh), puis `--effort-max` ; `--effort-bas` s'arrête en code 2. Les GIF partent
+  `--effort-haut` (high), puis `--effort-extra` (xhigh), puis `--effort-max` ; `--effort-bas` s'arrête en code 2. Un « effort max » de Voky vaut pour l'objet qu'il nomme : une illustration de case, même tirée d'une page dite en max, part en `medium`, et `--effort-max` ne se passe jamais à la main sur un lot d'éléments (2026-12-11 : 28 vignettes de 187 px en max, sans essai medium, 16 fois le prix). Les GIF partent
   en high (`animer-en-gif` : medium coupait les oreilles de Yier, mesuré). Complexité `--complexite-moyenne` ou `--complexite-haute`
   sur demande seulement (medium du 2026-12-07 au 2026-12-08, high avant). Défauts fixés dans les scripts (`commun.EFFORT`, `commun.COMPLEXITE` de `decor-en-calques`, copiés dans
   `generer-image-api.sh`). Effort `xhigh`
