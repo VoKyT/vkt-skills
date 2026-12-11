@@ -33,24 +33,34 @@ def test_gif_par_openai_refuse():
     assert not r['conforme'] and any('Nano Banana 3' in m for m in r['refus'])
 
 
+def test_gif_8_images():
+    """Voky, 2026-12-11 : 8 images par GIF ; son exemple : une image voulue de 1920 × 1080 (zone 960 × 540) → 4K (1752 × 1168 en 3:2)."""
+    assert juge(outil='nb3', genre='gif', destination=(960, 540), effort=None, classe='4K', grille=(2, 4))['conforme']
+    assert not juge(outil='nb3', genre='gif', destination=(960, 540), effort=None, classe='8K', grille=(2, 4))['conforme']
+    r = juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='2K', grille=(3, 8))
+    assert not r['conforme'] and any('8 par GIF' in m for m in r['refus'])
+    assert juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='2K', grille=(3, 8),
+                ordre='« garde 24 images pour ce GIF », Voky, 2026-12-11')['conforme']
+
+
 def test_gif_nb3_classe_la_plus_proche():
-    """Voky, 2026-12-11 : la classe dont une image (planche ÷ 24) est la plus proche de la zone × 2. Zone 200 × 100 : besoin 400 × 200
-    (80 000 px) ; 1K donne ~42 600 px par image, 2K ~170 500 : 1K est la plus proche."""
-    assert juge(outil='nb3', genre='gif', destination=(200, 100), effort=None, classe='1K', grille=(3, 8))['conforme']
-    r = juge(outil='nb3', genre='gif', destination=(200, 100), effort=None, classe='2K', grille=(3, 8))
+    """Voky, 2026-12-11 : la classe dont une image (planche ÷ 8) est la plus proche de la zone × 2. Zone 200 × 100 : besoin 400 × 200
+    (80 000 px) ; 1K donne ~128 000 px par image sur 8, 2K ~512 000 : 1K est la plus proche."""
+    assert juge(outil='nb3', genre='gif', destination=(200, 100), effort=None, classe='1K', grille=(2, 4))['conforme']
+    r = juge(outil='nb3', genre='gif', destination=(200, 100), effort=None, classe='2K', grille=(2, 4))
     assert not r['conforme'] and any('1K' in m for m in r['refus'])
 
 
 def test_gif_duo_du_calendrier():
-    """Le duo, affiché 401 × 212 : besoin 802 × 424 (340 000 px) ; 2K donne ~170 500 par image, 4K ~682 000 : 2K est la plus proche."""
-    assert juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='2K', grille=(3, 8))['conforme']
-    assert not juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='4K', grille=(3, 8))['conforme']
+    """Le duo, affiché 401 × 212 : besoin 802 × 424 (340 000 px) ; 1K donne ~128 000 par image sur 8, 2K ~512 000 : 2K est la plus proche."""
+    assert juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='2K', grille=(2, 4))['conforme']
+    assert not juge(outil='nb3', genre='gif', destination=(401, 212), effort=None, classe='4K', grille=(2, 4))['conforme']
 
 
 def test_gif_ecran1_4k_conforme():
     # scène de l'écran 1 affichée 1920 × 960 : ×2 par image = 3840 × 1920, grille 3 × 8 : au-delà de 8K, plafond 8K accepté ; 4K plus bas aussi
-    assert juge(outil='nb3', genre='gif', destination=(1920, 960), effort=None, classe='8K', grille=(3, 8))['conforme']
-    r = juge(outil='nb3', genre='gif', destination=(1920, 960), effort=None, classe='4K', grille=(3, 8))
+    assert juge(outil='nb3', genre='gif', destination=(1920, 960), effort=None, classe='8K', grille=(2, 4))['conforme']
+    r = juge(outil='nb3', genre='gif', destination=(1920, 960), effort=None, classe='4K', grille=(2, 4))
     assert r['conforme'] and r['avis']   # plus petite que la plus proche : permis, dit
 
 
@@ -175,7 +185,7 @@ def test_generer_nb3_refuse_avant_tout_appel(tmp_path, monkeypatch):
     p = tmp_path / 'prompt.txt'; p.write_text('un ours\n')
     env = dict(__import__('os').environ, MAQUETTE_REGISTRE=str(tmp_path))
     r = subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('generer-nb3.py')), str(p), str(tmp_path / 'sortie.png'), '3:4',
-                        '4K', '--genre=gif', '--destination=200x100', '--grille=3x8'], capture_output=True, text=True, env=env, timeout=60)
+                        '4K', '--genre=gif', '--destination=200x100', '--grille=2x4'], capture_output=True, text=True, env=env, timeout=60)
     assert r.returncode == 3 and 'la plus proche' in r.stderr, r.stderr
     assert not (tmp_path / 'sortie.png').exists()
     r = subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('generer-nb3.py')), str(p), str(tmp_path / 'sortie.png'), '3:4',

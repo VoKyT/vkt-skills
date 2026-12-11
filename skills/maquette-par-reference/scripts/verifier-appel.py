@@ -28,6 +28,7 @@ MARGE = 1.10                    # tolérance des tailles d'OpenAI (multiples de 
 # Nano Banana 3 : une classe est un nombre de pixels de la planche entière (« 3K » refusé en 400, animer-en-gif). Mesurés en 3:4 :
 # 2K = 1752 × 2336, 4K = 3504 × 4672 (planches de kumo et d'ACME) ; 1K et 8K d'après le rapport ×4 par classe (Google : ~1, 4,
 # 16 Mpx), à mesurer au premier appel. Une image d'un GIF reçoit la planche divisée par le nombre d'images.
+IMAGES_GIF = 8                  # images par GIF, 400 ms chacune (Voky, 2026-12-11 ; 24 de 250 ms avant)
 CLASSES = {'1K': 1_022_000, '2K': 4_093_000, '4K': 16_370_000, '8K': 65_480_000}
 
 
@@ -61,6 +62,9 @@ def juger(outil, genre, destination, effort=None, taille=None, classe=None, gril
     if genre in ('page', 'ecran', 'feuille') and (min(destination) < PAGE_MIN[0] or destination[0] * destination[1] < PAGE_MIN[1]):
         refus.append(f'{genre} affiché sur {destination[0]} × {destination[1]} px : une page, un écran ou une feuille fait au moins '
                      f'{PAGE_MIN[0]} px de petit côté et {PAGE_MIN[1]:,} px² ; plus petit, c\'est un élément'.replace(',', ' '))
+    if genre == 'gif' and grille[0] * grille[1] != IMAGES_GIF and not ordre:
+        refus.append(f'GIF de {grille[0] * grille[1]} images : {IMAGES_GIF} par GIF (Voky, 2026-12-11 : « désormais, on va travailler en 8 '
+                     f'frames »), grille 2x4 ou 4x2')
     if grille[0] * grille[1] > GRILLE_MAX or min(grille) < 1:
         refus.append(f'grille {grille[0]} × {grille[1]} : {GRILLE_MAX} images au plus')
     bl, bh = destination[0] * DENSITE, destination[1] * DENSITE                 # besoin, px réels par côté (× 2 par côté), par image

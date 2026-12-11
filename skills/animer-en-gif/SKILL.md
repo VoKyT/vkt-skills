@@ -12,7 +12,7 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
 
 ```
  élément isolé (isoler-par-redessin : element.png ; decor-en-calques : calque, scène, illustration)
-   ├─► 1. animer-gif.py : retouche de l'API, 9 images → element.gif, original.png, job.json ; corps mesuré (fantomes.py)
+   ├─► 1. generer-nb3.py (8 images), decouper-planche.py, animer-gif.py --reposer → element.gif, original.png, job.json ; corps mesuré (fantomes.py)
    ├─► 2. pose : <picture>, l'original en mouvement réduit, par le contour utile de job.json
    └─► 3. apparitions.mjs ; vue plein écran du canevas montrée à Voky
 ```
@@ -21,8 +21,8 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
 
 1. **Animer** : le prompt du GIF part de la fiche de contexte de l'élément (skill `fouiller-le-contexte`) : il raconte une action
    du métier de la page, jamais des mouvements génériques (Voky, 2026-12-09). Chaque élément isolé (calque, scène, illustration) devient
-   un GIF animé sur place (`animer-gif.py` : retouche de l'API, 9 images de 160 ms, 1 280 px de côté au plus (planche de 3 × 3),
-   fond transparent, petits mouvements, couleur de la mascotte écrite dans le prompt ; ce que l'original cache sous sa transparence,
+   un GIF animé sur place, 8 images de 400 ms par Nano Banana 3 (la norme, plus bas ; l'ancienne voie, `animer-gif.py` par OpenAI en
+   9 images de 160 ms, est refusée par le vérificateur depuis le 2026-12-11), fond transparent, petits mouvements, couleur de la mascotte écrite dans le prompt ; ce que l'original cache sous sa transparence,
    le ciel de la page sous un calque, ne part pas à l'API, qui y peignait ciel et nuages). Un élément sans personnage
    (`montage.json` : `"sans_fantome": true`) prend `--sans-fantome` : le prompt commun faisait inventer des fantômes à un bâtiment.
    Un GIF bouge sans se déplacer : un élément coincé entre des blocs ou coupé par le bord de la page s'anime aussi ; coupé net par le
@@ -52,12 +52,39 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
    petits pas sans saut, et le retour des dernières images à l'image 1. Ainsi (planche 4K de 32 images, API payante de Nano Banana 3,
    prompt : `prompts/planche-32-tout-bouge-qa-engineer.txt`) : 20 % et 64 %, retour à l'image 1 à 18 % ; reste un saut de
    l'image 1 à la 2 (59 %). Le GIF se monte alors depuis les cases (`brut.gif`) : la pose sur l'original les ramènerait à leur place.
-   **La norme des GIF par planche (Voky, 2026-12-10)** : 24 images, toujours ; 250 ms par image, boucle de 6 s (« 18a » ; à 100 ms,
-   une action du métier passait trop vite) ; la scène de l'écran 1 en planche **4K**, tous les autres GIF (écrans 2) en **2K**, par
-   l'API payante de Nano Banana 3 (1K, 2K, 4K, 8K seulement : « 3K » refusé en 400), par `maquette-par-reference/scripts/generer-nb3.py <prompt> <planche.png> <format> <classe> --genre=gif --destination=<une image, px CSS> --grille=<colonnes>x<rangées>`, que le vérificateur juge avant l'appel : une classe est un nombre de pixels de toute la planche (2K = 1752 × 2336 en 3:4, 4K = 3504 × 4672, mesurés ; ×4 par classe), une image en reçoit sa part (24 images : 1K ~284 × 150, 2K ~568 × 300, 4K ~1136 × 601, 8K ~2272 × 1201 en 2:1) ; la classe dont l'image est la plus proche de la zone × 2 est la seule permise au-dessus (Voky, 2026-12-11 : « faut que tu prennes la valeur qui est la plus proche ») ; `animer-gif.py` par OpenAI est refusé, `--reposer` reste. **Une fenêtre aussi passe par Nano Banana 3** (Voky, 2026-12-11 : « je suis sûr que Nano Banana, il sait faire ça » ; mesuré : ciel peint gardé, opaque, fantômes à leur couleur, 24 images en 4K pour 0,13 $) : l'original en rectangle plein (sa marge transparente comblée de ses bords), `generer-nb3.py … --fond=opaque`, le prompt qui dit « full opaque picture » et « count them: 8 rows of 3 frames, not 7 rows, all 8 rows exactly the same height » (sans cette phrase, 7 rangées inégales), la planche coupée en 24 images (`brut.gif` et `job.json` avec `fenetre: true`), puis `animer-gif.py <original> <dossier> --reposer --fenetre`. Exemple : kumo, `paillasse/verificateur/fenetre-nb3/`. Grille selon la forme de l'élément (marges
-   comprises) : scène 2:1 en 3 × 8 au format 3:4 (4K : 1168 × 584 par image, ~2,7 Mo ; 2K : 584 × 292, ~0,7 Mo), élément carré en
-   4 × 6 au format 2:3 (2K : ~416 px). Le même GIF 4K sert aussi au téléphone (« 19b »). Chaque GIF sort aussi en WebP animé, pour
-   comparer couleurs et poids (« 12a »). Plus de GIF fait d'une image par appel : la scène tremble (« 7a »).
+   **La norme des GIF (Voky, 2026-12-11, remplace « 24 images de 250 ms » du 2026-12-10)** : **8 images de 400 ms**, boucle de
+   3,2 s (« désormais, on va travailler en 8 frames », « une frame dure 400 millisecondes »), par l'API payante de Nano Banana 3 seule
+   (`animer-gif.py` par OpenAI est refusé ; il garde `--reposer`, la pose gratuite). Dans l'ordre :
+   1. **Mesurer la zone** où le GIF se pose dans la page (px CSS, la boîte du montage) : on ne choisit rien avant (« il faut déjà
+      que tu mesures la zone dans laquelle ils seront déposés »).
+   2. **La classe** (1K, 2K, 4K, 8K : un nombre de pixels pour TOUTE la planche, « 3K » refusé en 400) est celle dont une image
+      (planche ÷ 8) est la plus proche de la zone × 2 ; le vérificateur la juge avant l'appel et refuse une classe plus haute.
+      Une image sur 8, par forme :
+
+      | Classe | 2:1 (grille 2 × 4, planche 1:1) | 3:2 (2 × 4, planche 3:4) | ~carré (2 × 4, planche 9:16) |
+      |---|---|---|---|
+      | 1K | 505 × 253 | 438 × 292 | 379 × 337 |
+      | 2K | 1012 × 506 | 876 × 584 | 759 × 674 |
+      | 4K | 2023 × 1011 | 1752 × 1168 | 1517 × 1349 |
+      | 8K | 4046 × 2023 | 3504 × 2336 | 3034 × 2697 |
+
+      2K = 1752 × 2336 et 4K = 3504 × 4672 en 3:4 sont mesurés ; 1K et 8K se déduisent (× 4 par classe), à mesurer au premier appel.
+      Exemple de Voky : une image voulue de 1920 × 1080 (zone 960 × 540) → 4K, 1752 × 1168 (en 24 images il aurait fallu du 8K : deux
+      fois le prix). Le duo du calendrier (zone 401 × 212) → 2K. Prix mesurés : 2K 0,07 $, 4K 0,13 $.
+   3. **Générer** : `maquette-par-reference/scripts/generer-nb3.py <prompt> <planche.png> <format> <classe> --genre=gif
+      --destination=<zone, px CSS> --grille=2x4 [--fond=opaque] [images]`. Le prompt dit « a grid of exactly 2 columns and exactly 4
+      rows: 8 equal cells (count them: 4 rows of 2 frames, all 4 rows exactly the same height) » (sans « count them », une planche
+      3 × 8 est sortie à 7 rangées inégales) et raconte l'histoire en 8 temps (images 1-2, 3-4, 5-6, 7-8 qui revient à l'image 1).
+   4. **Couper** : `uv run -q --with numpy --with Pillow python ${CLAUDE_SKILL_DIR}/scripts/decouper-planche.py
+      <planche.png> <dossier/> --original <original.png> --prompt <prompt.txt> [--fenetre]` : `brut.gif` (8 images de 400 ms) et
+      `job.json` (jetons lus dans `<planche>.png.usage.json`).
+   5. **Poser** : `animer-gif.py <original.png> <dossier/> --reposer [--fenetre]`, sans appel payant : `element.gif` calé sur
+      l'original. `--fenetre` : une fenêtre, l'illustration entière d'une case, ciel peint compris (Voky : « je suis sûr que Nano
+      Banana, il sait faire ça » ; mesuré : opaque, fantômes à leur couleur, 0,13 $ en 4K) : l'original part en rectangle plein (sa
+      marge transparente comblée de ses bords), `--fond=opaque`, le prompt dit « full opaque picture ». Exemple :
+      `paillasse/verificateur/fenetre-nb3/` (kumo).
+   Le même GIF sert au téléphone (« 19b »). Chaque GIF sort aussi en WebP animé, pour comparer couleurs et poids (« 12a »). Plus de
+   GIF fait d'une image par appel : la scène tremble (« 7a »).
    *Fini : `element.gif`, `original.png` et `job.json` dans `<sortie/>`, le corps mesuré, le mouvement mesuré contre la référence.*
 2. **Poser** : l'original fixe se garde et se sert en mouvement réduit
    (`<picture><source media="(prefers-reduced-motion: reduce)" srcset="original.webp"><img src="anime.gif"></picture>`) ; le GIF sort
