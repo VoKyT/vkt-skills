@@ -57,6 +57,12 @@ créer nos applications ».
   aussi par l'API, et l'on revient à Codex dès qu'une place se rouvre ; le registre se lit avant
   chaque image (le lanceur l'annonce). Une image que Codex ne sait pas rendre ou qu'il refuse seule
   passe par l'API.
+- **L'outil suit le genre d'image** (Voky, 2026-12-11 : « tous les objets qui sont grands […] qui prennent […] la largeur entière
+  […] la colline […] ça reste sur Nano Banana 3, parce que les résultats des collages ils sont propres » ; « tous les kits qui sont
+  extensibles […] à l'API de OpenAI /codex, parce que ils doivent respecter le côté kawaii cute animé, ce que n'arrive pas à faire
+  nanobanana3 ») : tout objet par OpenAI ou Codex (pages, éléments, objets neufs, plantes, kits extensibles) ; Nano Banana 3 pour les
+  GIF et les grands objets qui prennent toute la largeur de la page (la colline). Une seule source : `OUTIL` de
+  `scripts/verifier-appel.py`, qui refuse un appel par le mauvais outil ; un autre écart se montre à Voky avant d'être fait.
 - **Complexité basse pour toute image de l'API ; effort selon le genre, jamais bas** (`gpt-image-2.6-sunburst` ; Voky, 2026-12-09) :
   une page ou une feuille de miniatures en `max` (`--page`, `--feuille`), un écran seul en `xhigh` (`--ecran`) (« les grandes
   images, elles comportent 9 éléments […] il faut un effort vraiment maximal ») ; un élément (décor, isolement, kit, forme, bande)

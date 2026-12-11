@@ -137,7 +137,9 @@ def test_feuille_au_plafond():
 
 
 def test_kit_et_forme():
-    assert juge(outil='nb3', genre='kit', destination=(1062, 600), effort=None, classe='2K')['conforme']   # 2124 × 1200 : 2K le plus proche
+    assert juge(genre='kit', destination=(700, 400), taille=(1408, 800))['conforme']                        # un kit par OpenAI (2026-12-11)
+    assert not juge(outil='nb3', genre='kit', destination=(1062, 600), effort=None, classe='2K')['conforme']   # plus par Nano Banana 3
+    assert not juge(outil='nb3', genre='decor', destination=(240, 360), effort=None, classe='1K')['conforme']
     assert juge(genre='forme', destination=(330, 200), taille=(1024, 640))['conforme']
 
 

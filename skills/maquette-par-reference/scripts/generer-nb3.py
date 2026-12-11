@@ -1,6 +1,6 @@
 """Une image par l'API payante de Nano Banana 3, après le vérificateur neutre (verifier-appel.py) : la seule route partagée, au lieu d'une
 copie par agent (paillasse/agents/*/generer-nb3.py de kumo, 2026-12-10 et 11).
-Usage : generer-nb3.py <prompt.txt> <sortie.png> <format> <classe> --genre=<gif|colline|kit> --destination=LxH [--grille=CxR]
+Usage : generer-nb3.py <prompt.txt> <sortie.png> <format> <classe> --genre=<gif|colline> --destination=LxH [--grille=CxR]
         [--fond=transparent|opaque] [image…]
   format : rapport demandé (« 3:4 », « 16:9 ») ; classe : 1K, 2K, 4K ou 8K (la planche entière) ; --destination : la zone où une image
   s'affiche, px CSS ; --grille : images de la planche (colonnes × rangées), 1x1 par défaut ; --fond : transparent par défaut, opaque

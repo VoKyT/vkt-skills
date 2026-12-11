@@ -15,7 +15,8 @@ Le fond se compose de couches que nous posons nous-mêmes.
  0 ciel           couleur CSS (--ciel), aucune image
  1 nuages         trois formes, moitié haute, jamais derrière un bloc, derrière l'en-tête permis (skill repeter-en-trois-formes)
  2 soleil         grand objet du fond, commun aux applications, hors des objets de la page
- 3 colline        kit en trois morceaux (Nano Banana 3), pleine largeur ; avant le 2026-12-10, une bande redessinée par l'API (ci-dessous)
+ 3 colline        kit en trois morceaux (Nano Banana 3, comme tout grand objet pleine largeur : ses raccords sont propres), pleine
+                  largeur ; avant le 2026-12-10, une bande redessinée par l'API (ci-dessous)
  4 plantes        au loin, sur la crête : buissons, puis fleurs devant eux, à leur hauteur × « loin » (ci-dessous)
  5 personnages    éléments isolés (isoler-par-redessin), animés (animer-en-gif), au centre de l'espace vide
  6 interface      HTML ; titre en vrai texte
