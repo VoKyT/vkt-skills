@@ -112,7 +112,9 @@ coupes (814 à 1 294 px sur fond magenta).
    arrondit à part la place et la taille d'une image de fond, un pixel de chevauchement s'y perdait) ; `::before` les bords de gauche
    et de droite, glissés d'un pixel sous les coins ; `::after` les quatre coins à leur hauteur exacte, débordant d'un pixel en largeur seulement (agrandis d'un pixel en hauteur, ils décalaient d'un pixel le trait sous la barre de l'éphéméride à chaque joint coin|bord du haut ; mesuré 2026-12-11, kumo). Tailles des coins : copie imposée de `morceaux`. Échelle = trait
    voulu / trait dessiné. Lueur sur le bloc (`drop-shadow`, elle suit le dessin, même tourné). **Taille minimale d'une plaque** =
-   somme de ses coins recoupés × échelle, en largeur et en hauteur (plus petite, le navigateur réduit les coins et le trait maigrit).
+   somme de ses coins recoupés × échelle, en largeur et en hauteur (plus petite, le navigateur réduit les coins et le trait maigrit). **Réduire les textes d'un bloc ne réduit ni ses coins ni ses marges** : le `padding` d'un bloc sur plaque est tenu par les coins
+   dessinés et ses accessoires (pieds, feutres) ; textes et contrôles rétrécissent, ces marges restent (kumo, 2026-12-12 : × 0,65
+   sur le chevalet, la carte sortait du tableau et le titre touchait le liseré, juge à 48).
 5. **Preuve** : chaque plaque à trois tailles, une carte tournée, une survolée ; joints zoomés ×4 ; banc des fuites, rendu sur
    magenta puis sur vert (tourné, agrandi de 8 %, demi-pixel, survol, ×1,5 ; DPR 1 et 2) : un pixel qui change avec le fond, à plus de
    5 px du dehors, est du fond qui passe.
