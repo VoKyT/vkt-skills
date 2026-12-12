@@ -94,3 +94,6 @@ dossiers déjà écrits, jamais d'un appel payant refait. Durée : environ 2 h p
 - Les 256 couleurs d'un GIF font des taches sur les dégradés : WebP animé.
 - Classe la plus proche de la zone, sans × 2 (le × 2 envoyait l'île en 8K).
 - Les illustrations d'un lot en medium ; max seulement pour la feuille d'exemples.
+- Un élément remplacé (l'exemple généré par l'exemple en code) emporte tout ce qui le servait : fantômes numérotés ou non, leurs GIF,
+  cadre, pastille. Cela se prouve en mesurant les images qui recouvrent la nouvelle boîte, et non sur une capture : le mobile du
+  Marketing Manager a gardé deux fantômes animés `exemple-fantome-1` et `-2` sous la carte, et c'est Voky qui les a vus (2026-12-12).
