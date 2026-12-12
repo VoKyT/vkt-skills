@@ -24,6 +24,14 @@ le noteur dit ce qui peut être mieux, comme Voky le dirait.
    rapport. Trois tours sans passer 75 : le dire à Voky avec les notes, pas boucler.
 5. Montrer à Voky seulement quand tout est à 75 ou plus, avec le tableau des notes (bloc, trois notes, la plus basse).
 
+## Le second format reprend le premier
+
+Le premier format jugé (bureau ou téléphone, celui qu'on a travaillé d'abord) devient la référence : le second en reprend tous les
+choix avant d'être jugé (groupes et cartes, hiérarchie, couleurs secondaires, boutons pleins ou en contour, états plats, espaces
+proportionnés à ses tailles, décisions de Voky), adaptés à sa largeur et à son échelle. Ses juges reçoivent ces choix comme
+décisions. Voky, 2026-12-12 : « la partie mobile va aller s'inspirer et reprendre toutes les parties et tous les choix et tous les
+designs de la version desktop » (et l'inverse ; kumo : le téléphone, jugé d'abord, a servi au bureau).
+
 ## Le brief du noteur
 
 > Tu es un auteur front-end exigeant, sans lien avec celui qui a fait l'écran. Lis `<fiche.json>`, puis regarde la capture
