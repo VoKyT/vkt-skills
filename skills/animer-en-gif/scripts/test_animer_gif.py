@@ -345,3 +345,69 @@ def test_apparitions_mjs_s_analyse():
     if not shutil.which('node'): pytest.skip('node absent')
     r = subprocess.run(['node', '--check', str(pathlib.Path(__file__).with_name('apparitions.mjs'))], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
+
+
+def _planche_degradee(tmp_path, fenetre):
+    """Une planche 4 × 2 de Nano Banana 3 (cases 120 × 80) passée par decouper-planche.py, et son original : un dégradé (bien plus de
+    256 couleurs) et un disque qui glisse d'une image à l'autre ; fenetre : opaque, sinon le disque seul sur fond transparent.
+    Rend (original, dossier)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('dp', SCRIPT.with_name('decouper-planche.py'))
+    dp = importlib.util.module_from_spec(spec); spec.loader.exec_module(dp)
+    yy, xx = np.mgrid[0:80, 0:120]
+
+    def case(k):
+        c = np.zeros((80, 120, 4), np.uint8)
+        c[..., 0] = xx * 2; c[..., 1] = yy * 3; c[..., 2] = (xx + 2 * yy) % 256; c[..., 3] = 255 if fenetre else 0
+        d = (yy - 40) ** 2 + (xx - 50 - 2 * k) ** 2 < 900; c[d, 3] = 255
+        c[d, :3] = np.stack([255 - yy[d] * 3, 40 + xx[d] * 2, 30 + (xx[d] - 50) ** 2 // 6 + yy[d]], -1).clip(0, 255)
+        return c
+    a = np.zeros((160, 480, 4), np.uint8)
+    for k in range(8):
+        r, col = divmod(k, 4); a[r * 80:(r + 1) * 80, col * 120:(col + 1) * 120] = case(k)
+    Image.fromarray(a, 'RGBA').save(tmp_path / 'planche.png')
+    o = case(0)[3:77, 3:117]; f = tmp_path / 'original.png'; Image.fromarray(o, 'RGBA').save(f); s = tmp_path / 'gif'
+    dp.main([str(tmp_path / 'planche.png'), str(s), '--original', 'original.png', '--grille', '4x2'] + (['--fenetre'] if fenetre else []))
+    return f, s
+
+
+def _reposer(monkeypatch, f, s, *options):
+    monkeypatch.setattr(commun, 'appel_images', lambda *a, **k: (_ for _ in ()).throw(AssertionError("appel à l'API")))
+    monkeypatch.setattr(sys, 'argv', ['animer-gif.py', str(f), str(s), '--reposer', *options]); runpy.run_path(str(SCRIPT), run_name='__main__')
+
+
+# element.gif de _planche_degradee, posé par animer-gif.py avant le WebP (commit 4edc709, Pillow 13.0.0) : il ne change pas d'un octet.
+GIF_AVANT = {False: '8a1ece2d568a9270eb148382ae9d348cc07cec6c536e36a57d3bb33dcb0d5746', True: 'f30f92edfe3c8efa3632cd6180ef6e1ce9a68c9073c6c970d31818b1e534c041'}
+
+
+def test_reposer_garde_element_gif_a_l_octet(monkeypatch, tmp_path):
+    import hashlib
+    for fenetre in (False, True):
+        d = tmp_path / str(fenetre); d.mkdir(); f, s = _planche_degradee(d, fenetre)
+        _reposer(monkeypatch, f, s, *(['--fenetre'] if fenetre else []))
+        h = hashlib.sha256((s / "element.gif").read_bytes()).hexdigest(); assert h == GIF_AVANT[fenetre], (fenetre, h)
+
+
+def test_reposer_ecrit_un_webp_en_couleurs(monkeypatch, tmp_path):
+    """--reposer écrit aussi element.webp : les 8 images d'element.gif, mêmes calage et cadre, calculées sur les cases en couleurs pleines
+    de decouper-planche.py (les 256 couleurs du GIF font des taches sur les dégradés, Voky, 2026-12-12) ; 400 ms, en boucle ; la
+    transparence de l'original gardée."""
+    for fenetre in (False, True):
+        d = tmp_path / str(fenetre); d.mkdir(); f, s = _planche_degradee(d, fenetre)
+        _reposer(monkeypatch, f, s, *(['--fenetre'] if fenetre else []))
+        w = Image.open(s / 'element.webp'); im, ms = [], []
+        for k in range(w.n_frames):                                                           # la durée se lit après load()
+            w.seek(k); w.load(); ms.append(w.info['duration']); im.append(np.asarray(w.convert('RGBA')).copy())
+        assert len(im) == 8 and ms == [400] * 8 and w.info.get('loop', 0) == 0, (fenetre, ms)
+        g = _images(s / 'element.gif')
+        assert im[0].shape == g[0].shape, (fenetre, im[0].shape, g[0].shape)                    # le cadre du GIF
+        assert len(np.unique(im[3][im[3][..., 3] > 0][:, :3], axis=0)) > 256, fenetre
+        for a, b in zip(im, g):                                                                 # même pose : contour et couleurs proches
+            assert ((a[..., 3] >= 128) != (b[..., 3] == 255)).mean() < 0.01, fenetre
+            m = (a[..., 3] >= 128) & (b[..., 3] == 255)
+            assert np.abs(a[..., :3].astype(int) - b[..., :3])[m].mean() < 8, fenetre
+        o = np.asarray(Image.open(s / 'original.png').convert('RGBA')).astype(int)   # l'image 1, posée sur l'original : ses couleurs
+        m = (o[..., 3] == 255) & (im[0][..., 3] >= 128) & (g[0][..., 3] == 255)      # pleines, plus près de lui que le GIF
+        ecart = lambda x: np.abs(x[..., :3].astype(int) - o[..., :3])[m].mean()
+        assert ecart(im[0]) < 0.7 * ecart(g[0]), (fenetre, ecart(im[0]), ecart(g[0]))
+        if not fenetre: assert (im[0][0, 0, 3] == 0), 'transparence perdue'

@@ -5,7 +5,8 @@ Usage : decouper-planche.py <planche.png> <dossier/> --original <original.png> [
   --grille : colonnes × rangées de la planche (2x4 par défaut : 8 images, Voky, 2026-12-11) ; --ms : durée d'une image (400 par défaut) ;
   --fenetre : planche opaque (illustration entière d'une case) ; sinon l'alpha de la planche est gardé, binaire au seuil 128.
 La planche est coupée en cases égales (les grilles régulières le sont ; une planche à rangées inégales se refait, prompt « count them »).
-Lit à côté de la planche son <planche>.usage.json (jetons) ; --prompt : le prompt envoyé, gardé dans job.json."""
+Lit à côté de la planche son <planche>.usage.json (jetons) ; --prompt : le prompt envoyé, gardé dans job.json.
+Écrit aussi cases/01.png … : les cases en couleurs pleines (RGBA), d'où --reposer tire element.webp (Voky, 2026-12-12)."""
 import argparse, json, pathlib, sys
 import numpy as np
 from PIL import Image
@@ -44,6 +45,8 @@ def main(argv=None):
     cases = couper(arr, colonnes, rangees)
     l, h = cases[0].shape[1], cases[0].shape[0]
     ims = [en_indices(c[:h, :l], a.fenetre) for c in cases]
+    (out / 'cases').mkdir(exist_ok=True)              # les cases en couleurs pleines : le WebP d'animer-gif.py --reposer part d'elles
+    for k, c in enumerate(cases, 1): Image.fromarray(c[:h, :l], 'RGBA').save(out / 'cases' / f'{k:02d}.png')
     ims[0].save(out / 'brut.gif', save_all=True, append_images=ims[1:], duration=a.ms, loop=0, disposal=2,
                 **({} if a.fenetre else {'transparency': TRANSPARENT}), optimize=False)
     usage_f = pl.with_name(pl.name + '.usage.json')

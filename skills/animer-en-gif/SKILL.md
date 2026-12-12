@@ -77,13 +77,15 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
       rows: 8 equal cells (count them: 4 rows of 2 frames, all 4 rows exactly the same height) » (sans « count them », une planche
       3 × 8 est sortie à 7 rangées inégales) et raconte l'histoire en 8 temps (images 1-2, 3-4, 5-6, 7-8 qui revient à l'image 1).
    4. **Couper** : `uv run -q --with numpy --with Pillow python ${CLAUDE_SKILL_DIR}/scripts/decouper-planche.py
-      <planche.png> <dossier/> --original <original.png> --prompt <prompt.txt> [--fenetre]` : `brut.gif` (8 images de 400 ms) et
-      `job.json` (jetons lus dans `<planche>.png.usage.json`).
+      <planche.png> <dossier/> --original <original.png> --prompt <prompt.txt> [--fenetre]` : `brut.gif` (8 images de 400 ms),
+      `cases/01.png …` (les cases en couleurs pleines) et `job.json` (jetons lus dans `<planche>.png.usage.json`).
    5. **Poser** : `animer-gif.py <original.png> <dossier/> --reposer [--fenetre]`, sans appel payant : `element.gif` calé sur
       l'original. `--fenetre` : une fenêtre, l'illustration entière d'une case, ciel peint compris (Voky : « je suis sûr que Nano
       Banana, il sait faire ça » ; mesuré : opaque, fantômes à leur couleur, 0,13 $ en 4K) : l'original part en rectangle plein (sa
       marge transparente comblée de ses bords), `--fond=opaque`, le prompt dit « full opaque picture ». Exemple :
       `paillasse/verificateur/fenetre-nb3/` (kumo).
+      `--reposer` écrit aussi `element.webp`, les mêmes 8 images en couleurs pleines (tirées de `cases/`), servi à la place du GIF là
+      où la page le demande (Voky, 2026-12-12 : les 256 couleurs du GIF font des taches sur les dégradés).
    Le même GIF sert au téléphone (« 19b »). Chaque GIF sort aussi en WebP animé, pour comparer couleurs et poids (« 12a »). Plus de
    GIF fait d'une image par appel : la scène tremble (« 7a »).
    *Fini : `element.gif`, `original.png` et `job.json` dans `<sortie/>`, le corps mesuré, le mouvement mesuré contre la référence.*
@@ -155,7 +157,7 @@ Scripts du skill par leur chemin entier (`${CLAUDE_SKILL_DIR}/scripts/…`). `an
 | Geste | Commande |
 |---|---|
 | Animer en GIF | `uv run -q --with Pillow --with numpy --with scipy python ${CLAUDE_SKILL_DIR}/scripts/animer-gif.py <élément.png> <sortie/> [--l L --h H] [--details "ce qui bouge"] [--sans-fantome | --personnages "…"] [--effort low|medium|high|xhigh|max] [--recaler] [--fenetre]` (`--personnages` : des personnages qui ne sont pas des fantômes, Yier et Bubu de kumo, décrits à la place de la phrase des fantômes et de leur couleur #6b625b) : `--effort`, les cinq efforts de l'API pour comparer un même GIF (Voky, 2026-12-08) ; sans l'option, `EFFORT_GIF` : high, le moins cher qui gardait les oreilles de Yier entières sur les neuf images (low et medium les coupaient, max les frôlait ; Voky, « 2a ») ; `--fenetre`, l'illustration entière d'une case, ciel peint compris (page de profil en fiche, 2026-12-02) : fond opaque demandé, chaque image étirée sur le cadre de l'original, calée sur lui par la couleur (l'API recadre parfois), recoupée à son alpha (le prompt commun « transparent » faisait vider la fenêtre) ; `element.gif` (son image 1 posée sur l'original), `original.png` (l'original dans le même cadre : celui qu'on sert en mouvement réduit), `brut.gif` (celui de l'API), `envoi.png` (l'image envoyée), `job.json` (taille, contour utile, alignement) ; `--recaler` : chaque image recalée sur le socle de la première (l'API décale les colonnes de sa planche), refus si du contenu sortirait du cadre ; tout refus de la pose arrive après l'appel, `job.json` (jetons compris) écrit avant lui : `--reposer` pose `brut.gif` sans l'API |
-| Reposer un GIF déjà fait (image 1 sur l'original, marge transparente de 2 px, sans API) | `uv run -q --with Pillow --with numpy --with scipy python ${CLAUDE_SKILL_DIR}/scripts/animer-gif.py <élément.png> <sortie/> --reposer` : refait `element.gif`, `original.png` (à servir avec lui) et `job.json` depuis `brut.gif` et `job.json` de `<sortie/>` (l'original : celui que nomme le job) ; repart de `brut.gif` : un fonçage fait après coup est perdu, relancer `fantomes.py --foncer` après la repose |
+| Reposer un GIF déjà fait (image 1 sur l'original, marge transparente de 2 px, sans API) | `uv run -q --with Pillow --with numpy --with scipy python ${CLAUDE_SKILL_DIR}/scripts/animer-gif.py <élément.png> <sortie/> --reposer` : refait `element.gif`, `element.webp` (couleurs pleines, si `cases/` existe), `original.png` (à servir avec lui) et `job.json` depuis `brut.gif` et `job.json` de `<sortie/>` (l'original : celui que nomme le job) ; repart de `brut.gif` : un fonçage fait après coup est perdu, relancer `fantomes.py --foncer` après la repose |
 | Apparitions entières | `node ${CLAUDE_SKILL_DIR}/scripts/apparitions.mjs <page.html>`, depuis un dossier qui a Playwright |
 | Tester les scripts | `uv run -q --with pytest --with Pillow --with numpy --with scipy python -m pytest -p no:cacheprovider ${CLAUDE_SKILL_DIR}/scripts` |
 

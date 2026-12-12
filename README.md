@@ -73,6 +73,7 @@ The dots say what a run costs in tokens: ●○○ little more than a normal exc
 | `respecter-les-proportions` | Places each decor object at its real height against the page's reference characters, and checks it by script. | ●○○ | no |
 | `animer-en-gif` | Animates an isolated element in place as a GIF, keeps the still for reduced motion, and handles scroll-in reveals. | ●●○ | yes |
 | `verifier-montage` | Checks an assembled page (titles, glows, cut images, GIFs, text, buttons) in a loop until zero defects. | ●●○ | no |
+| `noter-les-blocs` | Has fresh agents score every block of a screen out of 100 (spacing, text sizes, could it be done better) and fixes until all reach 75, before I see it. | ●●○ | no |
 | `orchestrer-pages` | Runs several pages through the chain with one agent per page and a checker. | ●●● | yes |
 | `redecrire-un-ecran` | Removes blocks from a generated screen by describing it again and regenerating from the words. | ●●○ | yes |
 | `enquete-profil-metier` | Market survey on a job profile, checked by a fresh agent, then the profile page texts in French and English. | ●●● | no |

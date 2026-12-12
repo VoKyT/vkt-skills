@@ -5,7 +5,8 @@ Usage : animer-gif.py <élément.png> <sortie/> [--l L --h H] [--images 9] [--ms
   --recaler : chaque image recalée sur le socle de la première (recaler()) ; les décalages vont dans job.json.
         animer-gif.py <élément.png> <sortie/> --reposer : refait element.gif et job.json depuis brut.gif et job.json de <sortie/>, sans
     appel à l'API (un GIF posé avant la marge transparente, 2026-11-28, ou par l'union de ses images, avant 2026-11-30) ; prompt,
-    jetons, images et durée du job gardés ; original.png refait aussi, à servir avec lui. Il repart de
+    jetons, images et durée du job gardés ; original.png refait aussi, à servir avec lui ; element.webp aussi, même pose, en couleurs
+    pleines, depuis les cases de decouper-planche.py (<sortie/>/cases/). Il repart de
     brut.gif : un fonçage fait après coup est perdu, relancer fantomes.py --foncer (acme-site) après la repose.
   --l, --h : sa taille dans la page (par défaut celle du fichier) ; la génération se fait à commun.taille_gif() (1,5 fois, dans le
     budget et dans la planche de l'API : 1 280 px de côté au plus pour 9 images).
@@ -32,6 +33,7 @@ DECOUPE = MARGE + 2   # px : un original dont le contour vient à DECOUPE px de 
                       # au plus sur e01 à e05 de Recrutez avant la marge des fichiers) ; une image à part garde ses marges (48 px au
                       # moins, mesurés le 2026-11-26)
 TRANSPARENT = 255  # indice transparent de chaque image d'element.gif
+WEBP_QUALITE = 90  # element.webp, en couleurs pleines (Voky, 2026-12-12)
 
 
 def envoi(rgba):
@@ -76,18 +78,21 @@ def poser_fenetre(images, O):
     l'API est étirée sur le cadre de l'original, posée sur lui (ses trous montrent le ciel immobile), puis recoupée à son alpha. Caler le
     contour d'une image opaque estimait une échelle fausse (Priorités du QA : 1,16 × 1,19, un fantôme sorti du cadre, 2026-12-02) ;
     recouper sans mettre l'original à la taille du GIF rognait au quart haut gauche (cadre-1). Palette refaite par image (255 couleurs) :
-    l'original y apporte les siennes. Rend (indices, palettes, original, pose)."""
+    l'original y apporte les siennes. Rend (indices, palettes, original, pose, composer) ; composer(rgba) fait la même pose, en couleurs
+    pleines, d'une image de la taille de celles de l'API (le WebP : une seule source pour les deux sorties)."""
     Ho, Lo = O.shape[:2]; o = Image.fromarray(O, 'RGBA'); opaque = O[..., 3] >= 128; indices, palettes = [], []
-    etirees = [np.asarray(Image.fromarray(a, 'RGBA').resize((Lo, Ho), Image.LANCZOS)) for a in images]
-    dx, dy = caler_couleur(etirees[0], O)
-    for e in etirees:
-        d = np.zeros_like(e); ys, yd = (slice(max(0, -dy), Ho - max(0, dy)), slice(max(0, dy), Ho - max(0, -dy)))
+    etirer = lambda a: np.asarray(Image.fromarray(a, 'RGBA').resize((Lo, Ho), Image.LANCZOS))
+    dx, dy = caler_couleur(etirer(images[0]), O)
+
+    def composer(a):
+        e = etirer(a); d = np.zeros_like(e); ys, yd = (slice(max(0, -dy), Ho - max(0, dy)), slice(max(0, dy), Ho - max(0, -dy)))
         xs, xd = (slice(max(0, -dx), Lo - max(0, dx)), slice(max(0, dx), Lo - max(0, -dx))); d[yd, xd] = e[ys, xs]
-        b = o.copy(); b.alpha_composite(Image.fromarray(d, 'RGBA'))
-        q = b.convert('RGB').quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        b = o.copy(); b.alpha_composite(Image.fromarray(d, 'RGBA')); b = np.asarray(b).copy(); b[~opaque, 3] = 0; return b
+    for a in images:
+        q = Image.fromarray(composer(a), 'RGBA').convert('RGB').quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
         i = np.asarray(q).copy(); i[~opaque] = TRANSPARENT; indices.append(i.astype(np.uint8)); palettes.append(q.getpalette()[:255 * 3] + [0, 0, 0])
     return indices, palettes, O, dict(etire=True, translation=[dx, dy],
-                                      fenetre="chaque image étirée sur le cadre de l'original, calée par la couleur, recoupée à son alpha")
+                                      fenetre="chaque image étirée sur le cadre de l'original, calée par la couleur, recoupée à son alpha"), composer
 
 
 def caler_couleur(e, O, rayon=24):
@@ -166,7 +171,8 @@ def aligner(images, original):
     reçoit la même marge (original.png) : même cadre, mêmes proportions, pour le même <img>.
     Sans perte de couleur : chaque image garde ses couleurs exactes en palette, tout se fait sur les indices (une requantification par
     Pillow éclaircissait le corps des fantômes : 85 → 89 mesurés, 2026-11-20).
-    Rend (images en indices, leurs palettes, original avec sa marge (RGBA), pose)."""
+    Rend (images en indices, leurs palettes, original avec sa marge (RGBA), pose, cadrer) ; cadrer(rgba) fait la même pose, en couleurs
+    pleines, d'une image de la taille de celles de l'API (le WebP : une seule source pour les deux sorties)."""
     if any(((a[..., 3] > 0) & (a[..., 3] < 255)).any() for a in images): raise SystemExit("GIF de l'API : alpha non binaire")
     union = np.any([a[..., 3] == 255 for a in images], axis=0)
     if not union.any() or not (images[0][..., 3] == 255).any(): raise SystemExit("GIF de l'API vide")
@@ -183,18 +189,21 @@ def aligner(images, original):
     else:                                                                  # translation entière : aucun rééchantillonnage
         sel_x = np.arange(W) - round(k * pl - tx); sel_y = np.arange(H) - round(k * pt - ty)
     hg, lg = images[0].shape[:2]; ok_x, ok_y = (sel_x >= 0) & (sel_x < lg), (sel_y >= 0) & (sel_y < hg)
+
+    def cadrer(a, fond=0):
+        """L'image a (H × W d'indices, ou RGBA) dans le cadre du GIF ; fond : ce qui l'entoure (transparent)."""
+        c = np.full((H, W) + a.shape[2:], fond, a.dtype); c[np.ix_(ok_y, ok_x)] = a[np.ix_(sel_y[ok_y], sel_x[ok_x])]; return c
     indices, palettes = [], []
     for a in images:
         op = a[..., 3] == 255; c = np.unique(_code(a)[op])
         if len(c) > 255: raise SystemExit(f"GIF de l'API : {len(c)} couleurs dans une image, pas de palette exacte")
         i = np.full(a.shape[:2], TRANSPARENT, np.uint8); i[op] = np.searchsorted(c, _code(a)[op])
-        cadre = np.full((H, W), TRANSPARENT, np.uint8)
-        cadre[np.ix_(ok_y, ok_x)] = i[np.ix_(sel_y[ok_y], sel_x[ok_x])]
+        cadre = cadrer(i, TRANSPARENT)
         if not etire and int((cadre != TRANSPARENT).sum()) != int(op.sum()): raise SystemExit('pose : du contenu sortirait du cadre')
         indices.append(cadre); palettes.append([int(v_) for x in c for v_ in ((x >> 16) & 255, (x >> 8) & 255, x & 255)] + [0] * 3 * (256 - len(c)))
     O = np.zeros((Ho + pt + pb, Lo + pl + pr, 4), np.uint8); O[pt:pt + Ho, pl:pl + Lo] = original
     return indices, palettes, O, dict(etire=bool(etire), echelle_x_y=[round(sx, 4), round(sy, 4)], translation=[round(tx, 1), round(ty, 1)],
-                                      recouvrement=round(v, 3), marge_originale=[pl, pt, pr, pb])
+                                      recouvrement=round(v, 3), marge_originale=[pl, pt, pr, pb]), cadrer
 
 
 def recaler(images):
@@ -205,15 +214,20 @@ def recaler(images):
     def socle(a):
         m = a[..., 3] == 255; ys = np.nonzero(m.any(1))[0]; bas = ys.max() + 1 - max(1, round(0.2 * (ys.max() + 1 - ys.min())))
         c = np.nonzero(m[bas:].any(0))[0]; return (c.min() + c.max()) / 2, ys.max()
-    x0, y0 = socle(images[0]); H, W = images[0].shape[:2]; out, dec = [], []
+    x0, y0 = socle(images[0]); out, dec = [], []
     for a in images:
-        x, y = socle(a); dx, dy = int(round(x0 - x)), int(y0 - y)
-        n = np.zeros_like(a); n[max(0, dy):H + min(0, dy), max(0, dx):W + min(0, dx)] = a[max(0, -dy):H - max(0, dy), max(0, -dx):W - max(0, dx)]
+        x, y = socle(a); dx, dy = int(round(x0 - x)), int(y0 - y); n = decaler(a, dx, dy)
         perdu = int((a[..., 3] == 255).sum() - (n[..., 3] == 255).sum())
         if perdu: raise SystemExit(f'--recaler : image {len(out) + 1} décalée de {dx:+d}, {dy:+d} px, {perdu} px de contenu sortiraient du cadre ; '
                                    'GIF non recalé (relancer sans --recaler, ou le refaire)')
         out.append(n); dec.append([dx, dy])
     return out, dec
+
+
+def decaler(a, dx, dy):
+    """L'image a translatée de (dx, dy) px entiers dans son cadre, transparent où elle découvre."""
+    H, W = a.shape[:2]; n = np.zeros_like(a)
+    n[max(0, dy):H + min(0, dy), max(0, dx):W + min(0, dx)] = a[max(0, -dy):H - max(0, dy), max(0, -dx):W - max(0, dx)]; return n
 
 
 def lire_gif(chemin, ms):
@@ -233,15 +247,35 @@ def ecrire_gif(chemin, indices, palettes, durees):
     ims[0].save(chemin, save_all=True, append_images=ims[1:], duration=durees, loop=0, disposal=2, transparency=TRANSPARENT, optimize=False)
 
 
-def poser(O, out, ms, job, recale=False, fenetre=False):
+def ecrire_webp(chemin, images, durees):
+    """Écrit le WebP animé en couleurs pleines : images RGBA, durées gardées, en boucle, qualité WEBP_QUALITE, alpha sans perte."""
+    ims = [Image.fromarray(a, 'RGBA') for a in images]
+    ims[0].save(chemin, 'WEBP', save_all=True, append_images=ims[1:], duration=durees, loop=0, quality=WEBP_QUALITE, alpha_quality=100)
+
+
+def lire_cases(dossier, images):
+    """Les cases en couleurs pleines de decouper-planche.py (dossier/01.png …), si elles vont avec les images de brut.gif (même nombre,
+    même taille) ; sinon None."""
+    fs = sorted(dossier.glob('[0-9][0-9].png')) if dossier and dossier.is_dir() else []
+    cases = [np.asarray(Image.open(f).convert('RGBA')).copy() for f in fs]
+    return cases if len(cases) == len(images) and all(c.shape == a.shape for c, a in zip(cases, images)) else None
+
+
+def poser(O, out, ms, job, recale=False, fenetre=False, cases=None):
     """Pose brut.gif de out sur l'original O (RGBA) : écrit element.gif, vérifie ses couleurs à la relecture, écrit job.json (job : ce
-    que la pose n'établit pas, prompt, jetons, images, durée, original, sans_fantome) ; rend le job complet."""
+    que la pose n'établit pas, prompt, jetons, images, durée, original, sans_fantome) ; rend le job complet. cases : le dossier des
+    cases en couleurs pleines (decouper-planche.py) ; element.webp en sort par la même pose (Voky, 2026-12-12 : les 256 couleurs du GIF
+    font des taches sur les dégradés)."""
     images, durees = lire_gif(out / 'brut.gif', ms)
-    taille_api = [images[0].shape[1], images[0].shape[0]]
-    if recale: images, decalages = recaler(images)
-    indices, palettes, original, pose = poser_fenetre(images, O) if fenetre else aligner(images, O)
+    taille_api = [images[0].shape[1], images[0].shape[0]]; pleines = lire_cases(cases, images)
+    (out / 'element.webp').unlink(missing_ok=True)                # celui d'une pose d'avant ne correspond plus
+    if recale:
+        images, decalages = recaler(images)
+        if pleines: pleines = [decaler(c, dx, dy) for c, (dx, dy) in zip(pleines, decalages)]
+    indices, palettes, original, pose, meme_pose = poser_fenetre(images, O) if fenetre else aligner(images, O)
     if recale: pose['recale'] = decalages
     ecrire_gif(out / 'element.gif', indices, palettes, durees)
+    if pleines: ecrire_webp(out / 'element.webp', [meme_pose(c) for c in pleines], durees)
     Image.fromarray(original, 'RGBA').save(out / 'original.png')   # l'original servi en mouvement réduit : même cadre que le GIF
     relues, _ = lire_gif(out / 'element.gif', ms)
     if not fenetre and not couleurs(relues) <= couleurs(images): raise SystemExit('element.gif : couleurs changées à la relecture')
@@ -274,8 +308,11 @@ def main():
         if ancien['aligne_sur_l_original']['original'] != nom:
             ap.error(f"--reposer : le GIF a été posé sur {ancien['aligne_sur_l_original']['original']}, pas sur {nom}")
         job = poser(O, out, ancien['ms'], dict({k: ancien[k] for k in ('images', 'ms', 'usage', 'prompt', 'sans_fantome')}, original=nom),
-                    recale=a.recaler or 'recale' in ancien['aligne_sur_l_original'], fenetre=a.fenetre or ancien.get('fenetre', False))
-        print(f"element.gif reposé ({job['taille'][0]} × {job['taille'][1]}, sans appel à l'API) ; contour {job['contour']}"); return
+                    recale=a.recaler or 'recale' in ancien['aligne_sur_l_original'], fenetre=a.fenetre or ancien.get('fenetre', False),
+                    cases=out / 'cases')
+        webp = ('element.webp en couleurs pleines' if (out / 'element.webp').exists()
+                else 'pas de element.webp : cases/ absent ou autre que brut.gif, relancer decouper-planche.py')
+        print(f"element.gif reposé ({job['taille'][0]} × {job['taille'][1]}, sans appel à l'API) ; contour {job['contour']} ; {webp}"); return
     out.mkdir(parents=True, exist_ok=True); l, h = a.l or O.shape[1], a.h or O.shape[0]
     L, H = commun.taille_gif(l, h, a.images)
     Image.fromarray(envoi(O), 'RGBA').save(out / 'envoi.png'); P = prompt(a.details, a.sans_fantome, a.fenetre, a.personnages)
