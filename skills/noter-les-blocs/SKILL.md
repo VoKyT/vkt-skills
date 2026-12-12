@@ -15,8 +15,11 @@ le noteur dit ce qui peut être mieux, comme Voky le dirait.
 2. La fiche de chaque écran : `noter-blocs.py <dossier vérifié>/<artboard>…` (kumo : `maquette/outils/`). Elle découpe chaque
    bloc (16 px autour), liste ses textes avec leur taille, les tailles hors de l'échelle du format et les textes trop serrés
    (`marges.py` : moins de 10 px sur les côtés ou 5 en haut et en bas dans leur fond, ou un trait à moins de 5 px).
-3. Un agent neuf par écran, simultanés, effort `high`, le brief ci-dessous ; les blocs communs à plusieurs écrans (en-tête,
+3. Un juge par écran, simultanés, effort `high`, le brief ci-dessous ; les blocs communs à plusieurs écrans (en-tête,
    titre, décor) se notent sur un seul. Il ne voit ni la conversation ni mes intentions : il juge l'écran comme Voky.
+   **Le même juge d'un tour à l'autre** (rappelé par `SendMessage` avec la nouvelle fiche, ce qui a été corrigé et les décisions
+   ajoutées) : des juges neufs à chaque tour se contredisaient (cadre ôté, remis, ôté) et plafonnaient vers 70 ; gardés, ils
+   ont passé 75 partout en trois tours (Voky, 2026-12-12 : « un juge unique pour un seul écran à la fois »).
 4. Tout bloc sous 75 se corrige à la cause qu'il nomme, puis on reprend en 1. Un bloc à 75 ou plus garde ses remarques pour le
    rapport. Trois tours sans passer 75 : le dire à Voky avec les notes, pas boucler.
 5. Montrer à Voky seulement quand tout est à 75 ou plus, avec le tableau des notes (bloc, trois notes, la plus basse).
