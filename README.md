@@ -13,7 +13,7 @@ Installed, the plugin adds about 1,900 tokens to every session: the descriptions
 
 ## The map
 
-<img src="assets/map.png" alt="The 22 skills in three families: pages from a reference image, Remote Control sessions, extensions per project" width="900">
+<img src="assets/map.png" alt="The 24 skills in three families: pages from a reference image, Remote Control sessions, extensions per project" width="900">
 
 Fifteen skills make pages and ship in the plugin. Six more run my own machine: my phone sessions and the skills each project loads. They are here to read, not to install.
 
@@ -76,6 +76,7 @@ The dots say what a run costs in tokens: ●○○ little more than a normal exc
 | `noter-les-blocs` | Has fresh agents score every block of a screen out of 100 (spacing, text sizes, could it be done better) and fixes until all reach 75, before I see it. | ●●○ | no |
 | `orchestrer-pages` | Runs several pages through the chain with one agent per page and a checker. | ●●● | yes |
 | `redecrire-un-ecran` | Removes blocks from a generated screen by describing it again and regenerating from the words. | ●●○ | yes |
+| `ecran2-en-quatre-ecrans` | Lays out the content screen of a job profile page as four 1080 px screens, end to end: measured image slots, one illustration per slot, a sample deliverable, isolated decor, animated WebP, checks. Built to run overnight on several profiles, one agent each. | ●●● | yes |
 | `enquete-profil-metier` | Market survey on a job profile, checked by a fresh agent, then the profile page texts in French and English. | ●●● | no |
 
 Retired, kept as a fallback for pages already made with them:

@@ -4,7 +4,7 @@
 <body><div id="stage"></div>
 <script src="common.js"></script>
 <script>
-const W = 900, H = 914;
+const W = 900;
 
 const PAGES = [
   ['fouiller-le-contexte', 'A context file before any prompt'],
@@ -20,6 +20,7 @@ const PAGES = [
   ['noter-les-blocs', 'Each block scored out of 100, fixed to 75'],
   ['orchestrer-pages', 'One agent per page, master checks'],
   ['redecrire-un-ecran', 'Remove blocks by redescribing the screen'],
+  ['ecran2-en-quatre-ecrans', 'Profile content in four illustrated screens'],
   ['enquete-profil-metier', 'Job market survey to profile page copy'],
 ];
 const RETIRED = [
@@ -56,8 +57,8 @@ function family(x, y, w, h, title, n, kind) {
   txt(x + w - 20, y + 32, `${n} skills`, { size: 13, fill: C.muted, anchor: 'end', weight: 600 });
 }
 
-setup(W, H, [{ tween: 1, hold: 1000 }], () => {
-  header('22 skills in three families', 'The page skills install as a plugin. The other six run on my machine: read them, adapt them.');
+setup(W, 914 + 46 * (Math.ceil(PAGES.length / 2) - 7), [{ tween: 1, hold: 1000 }], () => {
+  header(`${PAGES.length + RETIRED.length + RC.length + EXT.length} skills in three families`, 'The page skills install as a plugin. The other six run on my machine: read them, adapt them.');
 
   // Key: every sign shown with its meaning.
   const ky = 108;
@@ -67,21 +68,22 @@ setup(W, H, [{ tween: 1, hold: 1000 }], () => {
 
   // Family 1
   const fy = 132;
-  family(24, fy, 852, 498, 'Pages from a reference image', 16, 'plugin');
+  const rows = Math.ceil(PAGES.length / 2);
+  family(24, fy, 852, 498 + 46 * (rows - 7), 'Pages from a reference image', PAGES.length + RETIRED.length, 'plugin');
   PAGES.forEach(([n, gl], i) => {
-    const col = Math.floor(i / 7), row = i % 7;
+    const col = Math.floor(i / rows), row = i % rows;
     entry('plugin', 44 + col * 420, fy + 74 + row * 46, n, gl);
   });
-  const ry = fy + 74 + 7 * 46 - 4;
+  const ry = fy + 74 + rows * 46 - 4;
   el('line', { x1: 44, y1: ry, x2: 856, y2: ry, stroke: C.faint, 'stroke-width': 1.5 });
   txt(44, ry + 26, 'Retired, kept as fallback', { size: 13, weight: 700, fill: C.muted });
   RETIRED.forEach(([n, gl], i) => entry('retired', 44 + i * 276, ry + 60, n, gl));
 
   // Families 2 and 3
-  const by = 650;
-  family(24, by, 470, 242, 'Remote Control sessions', 4, 'read');
+  const by = 650 + 46 * (rows - 7);
+  family(24, by, 470, 242, 'Remote Control sessions', RC.length, 'read');
   RC.forEach(([n, gl], i) => entry('read', 44, by + 70 + i * 44, n, gl));
-  family(512, by, 364, 242, 'Extensions per project', 2, 'read');
+  family(512, by, 364, 242, 'Extensions per project', EXT.length, 'read');
   EXT.forEach(([n, gl], i) => entry('read', 532, by + 70 + i * 46, n, gl));
   txt(532, by + 186, 'A session loads a shared base\nplus its project\'s selection.', { size: 13, fill: C.muted, italic: true });
 });
