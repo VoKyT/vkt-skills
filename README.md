@@ -138,7 +138,7 @@ It needs Node and ffmpeg. `node render.mjs orchestra` renders a single picture.
 
 ## Credits
 
-I also use <!-- tiers -->554 skills from 60 sources<!-- /tiers --> written by other people, [Superpowers](https://github.com/obra/superpowers) and [Matt Pocock's skills](https://github.com/mattpocock/skills) above all. Install them from their authors: [CREDITS.md](CREDITS.md) lists every one, by source, with a link.
+I also use <!-- tiers -->558 skills from 60 sources<!-- /tiers --> written by other people, [Superpowers](https://github.com/obra/superpowers) and [Matt Pocock's skills](https://github.com/mattpocock/skills) above all. Install them from their authors: [CREDITS.md](CREDITS.md) lists every one, by source, with a link.
 
 The idea of this repository, and its layout, come from my friend's [afterburner](https://github.com/ilyasturki/afterburner).
 

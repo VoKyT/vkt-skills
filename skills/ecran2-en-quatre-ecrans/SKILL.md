@@ -45,12 +45,15 @@ suivie, donc absente d'un worktree : travail dans `paillasse/ecran2-<slug>/` du 
    `refonte/prompts-images/profil-product-manager-e2-*.txt` ; corps des fantômes ramené à 100 (`fantomes.py --foncer`).
    *Fini : chaque image regardée ; ratée : un cran d'effort de plus, une fois, avec `--essai-rate` ; encore ratée : la place garde
    l'image la moins mauvaise, nommée au rapport (le profil continue).*
-6. **Exemple de livrable** : modèles du PM dans `refonte/prompts-images/modeles-ecran2/` (`pm-exemple-feuille.txt`,
-   `pm-exemple-1-grand.txt`, `-en.txt`). Feuille de 4 propositions : `generer-image-api.sh <prompt> <dossier> 3200x2304 --feuille
-   --destination=1600x1152` (effort max), `decouper-feuille.py --grille 2x2`, la proposition recommandée prise (lisible, textes justes,
-   thème) ; puis le grand en français et en anglais : `--genre=objet-neuf`, medium, taille `a_generer` de `e2-exemple`, sans image
-   jointe, la miniature prise redite en mots (ruban « Exemple » / « Example »). *Fini : chaque texte
-   peint lu mot pour mot contre `profils.md`.*
+6. **Exemple de livrable, écrit en code** (Voky, 2026-12-12, « 2a » : « un exemple de livrable animé », sans décor ni personnage,
+   « dans un cadre ») : `refonte/montage/exemples/<slug avec _>.py` (`html(langue, w, h)`), une interface en HTML et CSS animés (boucle
+   de 14 s, état final immobile en mouvement réduit) dans la fenêtre commune `exemple_code.fenetre()`, préfixe de classes propre au
+   profil, jamais de `<section>` (la page la met en `position:absolute`). Modèles : `qa_engineer.py` et les cinq autres. Contenu : clés
+   « Exemple » et « Exemple, contenu » ; les données de détail (clients, montants, dates) s'inventent, bornées par
+   `exemple_code.FICTIF` (le contrôle 7 ne les lit pas). Captures : `capture-exemple.mjs` (état final et une image par pas).
+   Un profil sans ce fichier garde l'image générée de l'ancienne méthode (modèles `refonte/prompts-images/modeles-ecran2/`).
+   *Fini : FR et EN regardés de ma main, état final et boucle ; rien de coupé, chiffre ou texte à plus de 6 px d'un trait
+   (contrôle 11 : un chiffre dans un cercle de 24 px le touchait).*
 7. **Import** : `importe-ecran2.py <slug> <sources>` (saute le trophée commun) (`<sources>/<nom>/generated.png` et `prompt.txt`). *Fini : test, chaque place a son image.*
 8. **Décor et ciel de l'ancienne page** : sources `references/profil-<slug>_ecran2-1.png` à `-4.png` ; à isoler : les traits (signes)
    de chacun des 8 titres (hauteur 62 px) et 2 objets en bas de l'écran 4 (150 à 180 px), objets ≤ 96 px ailleurs ; jamais un
