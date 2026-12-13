@@ -55,7 +55,7 @@ designs de la version desktop » (et l'inverse ; kumo : le téléphone, jugé d'
 > notes (100 = rien à améliorer, 0 = tout à refaire) :
 > - **espace** : de l'air autour de chaque texte et de chaque champ, en largeur ET en hauteur, rien de collé à un bord, un trait,
 >   un point ou un autre texte ; les éléments d'un même bloc régulièrement espacés. `sous_5_pourcents` donne les objets à moins de 5 % du plus petit côté de leur cadre (règle de Voky) : sous la note de 75 tant qu'il en reste.
-> - **tailles** : chaque texte à une taille de `echelle` (page, panneau, texte, libellé, petit), le bon rôle pour son usage ;
+> - **tailles** : chaque texte à une taille de `echelle` (niveaux h1 à h6, chacun × 1,5 celui du dessous), le bon niveau pour son usage ;
 >   deux textes d'une même ligne à la même taille sauf raison ; boutons et icônes proportionnés au texte et à l'écran.
 > - **mieux faire** : la présentation peut-elle être meilleure ? Hiérarchie, alignements, groupes, tout ce qu'on doit lire visible
 >   sans défiler, cohérence avec les autres blocs, lisibilité à la taille réelle de l'écran.

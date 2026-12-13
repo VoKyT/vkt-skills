@@ -319,7 +319,11 @@ référence avant de la garder, puis sur la capture avant de livrer.
 - **Chaque écran 1 réunit les six couleurs de l'équipe**, côte à côte et bien visibles, dans sa scène principale, sous la forme que
   l'outil invente (Voky, 2026-12-01 : « dans l'écran numéro 1 de la page nous contacter, on voit cette notion de toutes les couleurs
   de l'équipe […] c'est absent dans la landing page ») ; écrit dans chaque feuille d'écran 1 (`SIX_COULEURS` de `prompts_pages.py`
-  chez ACME), sans forme dictée.
+  chez ACME), sans forme dictée. **Le prompt nomme ce qui porte ces couleurs** : les accessoires, les objets et le décor autour
+  des fantômes, jamais leur corps, qui garde le gris de la mascotte (2026-12-13 : « les six couleurs de l'équipe » sans support nommé
+  a peint en couleurs les fantômes de deux feuilles sur quatre, neuf miniatures sur neuf ; Voky : « essaie de voir ce qui va pas dans
+  les prompts […] Mis à jour le nécessaire pour que ça se reproduise plus »). Une miniature choisie dont un fantôme sort du gris
+  (une photo dans la scène comprise) se reprend en nommant son gris dans la description de la reprise.
 - **Un exemple de Voky ne s'écrit pas** : un exemple qu'il donne en parlant (« par exemple un […] ») illustre son idée ; écrit dans
   un prompt ou un skill, l'outil le peindrait partout (Voky, 2026-11-25 : « n'indique pas ça dans le skills, parce que sinon il va
   faire des […], alors que justement je ne veux pas »).
