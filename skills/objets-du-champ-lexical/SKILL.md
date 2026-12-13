@@ -30,7 +30,10 @@ Schémas des deux : `scripts/objets.py` (en-tête).
 - **Un seul porte-titre : l'objet du bloc titre**, avec un padding généreux autour des mots ; sans bloc titre, aucun.
 - **Un objet unique trop uni porte un visage kawaii** (Voky, 2026-12-11 : « tous les objets uniques qui sont un peu trop unis,
   fais-leur comporter un visage, comme par exemple le soleil », règle qui remplace « jamais de visage sur le décor ») : yeux en arcs,
-  petite bouche fermée en un trait, sans joues ni nez (« le soleil sans la bouche ouverte et sans les joues », 2026-12-11) ; un objet répété n'en a jamais (`repeter-en-trois-formes`) ; tout de face.
+  petite bouche fermée en un trait, sans joues ni nez (« le soleil sans la bouche ouverte et sans les joues », 2026-12-11) ;
+  **« unique » veut dire qui n'existe qu'une fois au monde** (le soleil, la lune) : un objet fabriqué en plusieurs exemplaires
+  (appareil photo, objectif, album, flash) n'en porte jamais, même uni (Voky, 2026-12-13 : « un soleil, c'est unique. Mais tu vois,
+  un objectif ou un album et un flash, il peut en avoir plusieurs ») ; un objet répété n'en a jamais (`repeter-en-trois-formes`) ; tout de face.
 
 ## Une rubrique de site à plusieurs onglets
 Une rubrique (ACME : la Photographie, cinq pages sous une rangée d'onglets) a **une seule liste de 10 objets**, tirée du champ
