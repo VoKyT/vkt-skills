@@ -493,6 +493,12 @@ dessinée en grand […] j'ai envie qu'on arrête de faire ça et qu'on se conte
 se concentrer sur un écran à la fois. C'est-à-dire l'écran 1, ensuite les différentes parties de l'écran 2, et ensuite l'écran 3 ») :
 - L'écran 1 et l'écran 3 se font chacun depuis leur feuille de neuf ; l'écran 2 se monte partie par partie, contenu en HTML.
 - Entre deux écrans, une ligne de nuages couvre la jonction (ACME : `commun.ligne_nuages`, contrôlée par `nuages.mjs`).
+- L'écran 1 et l'écran 3 se reprennent en grand **sans interface peinte** (l'interface vient en HTML), et l'image se pose **entière**,
+  comme la miniature choisie : jamais descendue ni rognée pour faire de la place au texte ; c'est le texte qui se resserre, à la place
+  qu'il a dans la miniature (Voky, 2026-12-13 : « tu n'as pas mis le bas de la photo qu'on a choisi ? regarde la référence » : l'image
+  descendue de 140 px perdait son tapis et ses poteaux). Avant de montrer, la miniature et l'écran monté côte à côte.
+- L'image d'un écran se pose en fond CSS (`background`), pas en `<img>` : une `<img>` plein écran est une image posée pour
+  `verifier-montage` (lueurs du titre, coupes), qui exclut alors toute la zone du titre de sa mesure.
 - Le fond de l'écran 2 se compose (`composer-le-fond`) : ciel en couleur, trois nuages (`repeter-en-trois-formes`), les objets du
   sujet (`objets-du-champ-lexical`). Le contexte qu'apportait la page entière vient de la fiche de contexte (`fouiller-le-contexte`)
   et des objets du champ lexical.
