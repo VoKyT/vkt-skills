@@ -12,11 +12,27 @@ le noteur dit ce qui peut être mieux, comme Voky le dirait.
 ## La boucle
 
 1. Les contrôles mesurés d'abord, à zéro défaut (`verifier-montage`, `verifier.sh` du projet). Une note ne remplace pas une mesure.
+   **La marge de 5 %** en fait partie (Voky, 2026-12-12 : « je veux qu'il y ait toujours un minimum de padding ») : chaque objet
+   qu'on peut déplacer (titre, libellé, champ, bouton, carte) garde, de chaque côté, au moins 5 % du plus petit côté du cadre qui
+   le contient (rectangle vertical : 5 % de sa largeur ; horizontal : de sa hauteur). Un script la mesure pour tous les objets,
+   jusqu'au trait du cadre au pixel (kumo : `marges.py`), **sur l'encre d'un texte**, pas sur sa ligne (un titre de 22 px
+   déborde sa ligne de 18), et **jusqu'aux bords clairs nets** (une barre rose sur du blanc), pas seulement les traits sombres
+   (Voky, 2026-12-13 : le titre « super proche du haut de son cadre » passait, mesuré sur sa ligne au premier trait sombre) ;
+   un signe posé à côté d'un texte (les cœurs d'un titre) est un objet comme un autre (« les cœurs bleus ils font partie aussi ») ; le juge regarde ensuite à l'œil (Voky, « 1a » : plutôt que trois
+   agents par bloc qui listent, mesurent et jugent). Le cadre se lit dans la page (le plus proche parent peint ou bordé, la plaque
+   du bloc, la fenêtre, la case d'une grille), pas sur l'image : mesuré au premier trait, « le cadre » devenait l'obstacle le plus
+   proche, et l'exemple de Voky (titre à 3 px du trieur, onglets juste dessous) passait. Les voisins du même cadre ne sont pas son
+   cadre : les rayons les traversent, leur écart reste au contrôle « texte qui touche un dessin ». Un bloc se place par la
+   disposition (50 px), pas par les 5 %.
 2. La fiche de chaque écran : `noter-blocs.py <dossier vérifié>/<artboard>…` (kumo : `maquette/outils/`). Elle découpe chaque
-   bloc (16 px autour), liste ses textes avec leur taille, les tailles hors de l'échelle du format et les textes trop serrés
-   (`marges.py` : moins de 10 px sur les côtés ou 5 en haut et en bas dans leur fond, ou un trait à moins de 5 px).
-3. Un juge par écran, simultanés, effort `high`, le brief ci-dessous ; les blocs communs à plusieurs écrans (en-tête,
+   bloc (16 px autour), liste ses textes avec leur taille, les tailles hors de l'échelle du format et ses objets sous 5 %
+   (`sous_5_pourcents`).
+3. Un juge par écran, simultanés, effort `medium` (Voky, 2026-12-12 ; le hook `effort-agents.py` refuse un autre effort à un agent
+   dont la description commence par « Juge »), le brief ci-dessous ; les blocs communs à plusieurs écrans (en-tête,
    titre, décor) se notent sur un seul. Il ne voit ni la conversation ni mes intentions : il juge l'écran comme Voky.
+   **Seuls les blocs changés se notent** (Voky, 2026-12-13 : « on va juste changer le décor, donc t'as pas forcément besoin de revoir
+   tous les éléments […] tu actives juste les juges dans les endroits qui ont été changés ») : la liste `<blocs à noter>` ne porte
+   que les blocs dont le rendu a bougé depuis leur dernière note ; un écran dont aucun bloc n'a bougé n'a pas de juge.
    **Le même juge d'un tour à l'autre** (rappelé par `SendMessage` avec la nouvelle fiche, ce qui a été corrigé et les décisions
    ajoutées) : des juges neufs à chaque tour se contredisaient (cadre ôté, remis, ôté) et plafonnaient vers 70 ; gardés, ils
    ont passé 75 partout en trois tours (Voky, 2026-12-12 : « un juge unique pour un seul écran à la fois »).
@@ -38,7 +54,7 @@ designs de la version desktop » (et l'inverse ; kumo : le téléphone, jugé d'
 > entière (`capture`) et chaque image de bloc (`image`), zoomées. Note chaque bloc de la liste `<blocs à noter>` sur 100, trois
 > notes (100 = rien à améliorer, 0 = tout à refaire) :
 > - **espace** : de l'air autour de chaque texte et de chaque champ, en largeur ET en hauteur, rien de collé à un bord, un trait,
->   un point ou un autre texte ; les éléments d'un même bloc régulièrement espacés. `marges_serrees` en donne les mesures.
+>   un point ou un autre texte ; les éléments d'un même bloc régulièrement espacés. `sous_5_pourcents` donne les objets à moins de 5 % du plus petit côté de leur cadre (règle de Voky) : sous la note de 75 tant qu'il en reste.
 > - **tailles** : chaque texte à une taille de `echelle` (page, panneau, texte, libellé, petit), le bon rôle pour son usage ;
 >   deux textes d'une même ligne à la même taille sauf raison ; boutons et icônes proportionnés au texte et à l'écran.
 > - **mieux faire** : la présentation peut-elle être meilleure ? Hiérarchie, alignements, groupes, tout ce qu'on doit lire visible

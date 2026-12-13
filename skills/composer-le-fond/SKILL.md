@@ -39,12 +39,16 @@ droit, `boites.decor()`), jamais décalés vers un côté.
 - **douze fleurs uniques chibi, toutes d'espèces différentes, chacune une fois, et quatre buissons différents** (« je veux 12 fleurs
   uniques stp, et un quatrième type de buisson ») ; une fleur sur une tige, une ou deux feuilles : les touffes ont été essayées puis
   refusées (« je préfère les fleurs en version sans touffe ») ;
-- **une distance entre deux plantes de même sorte** (10 px, « ne les colles pas entre eux ») ; une fleur peut passer devant un buisson ;
-- **les buissons au fond**, sur la crête, rangés de gauche à droite à la première place libre (au milieu des espaces libres, il n'en
-  tenait que trois) ; **les fleurs devant**, en rangées descendant la colline quand la crête est pleine (« fais en sorte que tous les
-  buissons soient derrière ») ;
+- **une distance entre deux plantes de même sorte** (20 px au bureau, « ne les colles pas entre eux ») ;
+- **les buissons au fond**, sur la crête, **répartis de chaque côté des personnages à écarts égaux** (bord, buisson, écart, buisson,
+  écart, personnages : deux à gauche, deux à droite), l'écart **mesuré sur les dessins** (pas sur les images, marges transparentes
+  comprises : 110 à 145 px à l'œil, juge) et le même du duo au premier buisson et entre buissons, des deux côtés ; le reste va au bord (Voky, 2026-12-13 : « t'en as mis 4 à gauche et il n'y a rien à droite […] 2 à gauche et 2 à droite
+  Encore une fois, sans qu'ils touchent les personnages ») ; **les fleurs devant, dans l'herbe**, le pied sous celui des buissons,
+  hors d'eux, chacune à la place la plus loin des fleurs, des buissons, des personnages et du bas de l'écran (loin des seules fleurs,
+  elles se rangeaient en frise : juge) (« les fleurs, ils doivent être sur l'herbe et ils doivent pas être au fond.
+  C'est les buissons qui doivent être au fond ») ;
 - **chaque plante visible et entière** (Voky, 2026-12-11 : « je veux que chaque buisson soit visible stp, et les fleurs aussi ») : 95 %
-  hors des personnages et des blocs (élargis de 8 px), entière dans l'écran, une fleur ne couvre pas plus de 15 % d'un buisson ;
+  hors des personnages et des blocs (élargis de 8 px), entière dans l'écran, aucune fleur sur un buisson ;
 - **dessinées par OpenAI, jamais par Nano Banana 3** (Voky, 2026-12-11 : « nanobanana ne rend pas ça chibi avec des contours noirs de
   merde […] les couleurs ne sont pas vives […] elles sont tristes ») : une planche de 4 × 4 en 1024 × 704 (`generer-image-api.sh
   --genre=decor --transparent`), un buisson et une fleur OpenAI d'avant joints pour le style, le prompt exige un contour noir très

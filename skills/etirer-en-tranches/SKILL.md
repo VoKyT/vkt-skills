@@ -81,6 +81,9 @@ joint) ; fondre le dedans sans marge (un trait gris sous le contour).
 - Embouts : `::before` et `::after`, `position: absolute`, largeur = hauteur × rapport, débordant d'un pixel sur la boucle (bord à
   bord, à une position fractionnaire, le fond passe entre eux : un filet clair).
 - Boucle : fond `auto 100% round no-repeat content-box`, `padding` = largeurs des embouts ; `round` met un nombre entier de boucles.
+- **Une forme qui porte un titre se serre à son texte** : à gauche et à droite de son contenu (texte et signes), le même air qu'en
+  haut et en bas, mesuré sur l'encre ; jamais la largeur d'un voisin, et l'encre centrée dans la partie claire (Voky, 2026-12-13 :
+  « cet objet il doit s'adapter surtout à la taille de l'écriture »).
 - `min-width: max(var(--<min>, 0px), embouts + une boucle)` : sans la boucle minimale, `round` écrase la boucle sous « Hi ».
 - Texte centré sur toute la forme : une marge égale à l'écart des deux embouts, du côté du plus étroit (sinon le texte se centre
   entre les embouts, 23 px trop à gauche sur kumo).
