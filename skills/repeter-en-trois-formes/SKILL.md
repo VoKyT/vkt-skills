@@ -14,6 +14,10 @@ du calendrier de kumo) n'est pas un objet répété : il reste un élément.
 Finalement, on ne fera plus de duplication ») : trois formes, trois objets posés (3 nuages, 3 buissons, 3 fleurs), jamais deux fois la
 même forme, miroir compris.
 
+**Des nuages simples, rien d'autre** (Voky, 2026-12-13 : « des vrais nuages. Et pas des nuages arc-en-ciel […] des nuages sans
+décor ») : chaque forme de nuage est un nuage seul, blanc nuancé de violet très clair, sans arc-en-ciel, étoile, objet ni visage
+posé dessus ; le prompt le dit, et une forme qui en porte se refait.
+
 **Les nuages dans la moitié haute de l'écran seulement** (Voky, 2026-12-11 : « la première moitié en partant du haut de l'écran et pas
 en bas ») : chaque nuage tient tout entier au-dessus de la moitié de la hauteur.
 

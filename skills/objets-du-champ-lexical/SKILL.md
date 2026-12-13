@@ -1,6 +1,6 @@
 ---
 name: objets-du-champ-lexical
-description: Choisir les objets qui habillent une application d'après le champ lexical de son sujet (les 50 mots les plus associés, JeuxDeMots) : un par bloc, un par fenêtre de l'en-tête, le décor jusqu'à 10 en tout, une forme chacun, vérifiés par script avant la validation de Voky. Use when une application ou une page reçoit ses objets, son décor ou son porte-titre, quand Voky trouve un design hors sujet (des nuages partout, des objets qui font doublon), ou que les objets d'une nouvelle application se préparent (étapes 4 à 8 de `nouvelle-application`).
+description: Choisir les objets qui habillent une application d'après le champ lexical de son sujet (les 50 mots les plus associés, JeuxDeMots) : un par bloc, un par fenêtre de l'en-tête, le décor jusqu'à 10 en tout, une forme chacun, vérifiés par script avant la validation de Voky. Use when une application, une page ou une rubrique de site à plusieurs onglets reçoit ses objets, son décor ou son porte-titre, quand Voky trouve un design hors sujet (des nuages partout, des objets qui font doublon), ou que les objets d'une nouvelle application se préparent (étapes 4 à 8 de `nouvelle-application`).
 ---
 
 # Objets du champ lexical
@@ -31,6 +31,16 @@ Schémas des deux : `scripts/objets.py` (en-tête).
 - **Un objet unique trop uni porte un visage kawaii** (Voky, 2026-12-11 : « tous les objets uniques qui sont un peu trop unis,
   fais-leur comporter un visage, comme par exemple le soleil », règle qui remplace « jamais de visage sur le décor ») : yeux en arcs,
   petite bouche fermée en un trait, sans joues ni nez (« le soleil sans la bouche ouverte et sans les joues », 2026-12-11) ; un objet répété n'en a jamais (`repeter-en-trois-formes`) ; tout de face.
+
+## Une rubrique de site à plusieurs onglets
+Une rubrique (ACME : la Photographie, cinq pages sous une rangée d'onglets) a **une seule liste de 10 objets**, tirée du champ
+lexical de la rubrique, et **les mêmes 10 objets habillent toutes ses pages** (Voky, 2026-12-13 : « une fois que tu as les 10, eh
+bien, tu mets ces 10 mêmes objets dans toutes les autres pages […] t'es pas obligé de créer 10 nouvelles pages à chaque fois ») :
+- Chaque objet a une seule forme, dessinée une fois pour toute la rubrique, effort medium.
+- Seuls des objets qu'on peut poser dans un décor se retiennent (pour la photographie : appareil, objectif, trépied…), jamais un
+  mot abstrait.
+- Les étapes ci-dessous valent avec la rubrique pour sujet ; sans `blocs.json` d'application, tous les objets sont du décor
+  (`role: "decor"`).
 
 ## Les étapes
 4. **Les 50 mots** : `scripts/mots.py <sujet> --n 50` (JeuxDeMots, LIRMM ; poids = vitesse à laquelle les joueurs y pensent). Pas 20 :

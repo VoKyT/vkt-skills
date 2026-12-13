@@ -488,6 +488,16 @@ travaux ». Ce qui a marché, à refaire à chaque image qui peint un décor :
 
 ## Une page plus haute qu'un écran
 
+**Écran par écran, raccordés par une ligne de nuages, sans page entière** (Voky, 2026-12-13 : « cette technique de page entière
+dessinée en grand […] j'ai envie qu'on arrête de faire ça et qu'on se contente juste de mettre la ligne de nuage […] on pourra juste
+se concentrer sur un écran à la fois. C'est-à-dire l'écran 1, ensuite les différentes parties de l'écran 2, et ensuite l'écran 3 ») :
+- L'écran 1 et l'écran 3 se font chacun depuis leur feuille de neuf ; l'écran 2 se monte partie par partie, contenu en HTML.
+- Entre deux écrans, une ligne de nuages couvre la jonction (ACME : `commun.ligne_nuages`, contrôlée par `nuages.mjs`).
+- Le fond de l'écran 2 se compose (`composer-le-fond`) : ciel en couleur, trois nuages (`repeter-en-trois-formes`), les objets du
+  sujet (`objets-du-champ-lexical`). Le contexte qu'apportait la page entière vient de la fiche de contexte (`fouiller-le-contexte`)
+  et des objets du champ lexical.
+- Ce qui suit (page entière 1920 × 3840, page en grand depuis les trois miniatures) reste pour mémoire et pour les pages déjà montées.
+
 Le vocabulaire de Voky (2026-11-19, écran 3 le 2026-11-23) : **écran 1**, ce que le visiteur voit en arrivant ; **écran 2**,
 le contenu qui vient en défilant ; **écran 3**, le bas de la page : les éléments du décor, la phrase de conclusion qui invite à
 cliquer sur le bouton, puis les mentions légales. Jamais « premier écran », « partie du bas », « écran du haut » ni « du bas ».
@@ -597,7 +607,8 @@ Chaque étape finit sur son critère. Le bureau d'abord, en entier.
 2. **Faire générer les images à part** par Codex, une image par élément, sur fond transparent, le
    logo et la référence joints ; un élément tiré de la page validée : skill `isoler-par-redessin` (Voky, 2026-12-08). *Fini : chaque image a été regardée sur un fond coloré, son contour
    est net, elle est convertie en WebP et déposée sur le canevas.*
-3. **Tirer le décor de la référence** (de la page entière pour une page plus haute qu'un écran) :
+3. **Tirer le décor de la référence** (de l'écran 1 et de l'écran 3 pour une page plus haute qu'un écran ; plus de page entière depuis
+   le 2026-12-13, « Une page plus haute qu'un écran ») :
    Codex ou l'API retire l'interface et la mascotte de la référence et
    laisse la scène à sa place. *Fini : posé contre la référence, le décor a ses éléments aux mêmes
    endroits.*
