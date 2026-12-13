@@ -30,7 +30,7 @@ notre point de vue ils vont être petits »). Il passe derrière les personnages
 
 Un format plus petit (téléphone) garde les mêmes rapports : chaque objet à ses mètres × le mètre du format, et les écarts du décor
 (distance aux personnages, entre deux objets, pied sous la crête) multipliés par le rapport des mètres ; on pose ce que la place
-laisse plutôt que de grossir ou de serrer (Voky, 2026-12-13 : « rétrécir les buissons et les fleurs […] proportionnellement à la
+laisse plutôt que de grossir, en serrant s'il le faut (massifs de buissons, fleurs rangées sans se toucher : `composer-le-fond`), mais tous les objets du grand format restent (Voky, 2026-12-13 : « rétrécir les buissons et les fleurs […] proportionnellement à la
 version en bureau »). Les personnages-étalons d'un petit format ont la hauteur du bloc-titre (« les personnages ils ont la même hauteur
 de l'objet qui contient le titre »).
 
@@ -47,7 +47,7 @@ de l'objet qui contient le titre »).
    `largeur` posée en px CSS), puis `proportions.py --table … --objets …`. *Fini : code 0.*
 5. **Comparer les formats** (Voky, 2026-12-13 : « il faut toujours un vérificateur qui vérifie si les proportions du mobile et du
    desktop soient respectés, en termes d'objets ») : chaque objet présent dans deux formats, sa hauteur de dessin à l'écran ÷ celle
-   des étalons, égale à 3 % près ; un objet d'un petit format absent du grand se signale (kumo :
+   des étalons, égale à 3 % près (ou 1,5 px, l'arrondi d'une petite image) ; un objet d'un petit format absent du grand se signale (kumo :
    `test_telephone_aux_proportions_du_bureau`). Un rendu qui « paraît » différent se compare d'abord à la même échelle d'étalons,
    image côte à côte, avant de toucher aux tailles. *Fini : vérificateur vert, et rouge sur un état faux (fait échouer exprès).*
 6. **Regarder la capture**, à chaque format : tailles lisibles, règle de la colline tenue, écart de 5 % entre objets

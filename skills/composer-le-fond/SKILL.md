@@ -39,7 +39,11 @@ droit, `boites.decor()`), jamais décalés vers un côté.
 - **douze fleurs uniques chibi, toutes d'espèces différentes, chacune une fois, et quatre buissons différents** (« je veux 12 fleurs
   uniques stp, et un quatrième type de buisson ») ; une fleur sur une tige, une ou deux feuilles : les touffes ont été essayées puis
   refusées (« je préfère les fleurs en version sans touffe ») ;
-- **une distance entre deux plantes de même sorte** (20 px au bureau, « ne les colles pas entre eux ») ;
+- **une distance entre deux plantes de même sorte** (20 px au bureau, « ne les colles pas entre eux ») ; quand la place manque (petit
+  format), **les buissons peuvent se toucher en massif** (deux par côté, le second au bord derrière le premier), **les fleurs jamais** :
+  étalées d'abord, puis rangées serrées à 4 px au moins l'une de l'autre et des buissons, le côté le moins garni d'abord, toutes posées (Voky, 2026-12-13 : « tu peux coller les
+  buissons, je t'autorise, mais ne colle pas les fleurs s'il te plaît » ; « dans la version mobile, je veux voir les 4 buissons […]
+  les 12 fleurs ») ;
 - **les buissons au fond**, sur la crête, **répartis de chaque côté des personnages à écarts égaux** (bord, buisson, écart, buisson,
   écart, personnages : deux à gauche, deux à droite), l'écart **mesuré sur les dessins** (pas sur les images, marges transparentes
   comprises : 110 à 145 px à l'œil, juge) et le même du duo au premier buisson et entre buissons, des deux côtés ; le reste va au bord (Voky, 2026-12-13 : « t'en as mis 4 à gauche et il n'y a rien à droite […] 2 à gauche et 2 à droite
