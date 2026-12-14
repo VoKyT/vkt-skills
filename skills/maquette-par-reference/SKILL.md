@@ -40,11 +40,12 @@ créer nos applications ».
   place aucun groupe et ne dit à aucun fantôme quoi faire, hors des trois listes de neuf idées choisies avec Voky : l'outil invente (Voky, 2026-11-19 : « ne lui dis pas
   de mettre un fantôme par-ci, par-là […] il faut que ça vienne de lui-même, tu dois juste lui donner le contexte »).
 
-- **La référence se copie, sauf la taille des textes.** Places, couleurs, formes, bords et effets se recopient ; chaque texte
-  prend la taille d'usage de son rôle, jamais celle que l'image a peinte (Voky, 2026-12-07 : « on a toujours utilisé les tailles
-  de polices générées par l'intelligence artificielle […] alors que c'était pas les tailles qui sont normales » ; kumo peignait
-  son titre à 83 px et ses événements à 15 px). Les tailles de chaque rôle, bureau et mobile : `CLAUDE.md` global, § Design
-  (Voky, 2026-12-08 : la norme de toutes les apps) ; boutons et champs à la hauteur de leur texte. Les boîtes se resserrent autour de leurs textes. Le reste de
+- **La référence se copie, ses tailles de texte se ramènent au tableau.** Places, couleurs, formes, bords et effets se recopient ;
+  chaque texte prend une valeur du tableau des tailles (`CLAUDE.md` global, § Design), la plus proche de celle que l'image a peinte
+  ou de celle que son rôle conseille (Voky, 2026-12-14 : « si tu vois qu'il y a du 35 en référence, tu vas prendre du H4 », 33,8 ;
+  jamais 76 mais 75,9). Avant, les tailles peintes passaient telles quelles (Voky, 2026-12-07 : kumo peignait son titre à 83 px
+  et ses événements à 15 px) ; le titre de Notre approche, lu à 117 px, prend 113,9. Les rôles sont des conseils, le niveau se
+  choisit à l'endroit ; boutons et champs à la hauteur de leur texte. Les boîtes se resserrent autour de leurs textes. Le reste de
   l'image prime sur la lisibilité et sur les 44 px de cible tactile ; un écart jugé risqué se signale en une ligne dans le rendu.
 - **Le contenu est le vrai.** Une image générée invente ses textes et ses projets : la page porte
   les vrais, dans la langue du site. C'est le seul écart voulu.
@@ -198,8 +199,9 @@ créer nos applications ».
   prompt de la page (« j'aime bien […] ce système de flèches ») : la règle des exemples de forme vaut pour ce qu'on n'a pas choisi.
   Mesuré à la première feuille à idées (Recrutez, 2026-11-23) : les neuf miniatures suivent chacune leur ligne, et la série
   tient deux par ligne, la dernière case de la largeur d'une colonne.
-- **Aucun pixel généré en entrée, sauf la miniature de la page, la mascotte choisie par Voky, jointe sans bras, et la découpe carrée de
-  notre page qu'`isoler-par-redessin` fait redessiner** (Voky, 2026-12-08, « 1a ») (« Une
+- **Aucun pixel généré en entrée, sauf la miniature de la page, la mascotte choisie par Voky, jointe sans bras, la découpe carrée de
+  notre page qu'`isoler-par-redessin` fait redessiner, et la capture du bureau fini pour sa version téléphone, personnages compris**
+  (étape 7) (Voky, 2026-12-08, « 1a ») (« Une
   mascotte kawaii ») : une image générée jointe transmet sa clarté et son flou
   (fantômes 105, 106, 92) ; une capture de l'interface jointe fige la place de chaque bloc (lot 1, quarante-sept pages, aucun
   panneau déplacé). La miniature est la 1re génération, la page la 2e, un GIF ou le repeint des trous la 3e.
@@ -629,9 +631,16 @@ Chaque étape finit sur son critère. Le bureau d'abord, en entier.
 6. **Boucler** : rendre, comparer, regarder, corriger. Noter à chaque passe ce qui différait.
    *Fini : superposable, les points de « Ce que chaque page porte » tenus ; les écarts restants
    tiennent en une liste que Voky lira.*
-7. **Mobile** : envoyer la **capture du bureau fini** à Codex, qui génère la version
-   du format, l'écran 1 puis chaque image de l'écran 2 ; la ranger dans `references/<page>_mobile.png`,
-   `<page>_mobile_2-1.png`… ; refaire les étapes 3 à 6 sur ces références. *Fini : deux artboards superposables à leurs deux références.*
+7. **Mobile** : envoyer la **capture du bureau fini, telle quelle, personnages compris**, à l'API (genre `page`, 784 × 1696 pour
+   393 × 852), avec le logo et la référence des personnages pour leurs traits ; l'écran 1 puis chaque image de l'écran 2. Le prompt
+   demande une **adaptation fidèle** : chaque élément, chaque personnage, chaque pose, geste et détail gardé, rien ne se perd, rien
+   ne s'ajoute, seules les places et les tailles changent (Voky, 2026-12-14 : « tu laisses les deux ours en bas et tu génères la
+   version mobile et c'est ensuite plus tard qu'on va les enlever » ; « aucun détail ne doit se perdre ») : personnages effacés de la
+   capture, kumo les a vus revenir debout, sans leur geste du bureau, et une fois à la place du logo ; modèle :
+   `prompts.prompt_telephone` de kumo. Une page peinte posée telle quelle (une connexion) sert directement ; une page montée sert
+   de modèle de disposition, ses éléments du bureau reposés à leur rapport aux personnages. La ranger dans
+   `references/<page>_mobile.png`, `<page>_mobile_2-1.png`… ; refaire les étapes 3 à 6 sur ces références. *Fini : deux artboards
+   superposables à leurs deux références.*
 8. **Livrer** : passer les contrôles du projet (rendu, mots interdits, tests), publier sur le
    canevas, envoyer à Voky chaque comparaison finale, lister les écarts, appeler `PushNotification`.
 
