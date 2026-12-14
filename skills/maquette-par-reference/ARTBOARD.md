@@ -35,9 +35,13 @@ qu'elles ne disent pas, ou ce qu'on a tranché contre elles.
 - Un artboard est un fichier `project/<direction>-<page>-<format>.dc.html` ; le format est dans le nom
   (`-bureau`, `-mobile`, `-tablette`), c'est lui que lit le rendu local. `canvas.json` le déclare
   (`w`, `h`, `expand: "fill"`, `page`).
-- **Un canevas en plusieurs pages** : chaque artboard déclare sa `page` dans `canvas.json`, une page de canevas par page
-  du site, coupée encore (bureau, mobile, états) quand elle porte beaucoup d'artboards ; jamais tout sur une seule page :
-  l'artefact devient trop long à charger et bugue (Voky, 2026-12-07).
+- **Un canevas en plusieurs pages** : chaque artboard déclare sa `page` dans `canvas.json`, une page de canevas (un onglet) par
+  page du site ; jamais tout sur une seule page : l'artefact devient trop long à charger et bugue (Voky, 2026-12-07).
+- **Jamais un onglet par format ni par état** : dans l'onglet de sa page, une rangée bureau puis une rangée téléphone, chaque état
+  à côté de son écran de base (Voky, 2026-12-14, « 1a » : kumo coupé en « Calendrier bureau », « Calendrier téléphone », « États
+  bureau », « États téléphone » ; « on va faire d'autres applications plus tard et ça va faire trop d'onglets »).
+- **Les images du montage, en fichiers du canevas** (`project/medias/…`, liées en relatif ; un seul `publish_files`) ; les polices
+  en `/_blob/<id>` ; aucun fichier au-dessus de 2 Mio, que le chargeur ignore (WebP). Modèle : kumo, `canevas_lot.py`.
 - Les images se déposent une à une (`Artifact`, `asset: true`) et s'écrivent `/_blob/<id>` dans
   l'artboard. Le décor passe par une classe dans `<helmet><style>`
   (`.ciel{background-image:url("/_blob/…")}`), avec `background-size: 100% 100%` sur la racine.
