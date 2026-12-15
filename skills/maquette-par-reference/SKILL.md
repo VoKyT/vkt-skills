@@ -14,6 +14,8 @@ créer nos applications ».
 
 ## Les règles de Voky
 
+- **Tout texte se centre dans son cadre** (titres, pastilles, paragraphes, cellules, boutons) : le prompt le demande, le montage
+  le tient (Voky, 2026-12-15 : « c'est moche quand c'est resté à gauche » ; règle de `CLAUDE.md`, § Design).
 - **Trois générations au plus sur un même contenu.** Une génération d'image qui reprend une image (retouche, image
   jointe en entrée, repeint sous un masque) en abîme les éléments : pixels en trop ou en moins, couleurs qui
   dérivent, fantômes qui grisent (Voky, 2026-11-19 : « ça nique toutes les couleurs »). Un contenu passe par trois

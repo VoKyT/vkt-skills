@@ -59,7 +59,8 @@ designs de la version desktop » (et l'inverse ; kumo : le téléphone, jugé d'
 >   du tableau est un défaut), le niveau qui sert le mieux l'endroit (les rôles du tableau sont des conseils, pas des cases) ;
 >   deux textes d'une même ligne à la même taille sauf raison ; boutons et icônes proportionnés au texte et à l'écran.
 > - **mieux faire** : la présentation peut-elle être meilleure ? Hiérarchie, alignements, groupes, tout ce qu'on doit lire visible
->   sans défiler, cohérence avec les autres blocs, lisibilité à la taille réelle de l'écran.
+>   sans défiler, cohérence avec les autres blocs, lisibilité à la taille réelle de l'écran. Tout texte se centre dans son cadre
+>   (titre, pastille, paragraphe, cellule, bouton) : un texte aligné à gauche est un défaut (Voky, 2026-12-15).
 > Ne regarde pas le code. Rends UNIQUEMENT ce JSON : `[{"bloc", "espace", "tailles", "mieux", "a_corriger": ["<défaut précis,
 > où, de combien>"]}]`, sans complaisance : une note de 75 veut dire « je le montrerais à un client ».
 
