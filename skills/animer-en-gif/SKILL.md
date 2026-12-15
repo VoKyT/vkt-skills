@@ -102,7 +102,9 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
    du dossier du GIF, même cadre, marge du mouvement comprise (poser l'union des images sur l'original décalait l'image 1 : 58 GIF sur
    75 au-delà de 2 px, 2026-11-30) ; il se pose dans la page par son contour utile (`job.json`). Limites : 256 couleurs, bord sans
    fondu (à juger en plein écran). Un élément en GIF ne prend pas de vie CSS au repos ; l'apparition au défilement reste (§ Les animations).
-   *Fini : chaque GIF posé par son contour utile, son original servi en mouvement réduit.*
+   Aucune lueur en `filter` sur la page qui porte des animations (règle et mesures : `maquette-par-reference`, « Une lueur externe
+   blanche »).
+   *Fini : chaque GIF posé par son contour utile, son original servi en mouvement réduit, la page à moins de 20 ms par image sous WebKit.*
 3. **Vérifier** : `apparitions.mjs` (code 0 : chaque groupe finit opaque et à sa place). La vue plein écran du canevas se montre
    à Voky : c'est la seule vérification qui ne se fait pas en local.
    *Fini : `apparitions.mjs` à code 0, la vue plein écran montrée à Voky.*

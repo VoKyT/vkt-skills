@@ -396,6 +396,15 @@ référence avant de la garder, puis sur la capture avant de livrer.
   sur toute la page ») ; une valeur par taille, en un seul endroit (`commun.LUEURS_TEXTE` et `commun.lueur` chez ACME).
   Exception, Voky (« 1a », 2026-12-02) : l'illustration posée dans une case qui porte déjà sa lueur (fenêtre de case, `data-fenetre`) n'en
   prend pas, sauf la part qui sort de la case ; sa lueur tombait sur le blanc de la case, invisible (avant/après regardé sur le QA).
+  **Une lueur ne se fait jamais en `filter` (drop-shadow, blur) sur une page qui s'anime** (Voky, 2026-12-15 : « ça fait 2 fois de suite
+  qu'on a ce problème de lueur blanche qui ralentit tout ») : un filtre se recalcule à chaque image des animations voisines. Une
+  image (GIF, WebP animé, décor) porte sa lueur cuite dans ses pixels (kumo : `site/cuire-lueurs.mjs`) ; un bloc (carte, plaque,
+  bouton, pastille) la porte en `box-shadow`, un texte en `text-shadow`. Un `filter` ne reste permis que sur une petite image fixe
+  (logo, icône : rien mesuré, 16,1 ms avec ou sans) et le temps d'un survol. Mesuré deux fois :
+  9 animations à lueur en filtre, 10 s de travail du navigateur pour 6 s (corrigé par la lueur cuite, 2026-12-14) ; quatre cartes à
+  lueur en filtre, 424 ms par image sous Safari au téléphone, 16 ms en `box-shadow` (2026-12-15). Chrome ne voit pas le second : la
+  fluidité se mesure sous WebKit (Playwright `webkit`, 393 × 852, densité 3), moins de 20 ms par image (kumo :
+  `site/verifier.mjs fluidite`) ; un projet qui sert ses pages porte cette mesure dans son vérificateur.
 - **Un titre d'écran 1 brillant** : relief éclairé sur l'encre seule, pas sur le contour blanc (Voky, « 1a », 2026-11-28 : essai C,
   `commun.BRILLANT` chez ACME) ; un titre plat se corrige (`verifier-montage`, contrôle 3).
 - **Des boutons brillants** (glossy) : dégradé vertical, reflet clair en haut, ombre de leur teinte, et la lueur blanche autour (Voky,

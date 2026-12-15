@@ -74,4 +74,8 @@ hublot de connexion.
 | API, effort bas (`quality=low`, complexité medium) | bords aussi nets que Codex ; écart médian 26 (Yier) et 8 (Bubu) ; 2 000 jetons par image ; même voile d'alpha que Codex (28 à 38 % de pixels partiels avant `nettoyer-alpha.py`) ; essai demandé par Voky pour le jour où les places de Codex sont prises, son jugement attendu |
 
 Le fond derrière les éléments ne vient pas de ce skill : il se compose en couches (`composer-le-fond`) ; `repeindre-le-fond`
-(`remplir-trous.py`) en secours.
+(`remplir-trous.py`) en secours. **Un personnage qui s'anime à sa place** (le fond derrière lui doit être juste) : l'image entière de la
+page validée part à l'API, effort max (`generer-image-api.sh … --page`), une phrase qui le nomme avec ses signes (rayons, étincelles)
+et « add nothing in their place » ; le reste ne bouge presque pas (écart médian 2 à 3 sur 255). Sous un masque, l'API inventait le bord
+caché par les ours et abîmait le cœur voisin ; sans « add nothing », elle a gardé leurs rayons et ajouté deux étoiles (kumo,
+hublot, Voky, 2026-12-15 : « tu lui dis juste d'enlever les 2 ours en bas, c'est tout »).
