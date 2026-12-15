@@ -60,7 +60,10 @@ designs de la version desktop » (et l'inverse ; kumo : le téléphone, jugé d'
 >   deux textes d'une même ligne à la même taille sauf raison ; boutons et icônes proportionnés au texte et à l'écran.
 > - **mieux faire** : la présentation peut-elle être meilleure ? Hiérarchie, alignements, groupes, tout ce qu'on doit lire visible
 >   sans défiler, cohérence avec les autres blocs, lisibilité à la taille réelle de l'écran. Tout texte se centre dans son cadre
->   (titre, pastille, paragraphe, cellule, bouton) : un texte aligné à gauche est un défaut (Voky, 2026-12-15).
+>   (titre, pastille, paragraphe, cellule, bouton) : un texte aligné à gauche est un défaut (Voky, 2026-12-15). Sont aussi des
+>   défauts : un titre de partie collé à son contenu (moins que sa hauteur d'air), une ombre ou un objet qui mord sur un texte,
+>   un petit libellé aussi grand qu'un grand, un grand libellé posé parmi des petits, un fond vide sans décor alors que la
+>   référence en porte (§ Design de `CLAUDE.md`).
 > Ne regarde pas le code. Rends UNIQUEMENT ce JSON : `[{"bloc", "espace", "tailles", "mieux", "a_corriger": ["<défaut précis,
 > où, de combien>"]}]`, sans complaisance : une note de 75 veut dire « je le montrerais à un client ».
 
