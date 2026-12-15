@@ -62,10 +62,24 @@ designs de la version desktop » (et l'inverse ; kumo : le téléphone, jugé d'
 >   sans défiler, cohérence avec les autres blocs, lisibilité à la taille réelle de l'écran. Tout texte se centre dans son cadre
 >   (titre, pastille, paragraphe, cellule, bouton) : un texte aligné à gauche est un défaut (Voky, 2026-12-15). Sont aussi des
 >   défauts : un titre de partie collé à son contenu ou trop loin de lui (l'air dessous vaut environ la moitié de sa hauteur), une ombre ou un objet qui mord sur un texte,
->   un libellé plus près du bloc précédent que de celui qu'il annonce, un petit libellé aussi grand qu'un grand, un grand libellé posé parmi des petits, un fond vide sans décor alors que la
->   référence en porte (§ Design de `CLAUDE.md`).
+>   un libellé, un état ou un lien posé entre deux blocs plus près du bloc d'avant que de celui qu'il annonce (mesure les deux airs : celui du côté du bloc d'avant vaut au moins 1,5 fois l'autre ; dis à quel bloc il se rattache, pas seulement qu'il touche un voisin), un petit libellé aussi grand qu'un grand, un grand libellé posé parmi des petits, une zone nue (bande, marge, bloc de décor sans aucun objet) alors que
+>   la page porte des objets de décor ailleurs (fleurs, nuages, personnages), sans besoin d'une référence (§ Design de `CLAUDE.md`).
 > Ne regarde pas le code. Rends UNIQUEMENT ce JSON : `[{"bloc", "espace", "tailles", "mieux", "a_corriger": ["<défaut précis,
 > où, de combien>"]}]`, sans complaisance : une note de 75 veut dire « je le montrerais à un client ».
+
+## L'examen du juge
+
+Le brief se teste : `evals/` (privé, jamais publié) garde dix écrans figés, huit portant chacun un défaut déjà signalé par Voky,
+deux sans défaut (les jumeaux), et leurs corrigés à part (`attendus/`, jamais montrés aux juges). Mesuré le 2026-12-16 : 6/8 puis
+7/8 après correction du brief (`resultats/`).
+- **Quand** : après tout changement du brief ci-dessous ; il mesure la non-régression sur des défauts que le brief nomme déjà.
+- **Comment** : copier chaque `cas/<id>` trois fois dans des dossiers neutres du scratchpad (sans `evals/` dans le chemin) avec le
+  brief seul ; 30 juges `medium` simultanés (~87 k jetons chacun) écrivent `rendu.json` ; rendus copiés en
+  `resultats/<date>-tN/<id>-<k>.json`, puis `python3 evals/noter-examen.py resultats/<date>-tN`. Chaque « vu » et « raté » se
+  relit à la main : le tri par mots se trompe dans les deux sens (relevé du 2026-12-16).
+- **Nouvelle remarque de Voky sur un écran** : sa capture d'avant correction et sa fiche entrent en `cas/`, son corrigé en
+  `attendus/` (phrase de Voky, bloc, mots, élément visé, jumeau = le même écran corrigé).
+- Limite connue : c06 (libellé détaché de son bloc) ne se distingue pas de son jumeau, où « Plus de réglages » flotte déjà.
 
 ## Pièges
 
