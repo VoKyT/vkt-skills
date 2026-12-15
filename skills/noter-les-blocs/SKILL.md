@@ -61,7 +61,7 @@ designs de la version desktop » (et l'inverse ; kumo : le téléphone, jugé d'
 > - **mieux faire** : la présentation peut-elle être meilleure ? Hiérarchie, alignements, groupes, tout ce qu'on doit lire visible
 >   sans défiler, cohérence avec les autres blocs, lisibilité à la taille réelle de l'écran. Tout texte se centre dans son cadre
 >   (titre, pastille, paragraphe, cellule, bouton) : un texte aligné à gauche est un défaut (Voky, 2026-12-15). Sont aussi des
->   défauts : un titre de partie collé à son contenu (moins que sa hauteur d'air), une ombre ou un objet qui mord sur un texte,
+>   défauts : un titre de partie collé à son contenu ou trop loin de lui (l'air dessous vaut environ la moitié de sa hauteur), une ombre ou un objet qui mord sur un texte,
 >   un libellé plus près du bloc précédent que de celui qu'il annonce, un petit libellé aussi grand qu'un grand, un grand libellé posé parmi des petits, un fond vide sans décor alors que la
 >   référence en porte (§ Design de `CLAUDE.md`).
 > Ne regarde pas le code. Rends UNIQUEMENT ce JSON : `[{"bloc", "espace", "tailles", "mieux", "a_corriger": ["<défaut précis,
