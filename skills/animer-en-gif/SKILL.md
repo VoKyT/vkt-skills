@@ -48,10 +48,16 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
    6 % et 32 %). **Tout bouge à chaque image, le personnage franchement hors de sa place, et la dernière image retombe sur la
    première** (Voky, 2026-12-09) : le prompt ne dit ni « small gentle », ni « same place », ni « keeps exactly its size » ; l'image
    d'entrée porte des marges transparentes (scène au centre, ~17 % de chaque côté) pour qu'elle ait la place de bouger ; il exige
-   chaque objet présent et entier à chaque image (sans cette phrase, le carnet disparaissait de 12 images), un mouvement réparti en
-   petits pas sans saut, et le retour des dernières images à l'image 1. Ainsi (planche 4K de 32 images, API payante de Nano Banana 3,
+   chaque objet présent et entier à chaque image (sans cette phrase, le carnet disparaissait de 12 images), des poses nettes et leurs
+   intermédiaires (plus bas), et le retour des dernières images à l'image 1. Ainsi (planche 4K de 32 images, API payante de Nano Banana 3,
    prompt : `prompts/planche-32-tout-bouge-qa-engineer.txt`) : 20 % et 64 %, retour à l'image 1 à 18 % ; reste un saut de
    l'image 1 à la 2 (59 %). Le GIF se monte alors depuis les cases (`brut.gif`) : la pose sur l'original les ramènerait à leur place.
+   **Quatre poses et leurs intermédiaires** (Voky, 2026-12-15 : « chaque frame montre vraiment une différence […] sinon autant faire
+   une image », puis « on va faire autrement ») : image 1 la pose 1, au repos ; 2 le milieu du mouvement vers la pose 2 ; 3 la pose 2 ;
+   4 le milieu vers la pose 3 ; 5 la pose 3 ; 6 le milieu vers la pose 4 ; 7 la pose 4 ; 8 le milieu vers la pose 1. Le prompt décrit
+   chaque pose (bras, têtes, corps), chacune nettement différente des autres, chaque intermédiaire à mi-chemin exact de ses deux poses,
+   aucune image qui répète la précédente ; jamais un balancement en petits pas égaux (les ours qui patientent de kumo : 8 pas
+   égaux paraissaient la même pose pendant 8 images, 18 % de pixels changés). Remplace « début, fin, accompli » du matin même.
    **La norme des GIF (Voky, 2026-12-11, remplace « 24 images de 250 ms » du 2026-12-10)** : **8 images de 400 ms**, boucle de
    3,2 s (« désormais, on va travailler en 8 frames », « une frame dure 400 millisecondes »), par l'API payante de Nano Banana 3 seule
    (`animer-gif.py` par OpenAI est refusé ; il garde `--reposer`, la pose gratuite). Dans l'ordre :

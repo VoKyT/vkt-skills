@@ -1,12 +1,12 @@
 # Credits
 
-The other skills installed on my machine: 563 skills from 60 sources, written by other people. Install them from their authors. Generated from my local catalogue on 2026-12-14; most of them are switched on only in the projects that need them.
+The other skills installed on my machine: 562 skills from 60 sources, written by other people. Install them from their authors. Generated from my local catalogue on 2026-12-15; most of them are switched on only in the projects that need them.
 
 ## Working method
 
 | Source | Skills | Names |
 | --- | ---: | --- |
-| [`mattpocock/skills`](https://github.com/mattpocock/skills) | 31 | `ask-matt`, `claude-handoff`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `git-guardrails-claude-code`, `grill-me`, `grill-with-docs`, `grilling`, `handoff`, `implement`, `improve-codebase-architecture`, `loop-me`, `migrate-to-shoehorn`, `prototype`, `research`, `scaffold-exercises`, `setup-matt-pocock-skills`, `setup-pre-commit`, `tdd`, `teach`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard`, `writing-beats`, `writing-for-agents`, `writing-fragments`, `writing-shape` |
+| [`mattpocock/skills`](https://github.com/mattpocock/skills) | 30 | `ask-matt`, `claude-handoff`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `git-guardrails-claude-code`, `grill-me`, `grill-with-docs`, `grilling`, `handoff`, `implement`, `improve-codebase-architecture`, `loop-me`, `migrate-to-shoehorn`, `prototype`, `research`, `scaffold-exercises`, `setup-matt-pocock-skills`, `tdd`, `teach`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `wizard`, `writing-beats`, `writing-for-agents`, `writing-fragments`, `writing-shape` |
 | [`superpowers@claude-plugins-official`](https://github.com/obra/superpowers) | 15 | `superpowers:brainstorming`, `superpowers:diagnosing-superpowers`, `superpowers:dispatching-parallel-agents`, `superpowers:executing-plans`, `superpowers:finishing-a-development-branch`, `superpowers:receiving-code-review`, `superpowers:requesting-code-review`, `superpowers:subagent-driven-development`, `superpowers:systematic-debugging`, `superpowers:test-driven-development`, `superpowers:using-git-worktrees`, `superpowers:using-superpowers`, `superpowers:verification-before-completion`, `superpowers:writing-plans`, `superpowers:writing-skills` |
 
 ## Code and services
