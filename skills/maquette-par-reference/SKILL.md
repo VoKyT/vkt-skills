@@ -405,6 +405,13 @@ référence avant de la garder, puis sur la capture avant de livrer.
   lueur en filtre, 424 ms par image sous Safari au téléphone, 16 ms en `box-shadow` (2026-12-15). Chrome ne voit pas le second : la
   fluidité se mesure sous WebKit (Playwright `webkit`, 393 × 852, densité 3), moins de 20 ms par image (kumo :
   `site/verifier.mjs fluidite`) ; un projet qui sert ses pages porte cette mesure dans son vérificateur.
+  **`box-shadow` et `text-shadow` ne sont pas gratuits pour autant** : des ombres floues empilées sur chaque carte et sur chaque
+  texte figent le défilement sous WebKit (ACME, 2026-12-16 : 6 ombres par carte, 8 par texte héritées de la racine ; page
+  témoin de 60 cartes 11,8 → 61,8 images/s sans elles). La lueur d'un bloc qui se répète se cuit en image de 9 tranches
+  (`border-image`, rendue une fois à l'export) ; un texte posé sur une carte blanche n'en porte pas (invisible : moins de 20 niveaux
+  d'écart mesurés). **Une lenteur se corrige sur toutes les formes de l'effet** (`filter`, `box-shadow`, `text-shadow`), se mesure
+  sous WebKit sur une page de chaque famille, et ne se dit réglée qu'après (2026-12-16 : `drop-shadow` seul corrigé et mesuré sous
+  Chromium ; Voky : « je pensais que c'était histoire réglée, mais c'est pas réglé en fait »).
 - **Un titre d'écran 1 brillant** : relief éclairé sur l'encre seule, pas sur le contour blanc (Voky, « 1a », 2026-11-28 : essai C,
   `commun.BRILLANT` chez ACME) ; un titre plat se corrige (`verifier-montage`, contrôle 3).
 - **Des boutons brillants** (glossy) : dégradé vertical, reflet clair en haut, ombre de leur teinte, et la lueur blanche autour (Voky,

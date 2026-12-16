@@ -50,6 +50,8 @@ Le détail de chaque étape est au journal de la reprise (`~/.local/state/claude
   à l'autre compte), la bascule passe les deux écrans de copie et réactive le remote control. Une fois copiée, la
   conversation passe d'un compte à l'autre sans copie.
 - Dans l'app de l'ancien compte, les sessions apparaissent « déconnectées » : Voky les archive.
+- Depuis la CLI 2.1.347, `/remote-control NOM` envoie NOM à Claude comme un message, et l'app montre « Chat on my-org » :
+  la bascule tape `/remote-control` seul, puis `/rename NOM` (2026-12-16 : 11 sessions revenues sans leur nom).
 - Dans la page web du nouveau compte, une session ne montre que les messages d'après la bascule : son contexte
   local est entier (« de quoi on parlait ? » le prouve). Dis-le à Voky s'il croit l'historique perdu.
 - Un projet passé en `--add-dir` est marqué de confiance dans le profil avant la relance ; sans cela, l'écran
