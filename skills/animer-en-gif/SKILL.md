@@ -92,6 +92,9 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
       `paillasse/verificateur/fenetre-nb3/` (kumo).
       `--reposer` écrit aussi `element.webp`, les mêmes 8 images en couleurs pleines (tirées de `cases/`), servi à la place du GIF là
       où la page le demande (Voky, 2026-12-12 : les 256 couleurs du GIF font des taches sur les dégradés).
+   **Une norme nouvelle s'applique aux GIF déjà posés** : à chaque changement de norme, les GIF du projet se mesurent
+   (`mouvement.py`) et ceux sous la référence se refont, proposés à Voky avant qu'il les trouve (2026-12-16 : le puzzle de l'écran 1
+   des Projets, fait avant les quatre poses ; Voky : « J'ai l'impression juste qu'il y a 6 morceaux de puzzle qui sont intacts »).
    Le même GIF sert au téléphone (« 19b »). Chaque GIF sort aussi en WebP animé, pour comparer couleurs et poids (« 12a »). Plus de
    GIF fait d'une image par appel : la scène tremble (« 7a »).
    *Fini : `element.gif`, `original.png` et `job.json` dans `<sortie/>`, le corps mesuré, le mouvement mesuré contre la référence.*
