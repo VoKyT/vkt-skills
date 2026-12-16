@@ -40,6 +40,8 @@ Chaque animation vit aussi sur son propre calque (`will-change: transform`) : la
   du `index.mjs` de Playwright du projet. Fluide : au moins 20 images/s en défilant ; `null` = figée.
 - **Couper pour trouver** : le dernier argument injecte un CSS (`*{text-shadow:none!important}`) ou un code (`js:…`) ; une coupe
   à la fois dit quel effet fige la page. Témoin : une page vide tourne à 61 images/s.
+- **Chaque coupe se mesure sur la page déjà exportée** (CSS ou code injecté), jamais par un export complet par essai : l'export
+  ne se refait qu'une fois, à la fin (2026-12-16 : cinq exports de 10 min, dont 9 d'attente, pour un agent resté figé une heure).
 - **Bornées** : avant/après sur la page du défaut et deux voisines, à 1920 et 393 ; la correction d'export vaut pour toutes les
   pages. Le projet porte un contrôle automatique (`verifier.mjs fluidite` chez kumo et ACME), qui échoue sous 20 images/s.
 - **Fidélité** : captures avant/après, écart max et pixels au-dessus de 16 niveaux, puis un zoom des zones qui bougent le plus,
