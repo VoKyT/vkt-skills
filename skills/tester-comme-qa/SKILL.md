@@ -17,7 +17,11 @@ un agent qui teste […] tu dois faire vraiment comme un QA engineer ». Voky n'
 
 - **Un seul agent testeur à la fois pilote le Chrome de Voky** : l'extension sert un navigateur, et les agents d'une session
   partagent ses onglets. Les autres agents restent hors du navigateur ; le maître lance le testeur et lit son rendu.
-- Parallèle : à mesurer (deux onglets capturés en même temps).
+- Parallèle : la capture d'un onglet resté derrière sort bien (mesuré le 2026-12-18) ; des clics simultanés dans deux onglets,
+  non mesurés : un testeur à la fois tant que ce n'est pas mesuré.
+- **Avant de lancer le testeur sur une page derrière une connexion**, vérifier dans l'onglet que la session existe (l'API du site
+  répond autre chose que 401) ; sinon Voky se connecte une fois dans le navigateur piloté, puis le testeur part (2026-12-18 : les
+  16 tests `BLOQUÉ`, aucune session kumo dans le navigateur relié).
 - Effort `high` (il juge), brief borné en durée (§ Agents de `CLAUDE.md`).
 
 ## Le fichier de tests du projet
@@ -49,13 +53,16 @@ un agent qui teste […] tu dois faire vraiment comme un QA engineer ». Voky n'
 1. Lire `reference/chrome.md`. `list_connected_browsers`, puis `select_browser` selon sa table, sans question.
 2. Un onglet neuf par passage (`tabs_create_mcp`), fermé à la fin.
 3. `read_console_messages` appelé **avant** le chargement, relu après chaque étape : une erreur rouge est un `KO`.
-4. Bureau : fenêtre large.
-5. Téléphone : fenêtre en portrait si la page choisit sa mise en page par l'orientation ; sinon `emulate` de `chrome-devtools`
+4. Lire `innerWidth` / `innerHeight` (`javascript_tool`) à chaque test : la taille de la fenêtre ne donne pas celle de la page
+   (fenêtre 1500 × 950 en paysage, page 1360 × 1598 en portrait, 2026-12-18), et une page qui choisit sa mise en page par
+   l'orientation montre alors le mauvais format.
+5. Bureau : fenêtre large, page en paysage vérifiée.
+6. Téléphone : fenêtre en portrait si la page choisit sa mise en page par l'orientation ; sinon `emulate` de `chrome-devtools`
    à 393 × 852 (`resize_window` ne descend pas sous ~1426 px sous Windows), en notant dans l'entrée que cette émulation ne porte
    pas la session de Voky.
-6. Dérouler le chemin étape par étape ; une capture par étape clé, regardée zoomée, enregistrée sous `tests_qa/captures/`.
-7. Temps de réponse noté quand la demande en parle (du clic à l'état attendu).
-8. Remplir « Obtenu » et « Statut » de chaque entrée.
+7. Dérouler le chemin étape par étape ; une capture par étape clé, regardée zoomée, enregistrée sous `tests_qa/captures/`.
+8. Temps de réponse noté quand la demande en parle (du clic à l'état attendu).
+9. Remplir « Obtenu » et « Statut » de chaque entrée.
 
 ## Garde-fous
 
