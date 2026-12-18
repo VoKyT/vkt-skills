@@ -36,6 +36,9 @@ le noteur dit ce qui peut être mieux, comme Voky le dirait.
    **Le même juge d'un tour à l'autre** (rappelé par `SendMessage` avec la nouvelle fiche, ce qui a été corrigé et les décisions
    ajoutées) : des juges neufs à chaque tour se contredisaient (cadre ôté, remis, ôté) et plafonnaient vers 70 ; gardés, ils
    ont passé 75 partout en trois tours (Voky, 2026-12-12 : « un juge unique pour un seul écran à la fois »).
+   **Fin de boucle : chaque juge nommé se ferme** (`TaskStop` par son nom), dans le passage qui rend le travail, et le rapport le
+   dit ; un juge gardé pour un tour suivant est nommé dans le rapport (Voky, 2026-12-18 : « Pourquoi il y a 10 tâches en cours ? » :
+   dix juges `jugebase-*` ouverts depuis 13 h).
 4. Tout bloc sous 75 se corrige à la cause qu'il nomme, puis on reprend en 1. Un bloc à 75 ou plus garde ses remarques pour le
    rapport. Trois tours sans passer 75 : le dire à Voky avec les notes, pas boucler.
 5. Montrer à Voky seulement quand tout est à 75 ou plus, avec le tableau des notes (bloc, trois notes, la plus basse).

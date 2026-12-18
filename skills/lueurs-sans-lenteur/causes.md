@@ -1,6 +1,6 @@
 # Causes mesurées : ce qui a figé la page, ce qui l'a réparée
 
-revu le : 2026-12-16
+revu le : 2026-12-18
 
 ACME (`acme-site-code-site/refonte/site`, branche `feat/code-du-nouveau-site`), WebKit de Playwright, images/s en
 défilant sauf mention ; « figée » = aucune image dessinée. Mesures sous charge (moyenne 8 à 37 sur 32 cœurs) : ×2 à ×5 d'une passe
@@ -18,10 +18,14 @@ défilant sauf mention ; « figée » = aucune image dessinée. Mesures sous cha
 | Canevas cassant la mise en page | styles du canevas en `!important` ; rien peint dans une mise en colonnes (`columns`) | FAQ et Photographie : +417 px de hauteur → 0 |
 | Liseré clair de 1 px autour des boîtes peintes | boîtes peintes à la densité de l'écran bornée à 2 (textes à 1) | invisible au zoom |
 | Vignettes en WebP animé nombreuses (21 par profil, 8 images × 400 ms) : WebKit gèle plusieurs secondes au décodage, quand elles entrent à l'écran | MP4 H.264 en `<video autoplay muted loop playsinline poster="<image fixe>">` (2,5 images/s, dimensions paires, `+faststart`, sans son) ; mouvement réduit : `poster` seul, sans `autoplay`. Réserves : WebKit Linux décode en logiciel (au-delà de 5 à 8 vidéos lancées ensemble, la lecture peut caler ; coût au repos non probant, à confirmer sur vrai Safari) ; iPhone en économie d'énergie : pas de lecture automatique, image fixe | TPO 1920 2,1 → 12,8, pire image 16 s → 0,5 s ; PM 1920 4 → 46 ; 393 : 2 → 24 à 38 (2026-12-16) |
+| WebP animés du bloc mobile servis aux dimensions du bureau (2 à 3,5 fois les pixels de l'écran en densité 3), décodés à chaque image ; le coût suit les pixels du fichier, pas le nombre d'animations | au téléphone, une image animée se sert à sa taille d'affichage : copie réduite à la largeur affichée sur 430 px × 3, en `srcset` `w` + `sizes` en `vw`, original gardé au-delà (`mobiles.py`, c685f84) ; 14 animations à leur taille tiennent 61 images/s | 393 : Projets 13 → 61, Logiciel 9 → 40, accueil 15 → 54 ; mémoire de la page 1 045 → 739 Mo ; fidélité : 2,4 % des pixels > 16 niveaux, aucune différence vue (2026-12-18) |
+| Lueur peinte gardée périmée quand un panneau s'ouvre (trait de la FAQ : l'ombre de l'ancien panneau coupe la réponse), repeinte toute la page 300 ms plus tard (272 ms au bureau, plus sur iPhone) | une lueur peinte se repeint seule quand son élément change de taille : le `ResizeObserver` redessine, avant l'image suivante, chaque élément dont la taille diffère de celle du dessin (le premier rappel n'est plus ignoré) ; au-delà de 12 éléments, repeinte temporisée (`lueur-peinte.js`, fc2f27e) | canevas décalés à 30 ms : tous (WebKit 393 : panneau 189 px, canevas 137 px) → 0, FR et EN, Chromium et WebKit, 393 et 1920 (2026-12-18) |
 
 ## Ouvert
 | Cause | Ce qui marche, ce qui ne marche pas | Mesure |
 |---|---|---|
+| Lueurs de texte en canevas (40 à 122 par page), quand une animation passe dessus | aucune sans perdre la lueur, non fait | Recrutez 32 → 54 sans eux |
+| Profil (TPO) lent au défilement : 21 vidéos lancées ensemble, fond collant, canevas | non départagé (mesures sous charge 25 à 50, contradictoires) ; piste : ne lancer que les vidéos à l'écran (`IntersectionObserver`), à mesurer machine calme | TPO 393 : 12 images/s |
 | Fond fixe collant (`sticky`) de la partie souple, au téléphone (densité 3) | aucune variante mieux que le bruit : `will-change:transform` 15,4, `translateZ(0)` 13,4, couleur unie 14,3 ; c'est la couche collante, pas l'image | TPO 393 : 5,3 à 15,5 avec, 27,9 sans |
 
 ## N'a rien changé (ne pas réessayer)
@@ -29,7 +33,13 @@ défilant sauf mention ; « figée » = aucune image dessinée. Mesures sous cha
 - `will-change` ou calques : rien sous WebKit ; texte en calque : 11 images/s et anticrénelage changé ; sur calque, Chromium rogne `border-image-outset`.
 - Vignettes animées : n'animer que les visibles (le gel vient du décodage à l'entrée dans l'écran), `visibility:hidden`, `decoding=async`, `loading=eager`, bande CSS `steps(8)`.
 - `container-type`, couleur unie à la place d'une image de fond, `animation:none` seul, `filter:none` seul.
+- Couper les animations CSS : dans le bruit. Chromium avec CPU × 4 : 60 images/s partout, aveugle à ces lenteurs.
 - Attendre le réseau calme avant de mesurer : la page restait figée par le décodage ; attendre 10 s fixes.
+
+## Mesurer sans se tromper
+- Au téléphone, les pages de présentation tiennent dans un écran (852 px) : mesurer le repos, pas le défilement ; couper d'abord les animations (`display:none` sur les `img` dont `currentSrc` est animé) : 61 à 62 images/s sans elles.
+- Une `img` dans un `<picture>` garde son `src` de repli : lire `currentSrc` pour savoir ce qui est montré.
+- Sous une charge ≥ 30 sur 32 cœurs, WebKit fige avant comme après ; seules les paires avant/après à charge ≤ 20 comptent (Recrutez : une paire nette, une sans effet, gain non établi).
 
 ## Valeurs
 - Sous-titre, une seule variable en `em` (même rendu à toute taille) : `--lueur-sous-titre: 0 0 .08em #fff, 0 0 .2em #fff, 0 0 .45em rgba(255,255,255,.95), 0 0 .75em rgba(255,255,255,.7)` (`site.css`) ; variantes plus fortes essayées à 10, 14 et 19 couches (0,7 à 2,2 em) ; peinte une fois, le nombre de couches ne pèse qu'à la peinture (non mesuré).

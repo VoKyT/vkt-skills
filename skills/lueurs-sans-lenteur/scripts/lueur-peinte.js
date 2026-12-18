@@ -1,4 +1,3 @@
-// Copie de ACME acme-site-code-site/refonte/site/static/lueur-peinte.js (c1ba0ca, 2026-12-16), version canevas gardés mesurée sous WebKit : à recopier telle quelle, puis à brancher en `defer` sur toutes les pages.
 // Lueurs peintes une fois (PROMPT-20261207-004, 2026-12-16), chargé par toutes les pages (`gabarit.page`, `defer`).
 // Les lueurs blanches des textes (`text-shadow`, 8 ombres héritées de la racine des artboards) et des boîtes que l'export n'a pas
 // cuites (`box-shadow` à flou : boîtes zoomées des écrans 1 et 3, pilules qui passent à la ligne) se recalculaient à chaque image
@@ -6,8 +5,8 @@
 // `<canvas>` gardé, enfant de son élément (`position:absolute; z-index:-1`, élément en `isolation:isolate`) : peint au-dessus du fond
 // de l'élément et sous son texte, comme l'ombre de texte ; l'ombre de boîte n'existe que hors de la boîte, la boîte y est donc
 // découpée. L'élément perd alors son `text-shadow` et ses ombres extérieures en ligne ; le texte reste un vrai texte. Sans
-// JavaScript, la page garde ses lueurs CSS. Repeint quand la largeur change (temporisé), quand une police arrive ou quand un élément
-// peint change de taille.
+// JavaScript, la page garde ses lueurs CSS. Repeint quand la largeur change (temporisé), quand une police arrive ; un élément
+// peint qui change de taille est redessiné seul, aussitôt (`changees`).
 // Densité : textes à 1 pixel de canevas par pixel CSS de l'écran (la lueur est lisse) ; boîtes à la densité de l'écran, bornée à 2
 // (à 1, la découpe de la boîte laissait un liseré clair de 1 px tout autour). Mesuré (rapport du 2026-12-16) : PNG en
 // `border-image` 3 à 8 s et jusqu'à 43 Mo par page, canevas gardés 0,1 à 0,3 s.
@@ -22,6 +21,7 @@
   var COTE_MAX = 4096;      // côté d'un canevas (limite de Safari sur iPhone)
   var VIDES = /^(INPUT|IMG|TEXTAREA|SELECT|HR|BR|VIDEO|IFRAME|CANVAS|OBJECT|EMBED|AUDIO)$/;
   var poses = [];           // { el, avant: {prop: [valeur, priorité]}, canevas: [] }
+  var parPose = new Map(), octetsPoses = 0;
   var enCours = false, encore = false, minuteur = 0, largeurVue = 0, observateur = null;
 
   // ── lecture des ombres calculées ─────────────────────────────────────────────────────────────────────────────────────────
@@ -153,37 +153,44 @@
         var sa = getComputedStyle(a);   // en colonnes (`columns`) : le canevas posé allongeait la liste (Photographie, +417 px)
         if (sa.columnCount !== 'auto' || sa.columnWidth !== 'auto') return;
       }
-      var z = echelleDe(el);
-      if (!z) return;
-      var r = el.getBoundingClientRect();
-      var w = r.width / z, hh = r.height / z;
-      var glyphes = [];
-      h.textes.forEach(function (t) {
-        var st = t.s, mode = st.textTransform, txt = t.noeud.textContent, re = /\S+/g, m;
-        var police = st.fontStyle + ' ' + st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily;
-        var cle = t.liste.map(function (o) { return o.couleur + o.x + ',' + o.y + ',' + o.flou; }).join('|');
-        while ((m = re.exec(txt))) {
-          var rg = document.createRange();
-          rg.setStart(t.noeud, m.index); rg.setEnd(t.noeud, m.index + m[0].length);
-          var rects = rg.getClientRects();
-          if (rects.length === 1) {
-            glyphes.push({ t: transformer(m[0], mode), x: (rects[0].left - r.left) / z, y: (rects[0].top - r.top) / z, w: rects[0].width / z, police: police, ls: st.letterSpacing, cle: cle, liste: t.liste, el: t.el });
-            continue;
-          }
-          // Mot coupé (césure, retour à la ligne dans le mot) : lettre par lettre.
-          for (var k = m.index; k < m.index + m[0].length; k++) {
-            var rc = document.createRange(); rc.setStart(t.noeud, k); rc.setEnd(t.noeud, k + 1);
-            var q = rc.getClientRects()[0];
-            if (q) glyphes.push({ t: transformer(txt[k], mode), x: (q.left - r.left) / z, y: (q.top - r.top) / z, w: q.width / z, police: police, ls: st.letterSpacing, cle: cle, liste: t.liste, el: t.el });
-          }
-        }
-      });
-      travaux.push({
-        el: el, s: s, z: z, w: w, h: hh, glyphes: glyphes, boite: h.boite, bord: [parseFloat(s.borderLeftWidth) || 0, parseFloat(s.borderTopWidth) || 0],
-        coupe: s.overflowX !== 'visible' || s.overflowY !== 'visible', rayons: rayons(s, w, hh)
-      });
+      var t = mesurer(el, s, h.textes, h.boite);
+      if (t) travaux.push(t);
     });
     return travaux;
+  }
+
+  // Mesure d'un hôte (taille, échelle, place de chaque mot) : au relevé, puis à chaque changement de taille de l'élément peint
+  // (`textes` et `boite` gardés du relevé : l'élément a perdu ses ombres CSS).
+  function mesurer(el, s, textes, boite) {
+    var z = echelleDe(el);
+    if (!z) return null;
+    var r = el.getBoundingClientRect();
+    var w = r.width / z, hh = r.height / z;
+    var glyphes = [];
+    textes.forEach(function (t) {
+      var st = t.s, mode = st.textTransform, txt = t.noeud.textContent, re = /\S+/g, m;
+      var police = st.fontStyle + ' ' + st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily;
+      var cle = t.liste.map(function (o) { return o.couleur + o.x + ',' + o.y + ',' + o.flou; }).join('|');
+      while ((m = re.exec(txt))) {
+        var rg = document.createRange();
+        rg.setStart(t.noeud, m.index); rg.setEnd(t.noeud, m.index + m[0].length);
+        var rects = rg.getClientRects();
+        if (rects.length === 1) {
+          glyphes.push({ t: transformer(m[0], mode), x: (rects[0].left - r.left) / z, y: (rects[0].top - r.top) / z, w: rects[0].width / z, police: police, ls: st.letterSpacing, cle: cle, liste: t.liste, el: t.el });
+          continue;
+        }
+        // Mot coupé (césure, retour à la ligne dans le mot) : lettre par lettre.
+        for (var k = m.index; k < m.index + m[0].length; k++) {
+          var rc = document.createRange(); rc.setStart(t.noeud, k); rc.setEnd(t.noeud, k + 1);
+          var q = rc.getClientRects()[0];
+          if (q) glyphes.push({ t: transformer(txt[k], mode), x: (q.left - r.left) / z, y: (q.top - r.top) / z, w: q.width / z, police: police, ls: st.letterSpacing, cle: cle, liste: t.liste, el: t.el });
+        }
+      }
+    });
+    return {
+      el: el, s: s, z: z, w: w, h: hh, glyphes: glyphes, boite: boite, textes: textes, bord: [parseFloat(s.borderLeftWidth) || 0, parseFloat(s.borderTopWidth) || 0],
+      coupe: s.overflowX !== 'visible' || s.overflowY !== 'visible', rayons: rayons(s, w, hh)
+    };
   }
 
   // ── dessin ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -303,6 +310,7 @@
       (p.canevas || []).forEach(function (c) { c.remove(); c.width = c.height = 0; });
     });
     poses = [];
+    parPose.clear();
   }
 
   function peindre() {
@@ -316,13 +324,10 @@
     var dessins = [];
     // Tous les dessins d'abord (le relevé reste juste : aucun style n'a encore changé), puis toutes les poses.
     travaux.forEach(function (t) {
-      var cs = [];
-      if (t.boite) { var b = dessinerBoite(t, t.z * dpr); if (b) cs.push(b); }
-      if (t.glyphes.length) { var g = dessinerTextes(t, t.z); if (g) cs.push(g); }
-      var taille = cs.reduce(function (s, c) { return s + c.width * c.height * 4; }, 0);
-      if (!cs.length || octets + taille > BUDGET) { cs.forEach(function (c) { c.width = c.height = 0; }); return; }
-      octets += taille;
-      dessins.push({ t: t, cs: cs, boite: !!(t.boite && cs.length && cs[0] === b) });
+      var d = dessiner(t, dpr);
+      if (!d.cs.length || octets + d.octets > BUDGET) { d.cs.forEach(function (c) { c.width = c.height = 0; }); return; }
+      octets += d.octets;
+      dessins.push(d);
     });
     // Les descendants qui héritaient de l'ombre de texte de l'hôte sans être peints la gardent (texte de SVG, élément gardé).
     var peints = new Set();
@@ -338,7 +343,7 @@
       }
     });
     dessins.forEach(function (d) {
-      var t = d.t, p = { el: t.el, avant: {}, canevas: d.cs };
+      var t = d.t, p = { el: t.el, avant: {}, canevas: d.cs, t: t, octets: d.octets, taille: [t.w * t.z, t.h * t.z] };
       var props = { isolation: 'isolate' };
       if (t.s.position === 'static') props.position = 'relative';
       if (t.glyphes.length) props['text-shadow'] = 'none';
@@ -361,6 +366,7 @@
       });
       t.el.setAttribute('data-lueur-peinte', '');
       poses.push(p);
+      parPose.set(t.el, p);
       n++;
     });
     heritiers.forEach(function (h) {
@@ -372,13 +378,47 @@
     enCours = false;
     largeurVue = document.documentElement.clientWidth;
     window.__lueurPeinte = { elements: n, releves: travaux.length, octets: octets, ms: Math.round(performance.now() - debut) };
+    octetsPoses = octets;
     if (window.ResizeObserver) {
-      var premier = true;
-      observateur = new ResizeObserver(function () { if (premier) { premier = false; return; } plusTard(); });
+      observateur = new ResizeObserver(changees);
       poses.forEach(function (p) { if (p.canevas) observateur.observe(p.el); });
     }
     document.dispatchEvent(new CustomEvent('lueur-peinte', { detail: window.__lueurPeinte }));
     if (encore) { encore = false; peindre(); }
+  }
+
+  function dessiner(t, dpr) {
+    var cs = [], b = null;
+    if (t.boite) { b = dessinerBoite(t, t.z * dpr); if (b) cs.push(b); }
+    if (t.glyphes.length) { var g = dessinerTextes(t, t.z); if (g) cs.push(g); }
+    return { t: t, cs: cs, boite: !!b, octets: cs.reduce(function (s, c) { return s + c.width * c.height * 4; }, 0) };
+  }
+
+  // Un élément peint a changé de taille (accordéon de la FAQ qui s'ouvre, texte qui passe à la ligne) : ses canevas sont redessinés
+  // tout de suite, dans le rappel de l'observateur (après la mise en page, avant l'image), donc aucune image ne montre l'ancienne
+  // lueur. Avant (2026-12-18), tout se repeignait 300 ms plus tard : la lueur du bas de l'ancien panneau restait en trait à travers
+  // la réponse ouverte jusqu'au repeint (~2 s sur iPhone). Beaucoup d'éléments à la fois (largeur de la fenêtre) : repeint temporisé.
+  function changees(entrees) {
+    if (enCours) return;
+    var dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), aFaire = [];
+    entrees.forEach(function (en) {
+      var p = parPose.get(en.target);
+      if (!p) return;
+      var r = p.el.getBoundingClientRect();
+      if (Math.abs(r.width - p.taille[0]) > 0.5 || Math.abs(r.height - p.taille[1]) > 0.5) aFaire.push(p);
+    });
+    if (!aFaire.length) return;
+    if (aFaire.length > 12) { plusTard(); return; }
+    aFaire.forEach(function (p) {
+      var t = mesurer(p.el, p.t.s, p.t.textes, p.t.boite);
+      if (!t) { plusTard(); return; }
+      var d = dessiner(t, dpr);
+      if (!d.cs.length || octetsPoses - p.octets + d.octets > BUDGET) { d.cs.forEach(function (c) { c.width = c.height = 0; }); plusTard(); return; }
+      p.canevas.forEach(function (c) { c.remove(); c.width = c.height = 0; });
+      d.cs.forEach(function (c) { p.el.appendChild(c); });
+      octetsPoses += d.octets - p.octets;
+      p.canevas = d.cs; p.t = t; p.octets = d.octets; p.taille = [t.w * t.z, t.h * t.z];
+    });
   }
 
   function plusTard() { clearTimeout(minuteur); minuteur = setTimeout(peindre, 300); }

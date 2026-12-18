@@ -29,7 +29,7 @@ fois** est une image, que le navigateur pose sans rien recalculer.
 | Titre SVG en arc (`<text>`) | **tout** titre cuit entier en image à l'export (lueur héritée et filtre), densité 2, SVG gardé en `visibility:hidden` | ACME `lueurs.py` `cuire_titres` (02d8196) |
 | Cadre, carte, plaque (boîte) | partie floue de l'ombre cuite en image de 9 tranches (`border-image` + `border-image-outset`) ; anneau et reflets sans flou restent en `box-shadow` | ACME 16f514a |
 | Texte qui ne bouge pas (page au pixel) | cuit d'avance, ou peint à l'ouverture comme ci-dessous | — |
-| Texte qui coule (largeur variable) | **peint par le navigateur à l'ouverture** : un canevas sous le texte, ombres dessinées une fois, `text-shadow:none` en ligne ; repeint au redimensionnement et à l'arrivée d'une police | `scripts/lueur-peinte.js` (canevas gardés, copie d'ACME c1ba0ca) |
+| Texte qui coule (largeur variable) | **peint par le navigateur à l'ouverture** : un canevas sous le texte, ombres dessinées une fois, `text-shadow:none` en ligne ; repeint au redimensionnement et à l'arrivée d'une police | `scripts/lueur-peinte.js` (canevas gardés, repeints seuls quand leur élément change de taille ; copie d'ACME fc2f27e) |
 | Texte posé sur un fond blanc | aucune : la lueur y est invisible (écart mesuré ≤ 20 niveaux, 3 pixels au plus au-dessus de 16) | ACME 6bcc211 ; kumo 8342968 |
 | Bouton, pastille dans l'interface | selon le projet : kumo n'en met pas (Voky, 2026-12-11 : « lorsqu'ils sont compris dans des zones qui appartiennent à l'interface […] il n'y a pas besoin d'outer glow blanc ») | kumo `docs/ui.md` |
 **Une lueur peinte posée dans la page est une vraie boîte : coupée au bord de sa zone**, sinon elle élargit la zone qui défile
@@ -50,6 +50,10 @@ Toutes les causes mesurées, leurs corrections et ce qui n'a rien changé : [`ca
 - **Animation répétée (vignettes, cartes) : vidéo MP4 H.264 en boucle**, `<video autoplay muted loop playsinline poster>`, jamais
   WebP ni GIF animé (21 WebP animés figent WebKit 16 s ; en MP4, 0,5 s : [`causes.md`](causes.md)). Au plus 8 animations visibles
   à la fois (seuil provisoire, non mesuré comme seuil ; Voky « 2a »).
+- **Chaque image animée a un fichier à sa taille d'affichage, par format** : bureau ≤ sa largeur CSS (×1,5 au plus pour Retina) ;
+  téléphone ≤ largeur affichée × 3, en `srcset` `w` + `sizes` en `vw` (`mobiles.py` d'ACME le fait pour tout WebP animé du bloc
+  mobile). Le coût suit les pixels du fichier : 14 animations passent de 13 à 61 images/s ([`causes.md`](causes.md)).
+- **Mesurer sous charge ≤ 20 (`uptime`) et en paires avant/après**, l'une juste après l'autre : au-delà, WebKit fige des deux côtés.
 - **Pas de fond collant (`sticky`) sous une longue partie au téléphone** (provisoire, à mesurer sur iPhone ; Voky « 2a ») : il coûte la moitié des images/s, et rien ne l'allège.
 - **Contrôle automatique dès la première page**, modèle `verifier.mjs` d'ACME
   (`~/projects/acme-site-code-site/refonte/site/verifier.mjs`) : `fluidite` (WebKit, 1920 et 393 en densité 3,
