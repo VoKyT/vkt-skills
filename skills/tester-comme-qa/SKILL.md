@@ -20,14 +20,15 @@ un agent qui teste […] tu dois faire vraiment comme un QA engineer ». Voky n'
 - Parallèle : la capture d'un onglet resté derrière sort bien (mesuré le 2026-12-18) ; des clics simultanés dans deux onglets,
   non mesurés : un testeur à la fois tant que ce n'est pas mesuré.
 - **Avant de lancer le testeur sur une page derrière une connexion**, vérifier dans l'onglet que la session existe (l'API du site
-  répond autre chose que 401) ; sinon Voky se connecte une fois dans le navigateur piloté, puis le testeur part (2026-12-18 : les
-  16 tests `BLOQUÉ`, aucune session kumo dans le navigateur relié).
+  répond autre chose que 401) ; sinon le testeur se connecte lui-même (garde-fou « Connexion » ci-dessous), sans le demander à
+  Voky (2026-12-18 : 16 tests laissés `BLOQUÉ` et Voky prié de se connecter, alors qu'un clic suffisait).
 - Effort `high` (il juge), brief borné en durée (§ Agents de `CLAUDE.md`).
 
 ## Le fichier de tests du projet
 
 `TESTS_QA.md` à la racine (index de liens, créé au premier test et dit), une page par jour `tests_qa/<AAAA-MM-JJ>.md`, comme
-`TACHES_IA.md` et `taches_ia/`. Relu juste avant d'être écrit. Une entrée par test :
+`TACHES_IA.md` et `taches_ia/`. Relu juste avant d'être écrit. Les captures (`tests_qa/captures/`) restent hors de git : la ligne
+va dans `.gitignore` au premier test (64 Mo au premier passage, acme-site, 2026-12-18). Une entrée par test :
 
 ```markdown
 ### <fonctionnalité> · <bureau | téléphone>
@@ -66,7 +67,12 @@ un agent qui teste […] tu dois faire vraiment comme un QA engineer ». Voky n'
 
 ## Garde-fous
 
-- **Identifiants : jamais entrés**, même autorisés. Page de connexion : `BLOQUÉ`, une ligne au maître, test suivant.
+- **Connexion : le testeur la fait lui-même** : il presse « Se connecter avec Google » (ou Microsoft) et choisit le compte déjà
+  ouvert dans le navigateur, consentement compris (Voky, 2026-12-18 : « tu peux toi-même appuyer sur se connecter avec Google
+  […] t'as pas besoin de moi »). Il ne tape **jamais** un mot de passe ni un code : seul ce cas est `BLOQUÉ` et revient à Voky.
+  **C'est la session principale qui fait ce geste, avant de lancer le testeur** : un agent refuse un consentement relayé, il veut
+  l'accord dans son propre tchat (mesuré le 2026-12-18). Sur `accounts.google.com`, la capture est « Blocked » ; le choix du
+  compte passe par `javascript_tool` (`[data-identifier="<compte>"]`, `.click()`), puis la page du site se relit.
 - **Un bouton qui écrit chez un tiers ou qui coûte** (envoyer, accepter, supprimer, déconnecter un agenda, appel payant) se teste
   **jusqu'au bouton**, visible et actif, sans le presser : il attend l'ordre de Voky.
 - Aucune boîte de dialogue JavaScript (`alert`, `confirm`) déclenchée : elle fige l'extension.
