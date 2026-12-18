@@ -67,7 +67,10 @@ créer nos applications ».
   […] la colline […] ça reste sur Nano Banana 3, parce que les résultats des collages ils sont propres » ; « tous les kits qui sont
   extensibles […] à l'API de OpenAI /codex, parce que ils doivent respecter le côté kawaii cute animé, ce que n'arrive pas à faire
   nanobanana3 ») : tout objet par OpenAI ou Codex (pages, éléments, objets neufs, plantes, kits extensibles) ; Nano Banana 3 pour les
-  GIF et les grands objets qui prennent toute la largeur de la page (la colline). Une seule source : `OUTIL` de
+  GIF et les grands objets qui prennent toute la largeur de la page (la colline) ; **une photo réaliste (visages, scène de
+  photographe, produit photo) par Nano Banana 3 à la classe la plus haute, en grande image, jamais par OpenAI** (Voky, 2026-12-18 :
+  « avec l'API payante de OpenAI, lorsqu'on zoome sur les visages, on voit que c'est pas réaliste du tout » ; « Utilise l'API Nano
+  Banana avec les formats maximales, tu fais une grande image »). Une seule source : `OUTIL` de
   `scripts/verifier-appel.py`, qui refuse un appel par le mauvais outil ; un autre écart se montre à Voky avant d'être fait.
 - **Complexité basse pour toute image de l'API ; effort selon le genre, jamais bas** (`gpt-image-2.6-sunburst` ; Voky, 2026-12-09) :
   une page ou une feuille de miniatures en `max` (`--page`, `--feuille`), un écran seul en `xhigh` (`--ecran`) (« les grandes
@@ -124,7 +127,12 @@ créer nos applications ».
   Une disposition que Voky a placée lui-même (éditeur de disposition en artefact, blocs déplacés et étirés à la main) se donne telle
   quelle, et la feuille cherche alors la créativité de tout le reste (Voky, 2026-12-10 : « je te montre où est-ce que j'ai envie de
   placer tous les trucs […] après tout le reste, l'intelligence générative va créer lui-même »).
-- **Une page refaite part de deux feuilles de quatre miniatures, et Voky choisit** (Voky, 2026-12-07 : « on va arrêter désormais
+- **L'écran 1 d'une page neuve part toujours d'une feuille de miniatures par l'API d'OpenAI (effort `max`, complexité basse) que Voky
+  choisit, jamais d'une génération directe** (Voky, 2026-12-18 : « il fallait premièrement que tu me proposes les grilles […] une
+  grille de mosaïque de 9 cases en effort maximal, en complexité basse, afin que je puisse choisir celle que je préfère » ; deux pages
+  neuves avaient eu leur écran 1 direct par Nano Banana). **La demande la plus récente de Voky fait foi sur la forme** : ce jour-là, 9
+  cases (3 × 3) ; le 2026-12-07 il avait arrêté les grilles de 9 pour deux feuilles de quatre. Forme non dite : je la lui demande.
+- **Une page refaite part de deux feuilles de quatre miniatures, et Voky choisit** (forme du 2026-12-07, tant qu'il n'en dit pas une autre ; 2026-12-07 : « on va arrêter désormais
   les grilles de 9 cases. Je préfère que tu fasses 2 grilles de 4 cases. Les résultats ils seront meilleurs ») : huit idées toutes
   différentes, quatre par feuille (`decouper-feuille.py --grille 2x2`, `--premier 5` pour la seconde) ; chaque miniature est presque
   à la taille d'une page : 1907 × 1066 sur une feuille de 3840 × 2160, presque un écran de bureau. **Une miniature choisie

@@ -201,3 +201,11 @@ def test_generer_nb3_refuse_avant_tout_appel(tmp_path, monkeypatch):
     r = subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('generer-nb3.py')), str(p), str(tmp_path / 'sortie.png'), '3:4',
                         '2K', '--genre=element', '--destination=200x100'], capture_output=True, text=True, env=env, timeout=60)
     assert r.returncode == 3 and 'OpenAI' in r.stderr, r.stderr
+
+
+def test_photo_par_nano_banana_classe_la_plus_haute():
+    r = juge(outil='openai', genre='photo', taille=(1024, 1024))
+    assert not r['conforme'] and any('Nano Banana' in m for m in r['refus'])
+    r = juge(outil='nb3', genre='photo', classe='2K', destination=(800, 600))
+    assert not r['conforme'] and any('la plus haute' in m for m in r['refus'])
+    assert juge(outil='nb3', genre='photo', classe='8K', destination=(800, 600))['conforme']

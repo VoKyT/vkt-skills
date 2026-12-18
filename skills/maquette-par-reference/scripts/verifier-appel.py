@@ -16,7 +16,8 @@ DENSITE = 2                     # px réels par px CSS : écrans Retina (Voky, �
 # ils sont propres ») ; les plantes du décor (« nanobanana ne rend pas ça chibi ») et les kits extensibles (« ils doivent respecter le
 # côté kawaii cute animé, ce que n'arrive pas à faire nanobanana3 ») par OpenAI. Pages, feuilles et écrans par OpenAI.
 OUTIL = {'page': 'openai', 'feuille': 'openai', 'ecran': 'openai', 'element': 'openai', 'objet-neuf': 'openai', 'forme': 'openai',
-         'trous': 'openai', 'decor': 'openai', 'kit': 'openai', 'gif': 'nb3', 'colline': 'nb3'}   # colline : tout grand objet pleine largeur
+         'trous': 'openai', 'decor': 'openai', 'kit': 'openai', 'gif': 'nb3', 'colline': 'nb3',
+         'photo': 'nb3'}   # colline : tout grand objet pleine largeur ; photo : visages, scène de photographe, produit photo, classe la plus haute
 PAGE_MIN = (380, 300_000)       # px CSS : une page, un écran ou une feuille a un petit côté et une aire au moins égaux à ceux d'un
                                 # téléphone (393 × 852) ; en dessous, c'est un élément (réfutateur, 2026-12-11 : vignette déclarée feuille)
 GRILLE_MAX = 32                 # images d'une planche de GIF au plus (norme : 24 ; essai de Voky : 32)
@@ -85,6 +86,9 @@ def juger(outil, genre, destination, effort=None, taille=None, classe=None, gril
     if outil == 'nb3' and classe:
         if classe not in CLASSES:
             refus.append(f'classe « {classe} » inconnue ; classes : {", ".join(CLASSES)}')
+        elif genre == 'photo':   # Voky, 2026-12-18 : « tu fais une grande image » ; la classe la plus haute, pas la plus proche
+            if classe != max(CLASSES, key=CLASSES.get):
+                refus.append(f'photo : classe {max(CLASSES, key=CLASSES.get)} (la plus haute), pas {classe} (Voky, 2026-12-18)')
         else:
             import math
             n = grille[0] * grille[1]; zl, zh = destination; besoin = zl * zh   # pixels voulus pour une image : la zone, sans × 2 (Voky, 2026-12-12)
