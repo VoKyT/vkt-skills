@@ -32,8 +32,14 @@ fois** est une image, que le navigateur pose sans rien recalculer.
 | Texte qui coule (largeur variable) | **peint par le navigateur à l'ouverture** : un canevas sous le texte, ombres dessinées une fois, `text-shadow:none` en ligne ; repeint au redimensionnement et à l'arrivée d'une police | `scripts/lueur-peinte.js` (canevas gardés, copie d'ACME c1ba0ca) |
 | Texte posé sur un fond blanc | aucune : la lueur y est invisible (écart mesuré ≤ 20 niveaux, 3 pixels au plus au-dessus de 16) | ACME 6bcc211 ; kumo 8342968 |
 | Bouton, pastille dans l'interface | selon le projet : kumo n'en met pas (Voky, 2026-12-11 : « lorsqu'ils sont compris dans des zones qui appartiennent à l'interface […] il n'y a pas besoin d'outer glow blanc ») | kumo `docs/ui.md` |
+**Une lueur peinte posée dans la page est une vraie boîte : coupée au bord de sa zone**, sinon elle élargit la zone qui défile
+(barre en largeur, dernière ligne cachée) : coupe à la partie visible d'une zone `hidden`/`clip`, dans le repère d'un ancêtre qui
+glisse (`translate`), arrondi vers le bas, la coupe dans la clé du cache ; vérifié par la mesure des zones avec et sans lueurs
+(kumo 55184cb, b770871 : 110 écarts, liste du téléphone 265 px pour 263).
 Chaque animation vit aussi sur son propre calque (`will-change: transform`) : la scène autour n'est plus redessinée à chaque image
 (kumo 1b51800) ; sous WebKit, ce calque n'a rien gagné chez ACME.
+Avec des lueurs peintes, ce calque coûte même au bureau : kumo, calendrier en paysage, 6 à 30 ms par image gagnés sans lui
+(`will-change:auto`, 2026-12-18) ; au téléphone il reste, sa glissade passant de 22 à 32-59 ms sans lui. Se mesure par format.
 
 ## Avant de monter une page
 Toutes les causes mesurées, leurs corrections et ce qui n'a rien changé : [`causes.md`](causes.md).
