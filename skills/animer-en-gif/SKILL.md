@@ -58,6 +58,13 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
    chaque pose (bras, têtes, corps), chacune nettement différente des autres, chaque intermédiaire à mi-chemin exact de ses deux poses,
    aucune image qui répète la précédente ; jamais un balancement en petits pas égaux (les ours qui patientent de kumo : 8 pas
    égaux paraissaient la même pose pendant 8 images, 18 % de pixels changés). Remplace « début, fin, accompli » du matin même.
+   **Le cadre se mesure, la consigne ne suffit pas** (Voky, 2026-12-18, écran 3 de Projets, ACME : « on voit que le GIF il descend
+   et on voit une partie en arrière-plan qui monte. Enfin, il y a une partie verte derrière. On regarde en haut, on voit qu'il y a un
+   dédoublement de la partie du haut du GIF ») : Nano Banana 3 décale ou zoome la scène entière d'une image à l'autre (le même jour,
+   deux écrans 1 zoomaient de 1,15 à 1,3 fois malgré la consigne de cadre). Avant de poser un GIF : sur un élément fixe (arbre,
+   poteau, bâtiment), mesurer le glissement et l'échelle de chaque image contre l'image 1 (**≤ 2 px, ≤ 2 %**), et regarder les quatre
+   bords de chaque image (aucun fond découvert, aucune bande dupliquée). Un écart se recale par l'élément fixe (translation, échelle) ;
+   la consigne de cadre seule ne le retient pas. Pas encore dans `mouvement.py` : à la main d'ici là.
    **La norme des GIF (Voky, 2026-12-11, remplace « 24 images de 250 ms » du 2026-12-10)** : **8 images de 400 ms**, boucle de
    3,2 s (« désormais, on va travailler en 8 frames », « une frame dure 400 millisecondes »), par l'API payante de Nano Banana 3 seule
    (`animer-gif.py` par OpenAI est refusé ; il garde `--reposer`, la pose gratuite). Dans l'ordre :
