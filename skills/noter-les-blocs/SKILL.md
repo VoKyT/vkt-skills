@@ -1,13 +1,25 @@
 ---
 name: noter-les-blocs
-description: Faire noter sur 100, par un agent neuf, chaque bloc d'un écran d'interface (en-tête, titre, panneaux, fenêtres, décor) sur l'espace autour des textes, les tailles et « peut-il être mieux fait ? », puis corriger jusqu'à 75 partout avant de montrer à Voky. Use when une boucle de correction d'un écran d'application finit (maquette, artboard, page montée), avant de montrer un écran à Voky, ou quand Voky dit qu'un texte est trop collé, qu'un bloc peut être mieux présenté ou qu'il répète les mêmes remarques.
+description: Faire noter sur 10, par deux juges neufs par écran (UI, ce qui se voit ; UX, ce qui se comprend), chaque bloc d'un écran d'interface (en-tête, titre, panneaux, fenêtres, décor) d'après une grille écrite de 0 à 10, puis corriger jusqu'à plus de 7,5 partout avant de montrer à Voky. Use when une boucle de correction d'un écran d'application finit (maquette, artboard, page montée), avant de montrer un écran à Voky, ou quand Voky dit qu'un texte est trop collé, qu'un bloc peut être mieux présenté, qu'un bouton ne dit pas ce qu'il fait ou qu'il répète les mêmes remarques.
 ---
 
 # Noter les blocs
 
 Voky (2026-12-12) : « c'est toujours moi qui te répète des trucs. Donc il faut un vérificateur autonome […] et c'est une fois
-qu'on dépasse 75 sur 100 que là, tu me demandes mon avis ». Les contrôles mesurés (verifier, marges) disent ce qui est faux ;
-le noteur dit ce qui peut être mieux, comme Voky le dirait.
+qu'on dépasse 75 sur 100 que là, tu me demandes mon avis ». Puis (2026-12-19) : « les agents ont tendance à écrire 70 sur 100
+[…] on va rester sur 10 […] le but, c'est toujours de dépasser 7,5 sur 10 pour chaque juge […] un UI et un UX suffisent ».
+Les contrôles mesurés (verifier, marges) disent ce qui est faux ; les juges disent ce qui peut être mieux, comme Voky le dirait.
+
+## Les deux juges et leurs grilles
+
+- **Juge UI** (`grille-ui.md`) : ce qui se voit, une note par bloc. Les trois notes d'avant (espace, tailles, mieux faire)
+  disparaissent : de 0 à 7, les manuels (tableau des tailles, règles d'air, 5 % de `marges.py`, rien de coupé ni mordu, texte
+  centré ; un manquement plafonne à 6) ; de 8 à 10, « peut-il être mieux fait ? » en qualités vérifiables.
+- **Juge UX** (`grille-ux.md`) : ce qui se comprend. Chaque bouton dit ce qu'il fait, un bouton « i » les décrit, l'utilisateur
+  sait ce qui se passe et ce qui va se passer, états vides, d'attente et d'erreur expliqués, chaque signe a sa clé, aucune impasse.
+- **Notes entières de 0 à 10, seuil plus de 7,5, donc 8.** Pas de demi-point : une note sans ligne écrite redevient la note
+  moyenne qui ne dit rien. 7 = aucun défaut visible ; 8 = des qualités en plus, mesurées.
+- Une grille se change dans son fichier, jamais recopiée dans un brief ; tout changement de grille repasse l'examen (plus bas).
 
 ## La boucle
 
@@ -27,22 +39,28 @@ le noteur dit ce qui peut être mieux, comme Voky le dirait.
 2. La fiche de chaque écran : `noter-blocs.py <dossier vérifié>/<artboard>…` (kumo : `maquette/outils/`). Elle découpe chaque
    bloc (16 px autour), liste ses textes avec leur taille, les tailles hors de l'échelle du format et ses objets sous 5 %
    (`sous_5_pourcents`).
-3. Un juge par écran, simultanés, effort `medium` (Voky, 2026-12-12 ; le hook `effort-agents.py` refuse un autre effort à un agent
-   dont la description commence par « Juge »), le brief ci-dessous ; les blocs communs à plusieurs écrans (en-tête,
+3. Deux juges par écran et par format, soit quatre pour une page : `juge-ui-bureau-<écran>`, `juge-ui-telephone-<écran>`,
+   `juge-ux-bureau-<écran>`, `juge-ux-telephone-<écran>` (Voky, 2026-12-19 : « un juge UI mobile, un juge UI desktop, un juge UX
+   mobile, un juge UX desktop ») ; chacun reçoit aussi la capture de l'autre format et note la cohérence dans sa grille (même
+   contenu, mêmes boutons, mêmes fonctions), sans juge de cohérence à part. Tous simultanés, effort `medium` (Voky, 2026-12-12 ; le hook
+   `effort-agents.py` refuse un autre effort à un agent dont la description commence par « Juge » : « Juge UI <écran> », « Juge UX
+   <écran> »), le brief ci-dessous avec sa grille ; le juge UX reçoit aussi les captures des états de l'écran qui en a (aide « i »
+   ouverte, vide, attente, erreur) ; les blocs communs à plusieurs écrans (en-tête,
    titre, décor) se notent sur un seul. Il ne voit ni la conversation ni mes intentions : il juge l'écran comme Voky.
    **Seuls les blocs changés se notent** (Voky, 2026-12-13 : « on va juste changer le décor, donc t'as pas forcément besoin de revoir
    tous les éléments […] tu actives juste les juges dans les endroits qui ont été changés ») : la liste `<blocs à noter>` ne porte
    que les blocs dont le rendu a bougé depuis leur dernière note ; un écran dont aucun bloc n'a bougé n'a pas de juge.
    **Le même juge d'un tour à l'autre** (rappelé par `SendMessage` avec la nouvelle fiche, ce qui a été corrigé et les décisions
-   ajoutées) : des juges neufs à chaque tour se contredisaient (cadre ôté, remis, ôté) et plafonnaient vers 70 ; gardés, ils
-   ont passé 75 partout en trois tours (Voky, 2026-12-12 : « un juge unique pour un seul écran à la fois »).
+   ajoutées) : des juges neufs à chaque tour se contredisaient (cadre ôté, remis, ôté) et plafonnaient vers 70 sur 100 ; gardés,
+   ils ont passé 75 sur 100 partout en trois tours (Voky, 2026-12-12 : « un juge unique pour un seul écran à la fois »).
    **Fin de boucle : chaque juge nommé se ferme** (`TaskStop` par son nom), dans le passage qui rend le travail, et le rapport le
    dit ; des juges lancés par un sous-agent appartiennent à la session principale : `TaskStop` les refuse au sous-agent, qui les
    nomme dans son rendu, et le maître les ferme aussitôt (mesuré le 2026-12-18 : huit juges `juge-lj-*`) ; un juge gardé pour un tour suivant est nommé dans le rapport (Voky, 2026-12-18 : « Pourquoi il y a 10 tâches en cours ? » :
    dix juges `jugebase-*` ouverts depuis 13 h).
-4. Tout bloc sous 75 se corrige à la cause qu'il nomme, puis on reprend en 1. Un bloc à 75 ou plus garde ses remarques pour le
-   rapport. Trois tours sans passer 75 : le dire à Voky avec les notes, pas boucler.
-5. Montrer à Voky seulement quand tout est à 75 ou plus, avec le tableau des notes (bloc, trois notes, la plus basse).
+4. Tout bloc sous 8 chez l'un des deux juges se corrige à la cause qu'il nomme, puis on reprend en 1. Un bloc à 8 ou plus garde
+   ses remarques pour le rapport. Trois tours sans passer 7,5 : le dire à Voky avec les notes, pas boucler.
+5. Montrer à Voky seulement quand tout est à 8 ou plus chez les deux juges, avec le tableau des notes (bloc, note UI, note UX, la
+   ligne de chaque grille appliquée).
 
 ## Le second format reprend le premier
 
@@ -52,33 +70,33 @@ proportionnés à ses tailles, décisions de Voky), adaptés à sa largeur et à
 décisions. Voky, 2026-12-12 : « la partie mobile va aller s'inspirer et reprendre toutes les parties et tous les choix et tous les
 designs de la version desktop » (et l'inverse ; kumo : le téléphone, jugé d'abord, a servi au bureau).
 
-## Le brief du noteur
+## Le brief du juge
 
-> Tu es un auteur front-end exigeant, sans lien avec celui qui a fait l'écran. Lis `<fiche.json>`, puis regarde la capture
-> entière (`capture`) et chaque image de bloc (`image`), zoomées. Note chaque bloc de la liste `<blocs à noter>` sur 100, trois
-> notes (100 = rien à améliorer, 0 = tout à refaire) :
-> - **espace** : de l'air autour de chaque texte et de chaque champ, en largeur ET en hauteur, rien de collé à un bord, un trait,
->   un point ou un autre texte ; les éléments d'un même bloc régulièrement espacés. `sous_5_pourcents` donne les objets à moins de 5 % du plus petit côté de leur cadre (règle de Voky) : sous la note de 75 tant qu'il en reste.
-> - **tailles** : chaque texte à une valeur exacte de `echelle` (niveaux h1 à h6, chacun × 1,5 celui du dessous ; une valeur hors
->   du tableau est un défaut), le niveau qui sert le mieux l'endroit (les rôles du tableau sont des conseils, pas des cases) ;
->   deux textes d'une même ligne à la même taille sauf raison ; boutons et icônes proportionnés au texte et à l'écran.
-> - **mieux faire** : la présentation peut-elle être meilleure ? Hiérarchie, alignements, groupes, tout ce qu'on doit lire visible
->   sans défiler, cohérence avec les autres blocs, lisibilité à la taille réelle de l'écran. Tout texte se centre dans son cadre
->   (titre, pastille, paragraphe, cellule, bouton) : un texte aligné à gauche est un défaut (Voky, 2026-12-15). Sont aussi des
->   défauts : un titre de partie collé à son contenu ou trop loin de lui (l'air dessous vaut environ la moitié de sa hauteur), une ombre ou un objet qui mord sur un texte,
->   un libellé, un état ou un lien posé entre deux blocs plus près du bloc d'avant que de celui qu'il annonce (mesure les deux airs : celui du côté du bloc d'avant vaut au moins 1,5 fois l'autre ; dis à quel bloc il se rattache, pas seulement qu'il touche un voisin), un petit libellé aussi grand qu'un grand, un grand libellé posé parmi des petits, une zone nue (bande, marge, bloc de décor sans aucun objet) alors que
->   la page porte des objets de décor ailleurs (fleurs, nuages, personnages), sans besoin d'une référence (§ Design de `CLAUDE.md`).
-> Ne regarde pas le code. Rends UNIQUEMENT ce JSON : `[{"bloc", "espace", "tailles", "mieux", "a_corriger": ["<défaut précis,
-> où, de combien>"]}]`, sans complaisance : une note de 75 veut dire « je le montrerais à un client ».
+Le même brief pour les deux juges ; seuls `<UI ou UX>` et la grille changent.
+
+> Tu es un designer <UI ou UX> exigeant, sans lien avec celui qui a fait l'écran. Lis ta grille (`<grille-ui.md ou
+> grille-ux.md>`) en entier, puis `<fiche.json>`, la capture entière (`capture`) et chaque image de bloc (`image`), zoomées (juge
+> UX : aussi les captures d'états jointes). Note chaque bloc de la liste `<blocs à noter>` sur 10 (juge UX : plus le bloc
+> `écran entier`). Pour chaque bloc :
+> 1. Relève chaque défaut de ta grille et classe-le : **grave** (on ne peut plus lire ou plus agir), **visible** (Voky le voit au
+>    premier regard), **léger** (au zoom ou à la mesure). Chaque défaut dit où et de combien (px, rapport, libellé exact).
+> 2. Compte-les, puis prends la plus haute ligne de l'échelle dont toutes les conditions tiennent. Pour 8 et plus, cite la qualité
+>    mesurée qui la gagne ; sans elle, la note reste à 7.
+> `sous_5_pourcents` et `tailles_hors_echelle` de la fiche sont des défauts visibles tant qu'il en reste. Ne regarde pas le code.
+> Rends UNIQUEMENT ce JSON : `[{"bloc", "note": <entier 0 à 10>, "ligne": "<conditions de la ligne appliquée>", "comptes":
+> {"graves", "visibles", "legers"}, "qualites": ["<qualité, mesure>"], "a_corriger": ["<gravité> : <défaut précis, où, de
+> combien>"], "non_vus": ["<état non vu>"]}]`, sans complaisance : 8 veut dire « je le montrerais à un client sans rien dire ».
 
 ## L'examen du juge
 
 Le brief se teste : `evals/` (privé, jamais publié) garde dix écrans figés, huit portant chacun un défaut déjà signalé par Voky,
-deux sans défaut (les jumeaux), et leurs corrigés à part (`attendus/`, jamais montrés aux juges). Mesuré le 2026-12-16 : 6/8 puis
-7/8 après correction du brief (`resultats/`).
-- **Quand** : après tout changement du brief ci-dessous ; il mesure la non-régression sur des défauts que le brief nomme déjà.
+deux sans défaut (les jumeaux), et leurs corrigés à part (`attendus/`, jamais montrés aux juges). Mesuré le 2026-12-16 sur
+l'ancien brief sur 100 : 6/8 puis 7/8 après correction (`resultats/`). Les huit défauts sont des défauts UI : l'examen passe le juge
+UI ; le juge UX n'a pas encore de cas (le premier à poser : « Lancer la nuit maintenant », 2026-12-19). Grilles sur 10 non encore
+examinées (2026-12-19).
+- **Quand** : après tout changement du brief ou d'une grille ; il mesure la non-régression sur des défauts que le brief nomme déjà.
 - **Comment** : copier chaque `cas/<id>` trois fois dans des dossiers neutres du scratchpad (sans `evals/` dans le chemin) avec le
-  brief seul ; 30 juges `medium` simultanés (~87 k jetons chacun) écrivent `rendu.json` ; rendus copiés en
+  brief et sa grille seuls ; 30 juges `medium` simultanés (~87 k jetons chacun) écrivent `rendu.json` ; rendus copiés en
   `resultats/<date>-tN/<id>-<k>.json`, puis `python3 evals/noter-examen.py resultats/<date>-tN`. Chaque « vu » et « raté » se
   relit à la main : le tri par mots se trompe dans les deux sens (relevé du 2026-12-16).
 - **Nouvelle remarque de Voky sur un écran** : sa capture d'avant correction et sa fiche entrent en `cas/`, son corrigé en
@@ -87,7 +105,7 @@ deux sans défaut (les jumeaux), et leurs corrigés à part (`attendus/`, jamais
 
 ## Pièges
 
-- Le noteur juge l'image, pas l'intention : chaque décision de Voky (contrôles compacts, échelle des tailles, lueurs du style
+- Le juge note l'image, pas l'intention : chaque décision de Voky (contrôles compacts, échelle des tailles, lueurs du style
   maison, ordre de l'en-tête, contraintes d'un dessin) se liste dans le brief sous « ne les note PAS comme défauts », sinon il la
   note à chaque tour (kumo, 2026-12-12 : 44 px tactiles et tailles réclamés contre l'avis de Voky). Le brief commun s'écrit
   une fois dans un fichier, chaque agent reçoit seulement sa fiche et ses blocs.

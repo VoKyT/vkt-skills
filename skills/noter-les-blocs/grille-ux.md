@@ -1,0 +1,50 @@
+# Grille du juge UX : ce qui se comprend
+
+revu le : 2026-12-19
+
+Le juge UX note chaque bloc sur 10, en note entière, plus un bloc `écran entier` pour le parcours, d'après la ligne ci-dessous
+dont **toutes** les conditions tiennent (la plus haute). Il se met à la place de quelqu'un qui ouvre l'écran pour la première
+fois, sans la conversation : à chaque bouton, signe et état, il se demande « est-ce que je sais ce que ça fait, ce qui se passe et
+ce qui va se passer ? ». Il compte les défauts par gravité (définis dans le brief de `SKILL.md`), puis lit la ligne. Seuil :
+**plus de 7,5, donc 8**. Le 7 se gagne sans défaut visible ; 8 et plus demandent des qualités en plus. Règles citées : `CLAUDE.md`
+§ Vérification (« Toute application guide son utilisateur ») et § Tout signe porte sa clé.
+
+## Les défauts UX, par gravité
+
+- **Grave** (il ne peut pas faire ce pour quoi il vient, ou il se trompe) : action principale introuvable, ou dont le nom ne dit
+  pas ce qu'elle fait (« Lancer la nuit maintenant, je sais même pas il sert à quoi », 2026-12-19) ; impasse (aucun moyen
+  d'avancer ni de revenir) ; erreur sans cause ni issue (« Lecture impossible » sans dire quoi faire) ; action qu'on ne peut pas
+  défaire, sans confirmation.
+- **Visible** (il hésite) : bouton secondaire au nom vague (« OK », « Valider » sans son objet) ; signe sans clé (pastille,
+  couleur, icône seule, abréviation qui porte du sens) ou clé qui ne nomme pas tous les états ; état vide muet (liste vide sans
+  phrase ni action) ; attente de plus d'une seconde sans signe ; écran à plusieurs boutons sans bouton « i » qui les décrit ; ce
+  qui suit un clic non dit (« Proposer » : à qui, quand ?) ; étape suivante à deviner (« un créneau proposé : et après ? »,
+  agent neutre, 2026-12-16) ; fonction présente dans un format et absente de l'autre (le jour touché qui n'existait qu'au
+  téléphone, 2026-12-18).
+- **Léger** (il comprend, mais relit) : jargon ou anglicisme que l'utilisateur n'emploie pas (« sync », « token ») ; deux mots
+  pour la même chose sur l'écran ; aide « i » qui oublie un bouton ; retour d'une action trop discret (confirmation partie en
+  moins de 2 s, sans trace).
+
+Un état que le juge n'a pas sous les yeux (vide, attente, erreur, aide « i » ouverte) n'est pas un défaut : il le liste dans
+`non_vus`, et la note s'arrête à 8 tant qu'un état de l'écran reste non vu.
+
+## L'échelle
+
+| note | ce qu'elle vaut | conditions (toutes) | référence |
+|---|---|---|---|
+| 0 | inutilisable | on ne comprend pas à quoi sert le bloc ni comment s'en servir | écran sans titre ni libellé, que des icônes muettes |
+| 1 | perdu | 3 défauts graves ou plus | boutons aux noms internes, erreur muette, aucune issue |
+| 2 | bloquant | 2 défauts graves | « Lancer la nuit maintenant » incompris et une erreur sans issue |
+| 3 | trompeur | 1 défaut grave et 3 visibles ou plus | action principale incomprise, pastilles sans clé, liste vide muette, pas de « i » |
+| 4 | risqué | 1 défaut grave, 2 visibles au plus | « Lancer la nuit maintenant » seul défaut grave, le reste clair |
+| 5 | hésitant | aucun grave, 3 visibles ou plus | pastilles de couleur sans clé, « Valider » sans objet, attente sans signe |
+| 6 | presque clair | aucun grave, 1 ou 2 visibles ; ou aucun visible et 4 légers ou plus | une seule pastille sans clé sur un écran par ailleurs clair |
+| 7 | clair | aucun grave ni visible, 3 légers au plus | tout se comprend, mais « sync » et une confirmation trop brève font relire |
+| 8 | guidé (seuil) | aucun grave ni visible, 1 léger au plus ; **et** l'écran dit où l'on est, ce qu'on peut y faire et ce qui vient ensuite (titre, phrase d'aide ou bouton « i » qui décrit chaque bouton) ; **et** chaque bouton dit son effet par son nom (verbe et objet) | un écran dont le « i » ouvre la description de chacun de ses boutons, et dont le bouton principal dit « Proposer ce créneau » |
+| 9 | rassurant | aucun défaut ; chaque état de l'écran (vide, attente, erreur, réussite) vu, avec sa phrase et son action ; chaque signe a sa clé visible à côté ; chaque action dit ce qui va se passer avant le clic et confirme après | Gmail : « Message envoyé » avec « Annuler » juste après l'envoi |
+| 10 | évident | 9, **et** un débutant ferait le parcours de bout en bout sans aide ni hésitation, **et** le juge ne trouve rien à proposer | le paiement Stripe Checkout : chaque champ expliqué, chaque erreur dit sa cause et sa correction sur place |
+
+## Ce que le juge rend
+
+La note entière, le texte de sa ligne (`ligne`), la preuve (les défauts comptés par gravité, chacun avec le libellé ou le signe
+en cause et la question que l'utilisateur se pose, et pour 8 et plus les qualités constatées), les états non vus.

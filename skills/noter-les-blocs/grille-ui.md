@@ -1,0 +1,54 @@
+# Grille du juge UI : ce qui se voit
+
+revu le : 2026-12-19
+
+Le juge UI note chaque bloc sur 10, en note entière, d'après la ligne ci-dessous dont **toutes** les conditions tiennent (la
+plus haute). Il compte d'abord les défauts par gravité (graves, visibles, légers : définis dans le brief de `SKILL.md`), puis lit
+la ligne. Seuil : **plus de 7,5, donc 8**. Les anciennes notes « espace », « tailles » et « mieux faire » n'existent plus à
+part (Voky, 2026-12-19 : « une belle UI, c'est une UI qui respecte un minimum de padding et des tailles convenables […] mieux
+faire, c'est plutôt le travail du juge UI qui doit définir ces normes entre 0 et 10 ») :
+- **0 à 7 : les manuels.** Tailles : le tableau à six niveaux de `CLAUDE.md` § Design (une taille hors tableau est un défaut).
+  Air : les règles de `CLAUDE.md` § Design et la marge de 5 % mesurée par `marges.py` (fiche : `sous_5_pourcents`). Un seul
+  manquement plafonne la note à 6 ; 7 = tout conforme, sans défaut visible.
+- **8 à 10 : « peut-il être mieux fait ? »**, en qualités vérifiables : hiérarchie lisible d'un coup d'œil, rythme régulier des
+  espacements, équilibre des masses, décor qui habille les vides, cohérence bureau / téléphone.
+
+## Les défauts UI, par gravité
+
+- **Grave** (on ne peut plus lire) : texte coupé ou tronqué (« … »), texte mordu par une ombre, une lueur ou un objet (« Le prix »
+  rendu transparent par son nuage, 2026-12-15), contraste du texte sous 3:1, contenu qui sort de son cadre ou de l'écran
+  (défilement horizontal), carte qui pousse un autre bloc hors de sa place (carte « Lecture impossible » qui poussait le jour sous
+  la pagination, 2026-12-18).
+- **Visible** (Voky le voit au premier regard) : objet de `sous_5_pourcents` (moins de 5 % du plus petit côté de son cadre),
+  texte ou champ collé à un bord, un trait, un point ou un autre texte (en largeur ou en hauteur), deux textes d'une même ligne à
+  deux tailles sans raison, texte à lire hors de vue sans défiler,
+  taille de `tailles_hors_echelle` (hors du tableau de `CLAUDE.md` § Design), texte non centré dans son cadre (sauf les entrées
+  d'un menu, collées à gauche), titre de partie collé à son contenu (air dessous sous le quart de sa hauteur) ou trop loin (plus
+  que sa hauteur), libellé plus près du bloc d'avant que de celui qu'il annonce (mesurer les deux airs : celui du côté du bloc d'avant vaut
+  au moins 1,5 fois l'autre ; dire à quel bloc il se rattache), petit libellé
+  aussi grand qu'un grand, grand libellé posé parmi des petits, zone nue alors que la page porte du décor ailleurs, contraste
+  entre 3:1 et 4,5:1, choix du premier format non repris par le second (bureau ou téléphone).
+- **Léger** (au zoom ou à la mesure) : éléments semblables espacés à plus de 2 px d'écart l'un de l'autre, alignement décalé de
+  1 à 4 px, air sous un titre de partie entre le quart et les 4 dixièmes de sa hauteur ou entre 6 dixièmes et sa hauteur,
+  icône ou bouton un peu hors de proportion avec son texte, ombre ou lueur plus forte que celles des autres blocs.
+
+## L'échelle
+
+| note | ce qu'elle vaut | conditions (toutes) | référence |
+|---|---|---|---|
+| 0 | bloc absent | le bloc ne s'affiche pas, ou son contenu est caché en entier | image manquante, bloc blanc |
+| 1 | à refaire | 3 défauts graves ou plus | trois textes coupés dans un même panneau |
+| 2 | cassé | 2 défauts graves | texte tronqué et ombre qui mord le paragraphe dessous (cas c09) |
+| 3 | cassé par endroits | 1 défaut grave et 3 visibles ou plus | carte « Lecture impossible » qui pousse le jour, titre à gauche, libellés serrés |
+| 4 | gênant | 1 défaut grave, 2 visibles au plus | « Le prix » transparent sous son nuage, le reste propre |
+| 5 | brouillon | aucun grave, 3 visibles ou plus | titre à gauche (c03), « Trouver un moment » collé aux trois carrés (c01), zone nue (c07) |
+| 6 | presque | aucun grave, 1 ou 2 visibles ; ou aucun visible et 4 légers ou plus | un seul titre « super proche du haut de son cadre » (c04) |
+| 7 | propre | aucun grave ni visible, 3 légers au plus | rien ne se remarque au premier regard ; au zoom, deux écarts de 4 px et une icône un peu grande |
+| 8 | soigné (seuil) | aucun grave ni visible, 1 léger au plus ; **et** hiérarchie lisible d'un coup d'œil (titre, contenu, action, dans cet ordre de taille) ; **et** rythme régulier : les éléments semblables à écart égal (2 px près), chaque air dans sa règle (5 %, moitié de hauteur sous un titre, rapport 1,5) | un panneau dont le titre h4, la liste h5 et la note h6 se lisent dans l'ordre, lignes à écart égal, l'air sous le titre à la moitié de sa hauteur |
+| 9 | exemplaire | 8, aucun défaut ; **et** équilibre des masses (aucun côté du bloc ne pèse plus que l'autre, pas de pavé dense à côté d'un vide) ; **et** le décor habille les vides sans mordre ni charger ; **et** même bloc cohérent au bureau et au téléphone (mêmes groupes, couleurs et boutons, à l'échelle près) | une liste de créneaux aux lignes égales, un nuage dans la marge libre, identique au bureau et au téléphone |
+| 10 | référence | 9, **et** le juge ne trouve rien à proposer, **et** le bloc pourrait servir de modèle aux autres blocs de l'application | la vue Jour de l'app Calendrier d'iOS : hiérarchie, air et alignements sans un écart |
+
+## Ce que le juge rend
+
+La note entière, le texte de sa ligne (`ligne`), la preuve (les défauts comptés par gravité, chacun avec où et de combien, et
+pour 8 et plus les qualités constatées avec leurs mesures).

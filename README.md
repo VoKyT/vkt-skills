@@ -74,7 +74,7 @@ The dots say what a run costs in tokens: ●○○ little more than a normal exc
 | `animer-en-gif` | Animates an isolated element in place as a GIF, keeps the still for reduced motion, and handles scroll-in reveals. | ●●○ | yes |
 | `verifier-montage` | Checks an assembled page (titles, glows, cut images, GIFs, text, buttons) in a loop until zero defects. | ●●○ | no |
 | `lueurs-sans-lenteur` | Keeps every white glow of a page without slowing it down, Safari first: glows baked into image and animation files, card and text glows painted once, frame rate measured under WebKit. A glow is never removed for speed. | ●○○ | no |
-| `noter-les-blocs` | Has fresh agents score every block of a screen out of 100 (spacing, text sizes, could it be done better) and fixes until all reach 75, before I see it. | ●●○ | no |
+| `noter-les-blocs` | Has two fresh judges per screen and format (UI: what is seen, UX: what is understood) score every block out of 10 against written grids, and fixes until all score above 7.5, before I see it. | ●●○ | no |
 | `tester-comme-qa` | Tests every feature built or fixed in my place, like a QA engineer: one tester agent drives my Chrome, writes path, expected and observed result, screenshot and status for desktop and phone, and never types credentials or presses a button that costs. I only judge taste. | ●●○ | no |
 | `orchestrer-pages` | Runs several pages through the chain with one agent per page and a checker. | ●●● | yes |
 | `redecrire-un-ecran` | Removes blocks from a generated screen by describing it again and regenerating from the words. | ●●○ | yes |
