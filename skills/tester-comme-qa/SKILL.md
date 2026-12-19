@@ -96,7 +96,8 @@ playwright-cli $S close                         # toujours, même après un KO
 - `find` ne trouve rien : l'élément n'a pas ce texte à l'écran (un menu replié n'a que son icône). `snapshot` donne son vrai nom ; en dernier
   recours, un clic aux coordonnées : `mousemove <x> <y>`, `mousedown`, `mouseup`.
 - **Texte coupé ou qui sort de son cadre** : `scrollWidth > clientWidth` ne donne que des suspects (une lueur, un bord arrondi suffisent) ; chaque
-  suspect se capture seul (`screenshot "<sélecteur CSS>"`) et le `KO` se décide sur l'image (2026-12-20 : 4 pages signalées, 1 vraie).
+  suspect se capture seul (`screenshot "<sélecteur CSS>"`) et le `KO` se décide sur l'image (2026-12-20 : 4 pages signalées, 1 vraie). Un libellé
+  écrit en CSS (`::before`) échappe à toute mesure : regarder les tableaux et les cartes au téléphone.
 - Changer de page : `goto <url>`. Une boucle de plus de 15 pages se lance en arrière-plan (Bash coupe à 2 min) ; scripts d'appoint à côté des captures.
 - Capture de l'écran visible d'abord ; `--full-page` seulement pour juger la page entière (lourde à lire).
 - Chaque capture se regarde (outil Read) avant d'écrire `OK` ; durée du clic à l'état attendu notée quand la demande en parle.
