@@ -7,7 +7,7 @@ pas les mêmes notions de couleur. Et même la notion de décor aussi […] Tu a
 concernant le thème ». Cause : le montage avait repris l'habit nu d'une maquette filaire (places validées) au lieu de celui de la page.
 Mesuré : 3 pastilles contre 15 au témoin, 0 titre en plaque sur 7, part du rouge du profil divisée par 3,8.
 
-Qui le rejoue : un agent neuf (effort high, lecture seule) dès qu'une partie d'une page est remontée hors de son habit d'origine
+Qui le rejoue : un agent neuf (`sonnet`, effort `high`, lecture seule) dès qu'une partie d'une page est remontée hors de son habit d'origine
 (nouvelle disposition, maquette filaire, page refaite), avant de la montrer ; il compare au témoin d'avant, au mobile et aux autres pages
 de la série. Exemple de rapport : `acme-site`, demande `PROMPT-20261211-001`.
 

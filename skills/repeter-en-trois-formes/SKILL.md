@@ -54,7 +54,7 @@ entre deux objets, dans le rendu.*
    hauteur, symétrie). *Fini : trois boîtes par objet.*
 3. **Isoler chacun** : skill `isoler-par-redessin` (Codex, l'API quand il est plein), posé à l'échelle de la page
    par `poser.py`, alpha nettoyé. *Fini : trois images par objet, regardées sur orange, à l'échelle de la page.*
-4. **Vérifier les formes** : un agent vérificateur neuf (effort `high`) répond, par objet, « les trois formes sont-elles
+4. **Vérifier les formes** : un agent vérificateur neuf (`sonnet`, effort `high`) répond, par objet, « les trois formes sont-elles
    différentes ? », sortie écrite dans un fichier (`verdict.md`) ; une forme jugée trop proche se refait (étape 2).
    *Fini : verdict écrit, aucune paire trop proche.*
 5. **Capturer** l'artboard composé sans les formes : ciel, bande du sol, décor, nuage-titre, interface (rendu du projet).

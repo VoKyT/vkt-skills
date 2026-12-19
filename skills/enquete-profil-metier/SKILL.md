@@ -69,7 +69,7 @@ profils d'ACME, le 2026-11-26.
 
 ## 1. Le chercheur
 
-- Brief « Chercheur », effort `medium`. Chacun écrit dans son seul dossier, ses scripts compris : deux chercheurs qui posaient leurs
+- Brief « Chercheur », `sonnet`, effort `high`. Chacun écrit dans son seul dossier, ses scripts compris : deux chercheurs qui posaient leurs
   outils dans un dossier commun se sont écrasés l'un l'autre.
 - Malt, Toptal et Go Fractional refusent la lecture automatique : la page se lit par WebFetch, qui rend un résumé, et le rapport
   le dit ; une page non lue ne se cite pas.
@@ -77,7 +77,8 @@ profils d'ACME, le 2026-11-26.
 
 ## 2. Le vérificateur neuf
 
-- Lancé dès qu'un chercheur rend, sans attendre les autres ; brief « Vérificateur », effort `high`.
+- Lancé dès qu'un chercheur rend, sans attendre les autres ; brief « Vérificateur »,
+  `opus`, effort `medium`.
 - Il relit lui-même au moins trois pages citées : ce qu'un rapport attribue à une page est une affirmation (un délai de
   présentation pris pour un délai de démarrage, un chiffre d'affaires de freelance pris pour un budget client).
 - Un point juridique soulevé se lit sur une source officielle (`code.travail.gouv.fr`, `service-public.gouv.fr`, `legifrance.gouv.fr`)
@@ -100,7 +101,7 @@ profils d'ACME, le 2026-11-26.
 
 ## 4. Le rédacteur
 
-- Brief « Rédacteur », effort `medium`. Le bloc commun de « Pages de profil » (titres, étapes de l'arrivée, cadre, comparatif)
+- Brief « Rédacteur », `sonnet`, effort `high`. Le bloc commun de « Pages de profil » (titres, étapes de l'arrivée, cadre, comparatif)
   s'écrit une fois : le brief le donne pour que le rédacteur ne le redise pas.
 - *Fini quand : le fichier porte `## FR`, `## EN` et `## Choix et doutes`, chaque clé dans l'ordre, chaque commentaire sur la ligne
   de sa clé.* Le garde-fou passe à l'étape 5, sur les fichiers de contenu : « Choix et doutes » peut nommer un logiciel.
@@ -110,7 +111,7 @@ profils d'ACME, le 2026-11-26.
 - Ce que l'écran 2 d'une page de profil montre s'écrit avant toute image (Voky, 2026-12-01 : « il faudra redemander cet
   algorithme » pour un profil neuf) : par section, le nombre de cases, les clés de texte de chaque case et la scène fixe de son
   image. Huit sections : les sept du bloc commun (« Vos questions », « Titre 7 », est une section à part entière, Voky 2026-12-01) et « Le prix » (« Titre du prix » : le TJM en vedette, avec les formats, l'essai et
-  la facturation ; « Le cadre » garde le lieu, le contrat et les garanties), une par image de l'écran 2 en quatre (`maquette-par-reference`). Brief « Schématiseur », effort `medium`, un agent neuf par profil, après la validation de ses textes ; le premier profil
+  la facturation ; « Le cadre » garde le lieu, le contrat et les garanties), une par image de l'écran 2 en quatre (`maquette-par-reference`). Brief « Schématiseur », `opus`, effort `medium`, un agent neuf par profil, après la validation de ses textes ; le premier profil
   seul, puis les autres ensemble, le brief corrigé de ce que la première relecture a appris.
 - Le brief ne donne aucune scène en exemple : un exemple de Voky ne s'écrit pas, il serait recopié.
 - Rangement : `python3 ${CLAUDE_SKILL_DIR}/scripts/fusionne.py --schemas <slug>-schemas.md refonte/contenu/profils.md "<nom>"`,
@@ -127,7 +128,7 @@ profils d'ACME, le 2026-11-26.
 - Un agent par profil, jamais un par section : un rédacteur qui voit toutes les sections évite les redites entre elles et garde les
   motifs d'une section à l'autre ; six agents qui ne se voient pas en feraient plus (Voky, 2026-12-01, « 11a » ; 36 agents coûteraient
   environ 3 millions de jetons contre 850 000).
-- Un relecteur neuf par profil relit section par section (brief « Relecteur », effort `high`) quand un défaut a été vu ou qu'un profil
+- Un relecteur neuf par profil relit section par section (brief « Relecteur », `opus`, effort `medium`) quand un défaut a été vu ou qu'un profil
   neuf arrive ; mesuré : un agent de ce coût ≈ 100 000 à 140 000 jetons, la réflexion plus que la lecture.
 
 ## 5. Le maître fusionne

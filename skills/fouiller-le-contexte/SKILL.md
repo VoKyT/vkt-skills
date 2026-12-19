@@ -20,7 +20,7 @@ générique.
 4. **La fiche de contexte** (`contexte.md`, à côté du prompt) : 5 à 12 lignes, chaque fait suivi de sa source (chemin) ; une lecture
    du maître se marque « lecture, non écrite ».
 5. **L'inventaire des objets, par un agent neuf** (Voky, 2026-12-09 : « il y a un agent qui récupère l'image initiale et qui décrit
-   tous les objets qu'il y a à l'intérieur ») : la fiche faite, un agent (effort medium) ouvre l'image de départ, la regarde en
+   tous les objets qu'il y a à l'intérieur ») : la fiche faite, un agent (`sonnet`, effort `high`) ouvre l'image de départ, la regarde en
    recadrages agrandis et rend chaque objet visible, même petit : forme, couleurs, rendu, place, état (combien de coches, ce que
    tient le personnage, où il regarde), avec un nom anglais court pour le prompt ; il ne propose aucune animation. Brief :
    `exemples/qa-engineer/brief-inventaire.md`.

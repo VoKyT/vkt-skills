@@ -1,4 +1,4 @@
-# Brief de l'agent qui choisit les objets (à remplir, puis à donner tel quel à un agent neuf, effort medium)
+# Brief de l'agent qui choisit les objets (à remplir, puis à donner tel quel à un agent neuf, `sonnet`, effort `medium`)
 
 Tu travailles pour Voky, qui fait dessiner par une IA d'images les maquettes de <l'application : ce qu'elle fait, pour qui>, dans un
 style kawaii et chibi à contours noirs. Chaque bloc et chaque fenêtre de l'application s'habille d'un objet du champ lexical de

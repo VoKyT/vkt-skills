@@ -48,7 +48,7 @@ bien, tu mets ces 10 mêmes objets dans toutes les autres pages […] t'es pas o
 ## Les étapes
 4. **Les 50 mots** : `scripts/mots.py <sujet> --n 50` (JeuxDeMots, LIRMM ; poids = vitesse à laquelle les joueurs y pensent). Pas 20 :
    les premiers mots sont souvent abstraits, et 20 mots donnaient des doublons (Voky : « on va pas se limiter à 20 mots, mais plutôt 50 »).
-5. **Le choix, par un agent neuf** (effort medium) : `brief-choix.md` rempli (sujet, `blocs.json`, les 50 mots, les objets déjà validés).
+5. **Le choix, par un agent neuf** (`sonnet`, effort `medium`) : `brief-choix.md` rempli (sujet, `blocs.json`, les 50 mots, les objets déjà validés).
    Il rend un tableau rôle → objet.
 6. **Je relis** le tableau : doublons et paires les plus proches nommées, visage retiré du décor, porte-titre unique ; puis j'écris
    `maquette/objets/<app>.json` et je lance `scripts/objets.py verifier maquette/objets/<app>.json maquette/blocs/<app>.json` jusqu'au

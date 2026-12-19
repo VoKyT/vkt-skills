@@ -22,7 +22,7 @@ un agent qui teste […] tu dois faire vraiment comme un QA engineer ». Voky n'
 - **Avant de lancer le testeur sur une page derrière une connexion**, vérifier dans l'onglet que la session existe (l'API du site
   répond autre chose que 401) ; sinon le testeur se connecte lui-même (garde-fou « Connexion » ci-dessous), sans le demander à
   Voky (2026-12-18 : 16 tests laissés `BLOQUÉ` et Voky prié de se connecter, alors qu'un clic suffisait).
-- Effort `medium` (tous les agents, Voky 2026-12-19), brief borné en durée (§ Agents de `CLAUDE.md`).
+- Modèle et effort : `sonnet`, effort `medium` ; brief borné en durée (§ Agents de `CLAUDE.md`).
 
 ## Le fichier de tests du projet
 

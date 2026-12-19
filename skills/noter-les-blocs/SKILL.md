@@ -42,9 +42,9 @@ Les contrôles mesurés (verifier, marges) disent ce qui est faux ; les juges di
 3. Deux juges par écran et par format, soit quatre pour une page : `juge-ui-bureau-<écran>`, `juge-ui-telephone-<écran>`,
    `juge-ux-bureau-<écran>`, `juge-ux-telephone-<écran>` (Voky, 2026-12-19 : « un juge UI mobile, un juge UI desktop, un juge UX
    mobile, un juge UX desktop ») ; chacun reçoit aussi la capture de l'autre format et note la cohérence dans sa grille (même
-   contenu, mêmes boutons, mêmes fonctions), sans juge de cohérence à part. Tous simultanés, effort `medium` (Voky, 2026-12-12 ; le hook
-   `effort-agents.py` refuse un autre effort à un agent dont la description commence par « Juge » : « Juge UI <écran> », « Juge UX
-   <écran> »), le brief ci-dessous avec sa grille ; le juge UX reçoit aussi les captures des états de l'écran qui en a (aide « i »
+   contenu, mêmes boutons, mêmes fonctions), sans juge de cohérence à part. Tous simultanés, modèle et effort de leur
+   rôle fixe (`opus`, effort `medium`, `opus`, effort `medium` ; description « Juge UI <écran> »,
+   « Juge UX <écran> »), le brief ci-dessous avec sa grille ; le juge UX reçoit aussi les captures des états de l'écran qui en a (aide « i »
    ouverte, vide, attente, erreur) ; les blocs communs à plusieurs écrans (en-tête,
    titre, décor) se notent sur un seul. Il ne voit ni la conversation ni mes intentions : il juge l'écran comme Voky.
    **Seuls les blocs changés se notent** (Voky, 2026-12-13 : « on va juste changer le décor, donc t'as pas forcément besoin de revoir

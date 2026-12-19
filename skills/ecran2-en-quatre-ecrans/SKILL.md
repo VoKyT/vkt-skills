@@ -64,7 +64,7 @@ suivie, donc absente d'un worktree : travail dans `paillasse/ecran2-<slug>/` du 
    profil continue, et le rapport du matin montre ses 4 tranches à Voky. *Fini : sur orange sans voisin ni liseré ; posé sans
    toucher carte ni texte.*
 9. **Page complète** FR et EN. *Fini : suite verte ; écran 1, écran du bas, mobile et autres profils inchangés (empreintes).*
-10. **Thème** : un agent neuf (`high`) suit `verifier-montage/theme-de-la-page.md` (14 points) sur les captures des 4 écrans.
+10. **Thème** : un agent neuf (`sonnet`, effort `high`) suit `verifier-montage/theme-de-la-page.md` (14 points) sur les captures des 4 écrans.
     *Fini : 14 points conformes.*
 11. **Animations** (skill `animer-en-gif`) : les places au champ `anime` vrai du fichier de places, 8 images de 400 ms par Nano Banana 3.
     Arborescence : `<anim>/<nom>/prompt.txt`, `contexte.md`, `original-source.png` (l'image fixe), `planche.png`, `sortie/element.webp`.

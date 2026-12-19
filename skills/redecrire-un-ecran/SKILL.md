@@ -25,7 +25,7 @@ qualité, complexité, lanceur. Seule la description change.
 
 ## Étapes
 
-1. **Un agent neuf décrit la nouvelle page.** Un agent par écran (Opus, effort `medium`), lancés ensemble s'il
+1. **Un agent neuf décrit la nouvelle page.** Un agent par écran (`sonnet`, effort `high`), lancés ensemble s'il
    y a plusieurs écrans. Il n'a pas la conversation, donc il voit l'image telle qu'elle est. Son brief suit
    [`brief.md`](brief.md). Fini quand le fichier de description est écrit et que l'agent l'a relu sans mot interdit.
 2. **Le maître relit la description.** Retirer toute tournure qui nomme ce qui part (« the old … card ») et
