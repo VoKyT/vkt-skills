@@ -1,38 +1,64 @@
 ---
 name: tester-comme-qa
-description: Tester à la place de Voky, comme un QA engineer, chaque fonctionnalité créée ou corrigée, dans son Chrome (claude-in-chrome), par un seul agent testeur, d'après un fichier de tests du projet (chemin, attendu, obtenu, capture, statut). Use when une fonctionnalité est livrée sur l'aperçu ou le serveur de dev, avant de la montrer à Voky, ou quand Voky dit « teste » ou « essaie à ma place ».
+description: Tester à la place de Voky, comme un QA engineer, chaque fonctionnalité créée ou corrigée, avec deux navigateurs : Playwright, plusieurs testeurs à la fois, pour tout ce qui ne demande pas son vrai compte ; son Chrome (claude-in-chrome), une session à la fois, pour le parcours connecté ; d'après un fichier de tests du projet (chemin, attendu, obtenu, capture, statut). Use when une fonctionnalité est livrée sur l'aperçu ou le serveur de dev, avant de la montrer à Voky, ou quand Voky dit « teste » ou « essaie à ma place ».
 ---
 
 # Tester comme un QA
 
-Voky (2026-12-18) : « C'est toi qui dois tester à ma place […] tu n'auras droit qu'à un seul navigateur à la fois […] il faudra
-un agent qui teste […] tu dois faire vraiment comme un QA engineer ». Voky n'essaie plus : seul un constat de goût lui revient.
+Voky (2026-12-18) : « C'est toi qui dois tester à ma place […] il faudra un agent qui teste […] tu dois faire vraiment comme un QA
+engineer ». Voky n'essaie plus : seul un constat de goût lui revient.
 
 ## Quand
 
 - Fin de chaque fonctionnalité créée ou corrigée, une fois l'aperçu ou le serveur de dev à jour, avant de la montrer à Voky.
 - Voky dit « teste », « essaie à ma place ».
 
+## Quel navigateur
+
+Voky (2026-12-20) : « tu définis d'un côté quand est-ce qu'on va utiliser Claude in Chrome et quand est-ce qu'on va utiliser Playwright ».
+Une question par test : **faut-il le vrai compte de Voky ou de vraies données ?**
+
+| Le test | Navigateur |
+|---|---|
+| Page publique : liens, menu, textes, deux langues, formulaire jusqu'au bouton | Playwright |
+| Téléphone 393 × 852, balayage de largeurs, débordements, tailles de texte | Playwright (taille exacte ; Chrome ne descend pas sous 1 426 px) |
+| Safari (`--browser=webkit`), réseau coupé, mouvement réduit | Playwright, le seul qui sache |
+| États rares d'un écran connecté : vide, erreur, session expirée, liste pleine | Playwright, API simulée (mode simulé du projet, ou `route`) |
+| Connexion Google ou Microsoft, consentement, choix du compte | Chrome : Google refuse les navigateurs automatisés |
+| Le parcours connecté avec les vraies données, l'effet chez un tiers (Google Agenda) | Chrome |
+
+- **Playwright d'abord, Chrome pour le reste** : une fonctionnalité connectée se découpe, ses états et ses formats simulés en Playwright,
+  un seul passage court en Chrome pour prouver le vrai chemin. Un écran simulé ne prouve jamais que la vraie API répond.
+- Doute : Playwright, et l'entrée dit ce qui reste à voir en Chrome.
+
 ## Qui
 
-- **Un seul agent testeur à la fois pilote le Chrome de Voky** : l'extension sert un navigateur, et les agents d'une session
-  partagent ses onglets. Les autres agents restent hors du navigateur ; le maître lance le testeur et lit son rendu.
-- Parallèle : la capture d'un onglet resté derrière sort bien (mesuré le 2026-12-18) ; des clics simultanés dans deux onglets,
-  non mesurés : un testeur à la fois tant que ce n'est pas mesuré.
-- **Avant de lancer le testeur sur une page derrière une connexion**, vérifier dans l'onglet que la session existe (l'API du site
-  répond autre chose que 401) ; sinon le testeur se connecte lui-même (garde-fou « Connexion » ci-dessous), sans le demander à
-  Voky (2026-12-18 : 16 tests laissés `BLOQUÉ` et Voky prié de se connecter, alors qu'un clic suffisait).
-- Modèle et effort : `sonnet`, effort `medium` ; brief borné en durée (§ Agents de `CLAUDE.md`).
+- **Playwright : autant de testeurs que de groupes de pages sans lien, jusqu'à 8 navigateurs sur la machine** (mesuré le 2026-12-20 :
+  1 page en 5 s, 8 ensemble en 14 s, 0,5 Go chacun). Agent `testeur-playwright`, qui porte son modèle, son effort et ce skill.
+- **Chrome : une seule session à la fois, chacune son tour**, tenu par le hook `tour-chrome.py` :
+  - le premier geste prend Chrome ; une autre session est refusée et apprend qui l'a ;
+  - elle lance `python3 ~/.claude/bin/tour-chrome.py attendre` **en arrière-plan** : la commande finit quand son tour vient, ce qui la
+    réveille ; pendant ce temps elle fait ses tests Playwright ;
+  - **`python3 ~/.claude/bin/tour-chrome.py rendre` est le dernier geste de tout passage en Chrome** ; oublié, le tour se libère après
+    10 min sans geste. `etat` dit qui l'a et qui attend.
+- Testeur Chrome : un agent général, `sonnet`, effort `medium`, un seul par session (ses agents partagent
+  les onglets). Outils `claude-in-chrome` absents de la session : ses tests passent à une session qui les a, dits `BLOQUÉ` sinon.
+- **Avant de lancer le testeur Chrome sur une page derrière une connexion**, vérifier dans l'onglet que la session existe (l'API du site
+  répond autre chose que 401) ; sinon la session principale la fait (garde-fou « Connexion » ci-dessous), sans le demander à Voky (2026-12-18 :
+  16 tests laissés `BLOQUÉ` et Voky prié de se connecter, alors qu'un clic suffisait).
+- Brief borné en durée (§ Agents de `CLAUDE.md`).
 
 ## Le fichier de tests du projet
 
 `TESTS_QA.md` à la racine (index de liens, créé au premier test et dit), une page par jour `tests_qa/<AAAA-MM-JJ>.md`, comme
-`TACHES_IA.md` et `taches_ia/`. Relu juste avant d'être écrit. Les captures (`tests_qa/captures/`) restent hors de git : la ligne
+`TACHES_IA.md` et `taches_ia/`. Relu juste avant d'être écrit. **Plusieurs testeurs ensemble : un fichier chacun**,
+`tests_qa/<AAAA-MM-JJ>-<groupe>.md`, sinon l'un écrase l'autre. Les captures (`tests_qa/captures/`) restent hors de git : la ligne
 va dans `.gitignore` au premier test (64 Mo au premier passage, acme-site, 2026-12-18). Une entrée par test :
 
 ```markdown
 ### <fonctionnalité> · <bureau | téléphone>
 - ID : PROMPT-<AAAAMMJJ>-<NNN>
+- Navigateur : Playwright | Playwright (Safari) | Playwright (API simulée) | Chrome
 - Chemin : <URL directe>
   1. <clic, saisie…>
   2. …
@@ -41,7 +67,7 @@ va dans `.gitignore` au premier test (64 Mo au premier passage, acme-site, 2026-
 - Statut : À TESTER | OK | KO | BLOQUÉ
 ```
 
-- Le testeur écrit les entrées **avant de tester**, d'après la demande (`PROMPTS_IA.md`) et le plan (`taches_ia/`).
+- Le testeur crée son fichier s'il manque et écrit les entrées **avant de tester**, d'après la demande (`PROMPTS_IA.md`) et le plan (`taches_ia/`).
 - Format : bureau et téléphone par défaut (mêmes fonctions aux deux) ; un seul format se justifie dans l'entrée.
 - Attendu **observable** : un texte, un état, une durée ; « ça marche » n'est pas un attendu.
 - Les semblables ont leur entrée : autres états (erreur, vide, chargé), états combinés (carte d'erreur sur le contenu le plus
@@ -49,7 +75,35 @@ va dans `.gitignore` au premier test (64 Mo au premier passage, acme-site, 2026-
 - Statuts : `OK` ; `KO` (défaut renvoyé à l'agent qui l'a fait, avec capture et scénario) ; `BLOQUÉ` (connexion demandée,
   « Blocked » après deux tentatives).
 
-## Comment tester
+## Comment tester avec Playwright
+
+Outil : `playwright-cli`, une commande par geste, un navigateur nommé par testeur. Lancé depuis `tests_qa/captures/` (ses fichiers
+tombent dans le dossier courant).
+
+```bash
+S=-s=<groupe>                                   # un nom par testeur : il garde son navigateur à lui
+playwright-cli $S open <url>                    # Safari : open --browser=webkit <url>
+playwright-cli $S resize 393 852                # bureau : 1440 900
+playwright-cli $S find "<texte>"                # rend la référence (e12, f65e13) d'un élément visible ; snapshot : toute la page, plus long
+playwright-cli $S click e12                     # fill e7 "<texte>", press Escape, hover, select…
+playwright-cli $S --raw eval '() => document.documentElement.scrollWidth - innerWidth'   # > 0 : débordement ; --raw : la valeur seule
+playwright-cli $S console error                 # une erreur rouge est un KO
+playwright-cli $S screenshot --filename=<nom>.png
+playwright-cli $S close                         # toujours, même après un KO
+```
+
+- `route "<motif>" --body=… --status=…` simule une réponse ; `network-state-set offline` coupe le réseau. `playwright-cli --help <commande>`.
+- `find` ne trouve rien : l'élément n'a pas ce texte à l'écran (un menu replié n'a que son icône). `snapshot` donne son vrai nom ; en dernier
+  recours, un clic aux coordonnées : `mousemove <x> <y>`, `mousedown`, `mouseup`.
+- **Texte coupé ou qui sort de son cadre** : `scrollWidth > clientWidth` ne donne que des suspects (une lueur, un bord arrondi suffisent) ; chaque
+  suspect se capture seul (`screenshot "<sélecteur CSS>"`) et le `KO` se décide sur l'image (2026-12-20 : 4 pages signalées, 1 vraie).
+- Changer de page : `goto <url>`. Une boucle de plus de 15 pages se lance en arrière-plan (Bash coupe à 2 min) ; scripts d'appoint à côté des captures.
+- Capture de l'écran visible d'abord ; `--full-page` seulement pour juger la page entière (lourde à lire).
+- Chaque capture se regarde (outil Read) avant d'écrire `OK` ; durée du clic à l'état attendu notée quand la demande en parle.
+- **Même parcours joué deux fois : il devient un script** du projet, rejoué sans agent.
+- Pièges : `reference/playwright.md`.
+
+## Comment tester dans Chrome
 
 1. Lire `reference/chrome.md`. `list_connected_browsers`, puis `select_browser` selon sa table, sans question.
 2. Un onglet neuf par passage (`tabs_create_mcp`), fermé à la fin.
@@ -58,12 +112,12 @@ va dans `.gitignore` au premier test (64 Mo au premier passage, acme-site, 2026-
    (fenêtre 1500 × 950 en paysage, page 1360 × 1598 en portrait, 2026-12-18), et une page qui choisit sa mise en page par
    l'orientation montre alors le mauvais format.
 5. Bureau : fenêtre large, page en paysage vérifiée.
-6. Téléphone : fenêtre en portrait si la page choisit sa mise en page par l'orientation ; sinon `emulate` de `chrome-devtools`
-   à 393 × 852 (`resize_window` ne descend pas sous ~1426 px sous Windows), en notant dans l'entrée que cette émulation ne porte
-   pas la session de Voky.
+6. Téléphone : fenêtre en portrait si la page choisit sa mise en page par l'orientation ; sinon le format se teste en Playwright
+   (`resize_window` ne descend pas sous ~1426 px sous Windows).
 7. Dérouler le chemin étape par étape ; une capture par étape clé, regardée zoomée, enregistrée sous `tests_qa/captures/`.
 8. Temps de réponse noté quand la demande en parle (du clic à l'état attendu).
 9. Remplir « Obtenu » et « Statut » de chaque entrée.
+10. Fermer l'onglet, puis `tour-chrome.py rendre`.
 
 ## Garde-fous
 
@@ -79,11 +133,11 @@ va dans `.gitignore` au premier test (64 Mo au premier passage, acme-site, 2026-
 
 ## Rendu au maître
 
-1. Le tableau : fonctionnalité · format · statut · capture.
+1. Le tableau : fonctionnalité · navigateur · format · statut · capture.
 2. Chaque `KO` avec son scénario (chemin, attendu, obtenu, console), chaque `BLOQUÉ` avec sa cause.
 
 Le maître regarde lui-même les captures des `KO` et de l'écran principal avant de dire « fait » (§ Vérification de `CLAUDE.md`).
 
 *Fini : chaque fonctionnalité de la demande et ses semblables ont leur entrée dans `tests_qa/<jour>.md`, en bureau et en
 téléphone, chacune avec sa capture et un statut `OK`, `KO` renvoyé à son agent, ou `BLOQUÉ` dit au maître ; aucune ne reste
-`À TESTER`.*
+`À TESTER` ; navigateurs Playwright fermés (`playwright-cli list` vide) et Chrome rendu.*
