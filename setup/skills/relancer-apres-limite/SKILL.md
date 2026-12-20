@@ -12,6 +12,8 @@ Le quoi exact : `~/.claude/SPEC.md` § Veilleur ; le pourquoi : ADR 0016.
 
 ## Ses règles, en mots simples
 
+- **Bascules autonomes en pause par décision de Voky (2026-12-16)** : Claude Code reprend seul après le reset de 5 h, donc
+  plus de bascule sur coupure ; `veille --pause` posé, ne pas le lever sans son ordre. Les règles de bascule ci-dessous dorment.
 - Un compte est **utilisable** s'il a moins de 90 % de sa fenêtre de 5 h et reste sous ses plafonds : account-b 80 % de sa
   fenêtre de 5 h et 80 % de sa semaine (20 % lui restent pour travailler), account-a 100 %.
 - **Heures protégées** : les plafonds de 80 % d'account-b ne valent que de **9 h à 17 h** (ses heures de travail,
