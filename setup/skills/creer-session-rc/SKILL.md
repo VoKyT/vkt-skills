@@ -34,6 +34,12 @@ WSL (`~/.claude/SPEC.md` § Reprise) ; si elle travaillait, le veilleur lui dit 
    dans la session la retire pour de bon ; une tmux fermée autrement revient au démarrage
    (`reprise.py oublier tmux NOM`).
 
+## Relancer une session sur une conversation neuve, avec un prompt
+
+`python3 ~/.claude/bin/reprise.py neuve NOM FICHIER`, lancé par la session sur elle-même en dernier geste, sur demande de Voky :
+même nom, même dossier, même projet, conversation neuve, prompt envoyé. La marche à suivre : `~/.claude/reference/agents.md`
+§ Mise en service. Refusé : SECOURS, session sans fiche ou absente de tmux, prompt vide.
+
 ## Déplacer une session rc dans projects
 
 Une session ne change pas de dossier : la déplacer, c'est la relancer (même nom, conversation neuve). L'app range une

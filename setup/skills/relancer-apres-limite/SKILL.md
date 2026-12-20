@@ -1,12 +1,12 @@
 ---
 name: relancer-apres-limite
-description: Use when Voky asks about the limits watcher (« veilleur », « est-ce que mes sessions vont repartir ? », « pourquoi BUBU3 n'a pas été relancée », « mets la bascule auto en pause / reprends-la »), about rc sessions stopped by a 5-hour or weekly limit, or about an account switch nobody asked for.
+description: Use when Voky asks about the limits watcher (« veilleur », « est-ce que mes sessions vont repartir ? », « pourquoi BUBU3 n'a pas été relancée », « mets la bascule auto en pause / reprends-la »), about rc sessions stopped by a 5-hour or weekly limit or by a network outage, or about an account switch nobody asked for.
 ---
 
 # Relancer après une limite : le veilleur
 
 Le **veilleur** est un script sans IA (0 token) que `claude-veille.timer` lance chaque minute :
-`reprise.py veille` fait un tour, puis s'arrête. Il relance les sessions tmux du registre coupées par une limite,
+`reprise.py veille` fait un tour, puis s'arrête. Il relance les sessions tmux du registre coupées par une limite ou par le réseau,
 change de compte seul quand c'est permis, et protège le compte **account-b**.
 Le quoi exact : `~/.claude/SPEC.md` § Veilleur ; le pourquoi : ADR 0016.
 
@@ -25,6 +25,10 @@ Le quoi exact : `~/.claude/SPEC.md` § Veilleur ; le pourquoi : ADR 0016.
 - **Coupure** (message « You've hit your 5-hour limit » ou « weekly limit » de moins de 6 h) : l'autre compte
   utilisable → bascule ; sinon il attend le reset de 5 h du compte actif + 1 min, puis tape le message de reprise.
   Coupure de la semaine : bascule seulement ; sans autre compte, rien (jamais reprise sur le même compte), noté.
+  Un agent qui finit juste après la coupure ne la cache plus.
+- **Panne de réseau** (« Can't reach the API server », de moins de 6 h, état `coupée-réseau`) : dès que l'API répond et que le compte actif a
+  du quota, il tape « Le réseau a coupé ; il est revenu. » et la suite. Un message par erreur, 5 min au moins entre deux ; après trois sans
+  réponse de Claude, un par heure. Un agent de fond encore là : il attend. Jamais de changement de compte pour ça.
 - **Après une relance ou une bascule** : la relance (démarrage de WSL, `reprise.py relance`) et la bascule notent les
   sessions qui travaillaient (`a-reprendre.json`) ; il leur tape « tu as été coupé, reprends » (motif `relance` ou
   `bascule`) dès qu'elles sont au repos et que le compte actif a du quota (sinon il bascule si l'autre compte en a).
@@ -40,7 +44,8 @@ Le quoi exact : `~/.claude/SPEC.md` § Veilleur ; le pourquoi : ADR 0016.
 - **Boucle sans fin** : jamais sur account-b, à toute heure, même la nuit et le week-end. En pause, elle repart seule quand le compte actif
   redevient permis, avec du quota et la session au repos : un message par pause. Coupée puis passée sur account-b, elle attend le retour sur
   account-a. Si la bascule autonome n'est plus en pause, la boucle s'arrête à 97 % d'account-a (5 h ou semaine).
-- Garde-fous : au plus une bascule autonome par 15 min ; rien pendant une bascule en cours (`bascule.lock`) ; jamais
+- Garde-fous : au plus une bascule autonome par 15 min ; rien pendant une bascule en cours (`bascule.lock`) ni pendant un
+  autre tour ou la relance d'une session sur elle-même (`veille.lock`) ; jamais
   SECOURS ; compteur illisible → il ne fait rien et le note.
 - Une bascule demandée par Voky (skill `basculer-compte`) **suspend** les bascules autonomes jusqu'au prochain reset
   de 5 h du compte devenu actif ; la reprise au reset continue.
