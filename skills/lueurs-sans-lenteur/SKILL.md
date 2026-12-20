@@ -54,6 +54,9 @@ Toutes les causes mesurées, leurs corrections et ce qui n'a rien changé : [`ca
 - **Chaque image animée a un fichier à sa taille d'affichage, par format** : bureau ≤ sa largeur CSS (×1,5 au plus pour Retina) ;
   téléphone ≤ largeur affichée × 3, en `srcset` `w` + `sizes` en `vw` (`mobiles.py` d'ACME le fait pour tout WebP animé du bloc
   mobile). Le coût suit les pixels du fichier : 14 animations passent de 13 à 61 images/s ([`causes.md`](causes.md)).
+- **Aucune feuille `<style>` dans un bloc qui s'ajoute ou se retire** (fenêtre, gabarit d'état) : Safari refait tous les styles de la page à
+  chaque pose (56 à 74 ms par clic contre 4 à 7, 2026-12-20 ; les `:has()`, soupçonnés, n'y étaient pour rien). L'export remonte chaque feuille
+  distincte une fois, à la fin de la feuille principale (`remonter_styles`, `site/exporter.py`).
 - **Mesurer sous charge ≤ 20 (`uptime`) et en paires avant/après**, l'une juste après l'autre : au-delà, WebKit fige des deux côtés.
 - **Pas de fond collant (`sticky`) sous une longue partie au téléphone** (provisoire, à mesurer sur iPhone ; Voky « 2a ») : il coûte la moitié des images/s, et rien ne l'allège.
 - **Contrôle automatique dès la première page**, modèle `verifier.mjs` d'ACME
