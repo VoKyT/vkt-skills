@@ -35,6 +35,11 @@ Le quoi exact : `~/.claude/SPEC.md` § Veilleur ; le pourquoi : ADR 0016.
   normalement ou attend une réponse de Voky n'est jamais relancée. Une coupure est reprise une seule fois ; sur account-b,
   coupée ou arrêtée, elle attend qu'account-b repasse sous ses 80 % (son reset) ou 17 h ; une arrêtée se reprend sur le compte
   actif s'il a du quota, sans bascule.
+- **Session qui porte une tournée** (skill `tournee`) : à la place du message habituel, il tape « Reprends la tournée : lance
+  `tournee.py suivantes <dépôt>` et continue sans attendre Voky ».
+- **Boucle sans fin** : jamais sur account-b, à toute heure, même la nuit et le week-end. En pause, elle repart seule quand le compte actif
+  redevient permis, avec du quota et la session au repos : un message par pause. Coupée puis passée sur account-b, elle attend le retour sur
+  account-a. Si la bascule autonome n'est plus en pause, la boucle s'arrête à 97 % d'account-a (5 h ou semaine).
 - Garde-fous : au plus une bascule autonome par 15 min ; rien pendant une bascule en cours (`bascule.lock`) ; jamais
   SECOURS ; compteur illisible → il ne fait rien et le note.
 - Une bascule demandée par Voky (skill `basculer-compte`) **suspend** les bascules autonomes jusqu'au prochain reset
@@ -49,6 +54,8 @@ Le quoi exact : `~/.claude/SPEC.md` § Veilleur ; le pourquoi : ADR 0016.
 2. « Pourquoi ? » ou « qu'a-t-il fait ? » : lis le journal,
    `grep 'veille :' ~/.local/state/claude-reprise/journal.log | tail -40`. Chaque acte y est, avec l'écran relu
    après l'envoi ; une bascule autonome a aussi ses lignes `bascule :`.
+   Boucle sans fin qui ne repart pas : `veille --etat` ne montre pas les tournées ; lis `pause_depuis` dans
+   `~/.local/state/tournees/<dépôt>/tournee.json` et compare au compte actif.
 3. Mettre en pause sur ordre de Voky : `/usr/bin/python3 ~/.claude/bin/reprise.py veille --pause` ; reprendre :
    `veille --reprendre`. La pause coupe les bascules autonomes **seulement** : la reprise au reset et la protection
    par relance continuent. Relis `veille --etat` et dis l'état obtenu.

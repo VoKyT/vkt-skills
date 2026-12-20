@@ -35,6 +35,7 @@ const RC = [
   ['relancer-apres-limite', 'Watcher resumes sessions after a limit'],
   ['basculer-compte', 'All sessions moved to the other account'],
   ['caler-fenetres', '5-hour windows reset at fixed hours'],
+  ['tournee', 'A list of requests done while I am away'],
 ];
 const EXT = [
   ['piocher-extensions', 'Add what a project needs'],
@@ -59,8 +60,8 @@ function family(x, y, w, h, title, n, kind) {
   txt(x + w - 20, y + 32, `${n} skills`, { size: 13, fill: C.muted, anchor: 'end', weight: 600 });
 }
 
-setup(W, 914 + 46 * (Math.ceil(PAGES.length / 2) - 7), [{ tween: 1, hold: 1000 }], () => {
-  header(`${PAGES.length + RETIRED.length + RC.length + EXT.length} skills in three families`, 'The page skills install as a plugin. The other six run on my machine: read them, adapt them.');
+setup(W, 958 + 46 * (Math.ceil(PAGES.length / 2) - 7), [{ tween: 1, hold: 1000 }], () => {
+  header(`${PAGES.length + RETIRED.length + RC.length + EXT.length} skills in three families`, 'The page skills install as a plugin. The other seven run on my machine: read them, adapt them.');
 
   // Key: every sign shown with its meaning.
   const ky = 108;
@@ -83,9 +84,9 @@ setup(W, 914 + 46 * (Math.ceil(PAGES.length / 2) - 7), [{ tween: 1, hold: 1000 }
 
   // Families 2 and 3
   const by = 650 + 46 * (rows - 7);
-  family(24, by, 470, 242, 'Remote Control sessions', RC.length, 'read');
+  family(24, by, 470, 286, 'Sessions on my machine', RC.length, 'read');
   RC.forEach(([n, gl], i) => entry('read', 44, by + 70 + i * 44, n, gl));
-  family(512, by, 364, 242, 'Extensions per project', EXT.length, 'read');
+  family(512, by, 364, 286, 'Extensions per project', EXT.length, 'read');
   EXT.forEach(([n, gl], i) => entry('read', 532, by + 70 + i * 46, n, gl));
   txt(532, by + 186, 'A session loads a shared base\nplus its project\'s selection.', { size: 13, fill: C.muted, italic: true });
 });

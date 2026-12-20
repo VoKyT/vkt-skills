@@ -91,7 +91,7 @@ Retired, kept as a fallback for pages already made with them:
 
 ## Tied to my machine: to read
 
-These six live in [`setup/skills/`](setup/skills), outside the plugin. They drive my sessions and my config, so they would do nothing useful on yours, but the ideas travel.
+These seven live in [`setup/skills/`](setup/skills), outside the plugin. They drive my sessions and my config, so they would do nothing useful on yours, but the ideas travel.
 
 <img src="assets/remote-sessions.gif" alt="Named Claude Code sessions on the PC, driven from the phone; a limit hits, the watcher switches account and relaunches them" width="900">
 
@@ -103,6 +103,7 @@ I drive Claude Code from my phone. Each session is a named tmux window on my PC,
 | `relancer-apres-limite` | The watcher: when a 5-hour or weekly limit stops the sessions, it relaunches them, on the other account when that is allowed. |
 | `basculer-compte` | Moves every session to my other Claude account, by hand or for the watcher. |
 | `caler-fenetres` | Starts each account's 5-hour window at fixed hours, so the resets land when I expect them. |
+| `tournee` | I hand over a list of requests and leave: every question asked once at the start, one agent per task in its own worktree, the work merged and checked by a program, and a stop hook that keeps the session going until the list is done. Its endless mode invents the next batch until I type "stop". |
 
 <img src="assets/extensions.png" alt="From all installed skills to one project's selection: what a session loads, and the tokens it saves" width="900">
 
