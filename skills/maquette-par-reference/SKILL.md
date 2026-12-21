@@ -1,6 +1,6 @@
 ---
 name: maquette-par-reference
-description: Reproduire une image de référence en page Claude Design jusqu'à ce que la capture soit superposable, en bureau et en mobile, avec Codex pour les images. Use when Voky demande de reproduire ou répliquer une référence ou un mockup, de faire la version mobile d'une page, de faire générer par Codex une mascotte, une icône, un logo ou un fond détouré, ou de faire une page « comme la landing d'ACME ».
+description: Reproduire une image de référence en page Claude Design jusqu'à ce que la capture soit superposable, en bureau et en mobile, avec l'API d'images pour les images. Use when Voky demande de reproduire ou répliquer une référence ou un mockup, de faire la version mobile d'une page, de faire générer une mascotte, une icône, un logo ou un fond détouré, ou de faire une page « comme la landing d'ACME ».
 ---
 
 # Maquette par référence
@@ -15,8 +15,8 @@ créer nos applications ».
 ## Les règles de Voky
 
 - **Tout texte se centre dans son cadre** (titres, pastilles, paragraphes, cellules, boutons) : le prompt le demande, le montage
-  le tient (Voky, 2026-12-15 : « c'est moche quand c'est resté à gauche » ; règle de `CLAUDE.md`, § Design).
-- **Libellés et décor suivent `CLAUDE.md` § Design** : air sous chaque grand libellé, rien ne mord sur un texte, grand libellé
+  le tient (Voky, 2026-12-15 : « c'est moche quand c'est resté à gauche » ; règle de `~/.claude/regles/interface.md`, § Design / Responsive).
+- **Libellés et décor suivent `~/.claude/regles/interface.md` § Design / Responsive** : air sous chaque grand libellé, rien ne mord sur un texte, grand libellé
   plus grand qu'un petit à toutes les largeurs et dans son propre bloc, vides du fond décorés (nuages, étoiles) comme la
   référence (Voky, 2026-12-15).
 - **Trois générations au plus sur un même contenu.** Une génération d'image qui reprend une image (retouche, image
@@ -42,11 +42,11 @@ créer nos applications ».
   stocker l'original »).
 - **Le contexte et les règles, rien d'autre** (fiche de contexte avant tout prompt : skill `fouiller-le-contexte`). Le prompt de page donne l'histoire de la page et ses règles (ciel,
   nuages, couleurs) avec leurs valeurs exactes, et aucun autre nombre (« Ce qu'un prompt n'écrit pas ») ; il ne
-  place aucun groupe et ne dit à aucun fantôme quoi faire, hors des trois listes de neuf idées choisies avec Voky : l'outil invente (Voky, 2026-11-19 : « ne lui dis pas
+  place aucun groupe et ne dit à aucun fantôme quoi faire, hors des idées par case des écrans 1 et 3 : l'outil invente (Voky, 2026-11-19 : « ne lui dis pas
   de mettre un fantôme par-ci, par-là […] il faut que ça vienne de lui-même, tu dois juste lui donner le contexte »).
 
 - **La référence se copie, ses tailles de texte se ramènent au tableau.** Places, couleurs, formes, bords et effets se recopient ;
-  chaque texte prend une valeur du tableau des tailles (`CLAUDE.md` global, § Design), la plus proche de celle que l'image a peinte
+  chaque texte prend une valeur du tableau des tailles (`~/.claude/regles/interface.md`, § Design / Responsive), la plus proche de celle que l'image a peinte
   ou de celle que son rôle conseille (Voky, 2026-12-14 : « si tu vois qu'il y a du 35 en référence, tu vas prendre du H4 », 33,8 ;
   jamais 76 mais 75,9). Avant, les tailles peintes passaient telles quelles (Voky, 2026-12-07 : kumo peignait son titre à 83 px
   et ses événements à 15 px) ; le titre de Notre approche, lu à 117 px, prend 113,9. Les rôles sont des conseils, le niveau se
@@ -54,19 +54,13 @@ créer nos applications ».
   l'image prime sur la lisibilité et sur les 44 px de cible tactile ; un écart jugé risqué se signale en une ligne dans le rendu.
 - **Le contenu est le vrai.** Une image générée invente ses textes et ses projets : la page porte
   les vrais, dans la langue du site. C'est le seul écart voulu.
-- **Codex en panne, on s'arrête.** Si l'outil d'image ne répond plus, arrêter et appeler Voky, qui
-  connecte un autre compte.
-- **Les pages par l'API, les éléments par Codex.** Une page (la page entière, ses écrans 1, 2.1, 2.2)
-  passe toujours par l'API (`scripts/generer-image-api.sh`), jamais par Codex : ce sont de grandes
-  images, et tout s'y joue (Voky, 2026-11-19). Les places de Codex (16 images par 12 heures) servent
-  aux éléments tirés de la référence : images à part, décors. Plafond fermé, ces éléments passent
-  aussi par l'API, et l'on revient à Codex dès qu'une place se rouvre ; le registre se lit avant
-  chaque image (le lanceur l'annonce). Une image que Codex ne sait pas rendre ou qu'il refuse seule
-  passe par l'API.
+- **Toute image passe par l'API** (`scripts/generer-image-api.sh`), pages comme éléments : Codex est résilié (2026-12-17) ;
+  un élément part en effort medium (Voky, 2026-12-20 : « tu fais des générations en effort médium »). Une page : « tout s'y joue »
+  (Voky, 2026-11-19).
 - **L'outil suit le genre d'image** (Voky, 2026-12-11 : « tous les objets qui sont grands […] qui prennent […] la largeur entière
   […] la colline […] ça reste sur Nano Banana 3, parce que les résultats des collages ils sont propres » ; « tous les kits qui sont
   extensibles […] à l'API de OpenAI /codex, parce que ils doivent respecter le côté kawaii cute animé, ce que n'arrive pas à faire
-  nanobanana3 ») : tout objet par OpenAI ou Codex (pages, éléments, objets neufs, plantes, kits extensibles) ; Nano Banana 3 pour les
+  nanobanana3 ») : tout objet par OpenAI (pages, éléments, objets neufs, plantes, kits extensibles) ; Nano Banana 3 pour les
   GIF et les grands objets qui prennent toute la largeur de la page (la colline) ; les icônes d'interface en planche sur fond transparent,
   genre `icone` (Voky, 2026-12-21 : « créer tes propres icônes avec Nano Banana 3 avec fond transparent ») ; l'habillage d'une interface d'app (fonds, bords, petites images de remplissage, blocs dessinés), genre `habillage`
   (Voky, 2026-12-21 : « Tu vas utiliser juste l'API Nano Banana 3 et tu décris juste ce que tu souhaites ») ; **une photo réaliste (visages, scène de
@@ -78,17 +72,14 @@ créer nos applications ».
   une page ou une feuille de miniatures en `max` (`--page`, `--feuille`), un écran seul en `xhigh` (`--ecran`) (« les grandes
   images, elles comportent 9 éléments […] il faut un effort vraiment maximal ») ; un élément (décor, isolement, kit, forme, bande)
   en `medium`, et un premier essai qui ne convient pas repart aussitôt un cran plus haut, jamais un second essai au même effort :
-  `--effort-haut` (high), puis `--effort-extra` (xhigh), puis `--effort-max` ; `--effort-bas` s'arrête en code 2. Un « effort max » de Voky vaut pour l'objet qu'il nomme : une illustration de case, même tirée d'une page dite en max, part en `medium`, et `--effort-max` ne se passe jamais à la main sur un lot d'éléments (2026-12-11 : 28 vignettes de 187 px en max, sans essai medium, 16 fois le prix). **Un vérificateur neutre juge chaque appel payant avant l'envoi** (`scripts/verifier-appel.py`, Voky, 2026-12-11 : « il ne faut pas qu'il y ait de gaspillage d'argent ») : le bon outil (GIF, décor, colline : Nano Banana 3), une taille au plus égale à la zone d'affichage × 2, un effort au-dessus du genre seulement avec `--essai-rate=<dossier de l'essai raté au cran du dessous>` (son `job.json` au cran juste en dessous, son `rejet.txt` : le défaut vu à la taille d'affichage ; un essai vaut pour tout son lot), jamais max sous 400 px sans `--ordre="<citation datée de Voky pour CET objet>"` ; un élément payant refusé tant que Codex a des places (`--codex-impossible=<raison>` sinon) ; refus en code 3, décision au journal `verifications.jsonl` du registre. Ce qui contourne les lanceurs vérifiés (routeur d'images ou API d'images appelés en direct, clé lue par `gcloud … get-key-string`, génération d'image de Canva ou de Blender sans accord de Voky) est refusé avant l'appel par le hook `bin/verrou-payant.py` (Voky, « 3a »). L'essai : medium rend la même finition, 4,7 fois moins cher. Les GIF partent
-  en high (`animer-en-gif` : medium coupait les oreilles de Yier, mesuré). Complexité `--complexite-moyenne` ou `--complexite-haute`
+  `--effort-haut` (high), puis `--effort-extra` (xhigh), puis `--effort-max` ; `--effort-bas` s'arrête en code 2. Un « effort max » de Voky vaut pour l'objet qu'il nomme : une illustration de case, même tirée d'une page dite en max, part en `medium`, et `--effort-max` ne se passe jamais à la main sur un lot d'éléments (2026-12-11 : 28 vignettes de 187 px en max, sans essai medium, 16 fois le prix). **Un vérificateur neutre juge chaque appel payant avant l'envoi** (`scripts/verifier-appel.py`, Voky, 2026-12-11 : « il ne faut pas qu'il y ait de gaspillage d'argent ») : le bon outil (GIF, décor, colline : Nano Banana 3), une taille au plus égale à la zone d'affichage × 2, un effort au-dessus du genre seulement avec `--essai-rate=<dossier de l'essai raté au cran du dessous>` (son `job.json` au cran juste en dessous, son `rejet.txt` : le défaut vu à la taille d'affichage ; un essai vaut pour tout son lot), jamais max sous 400 px sans `--ordre="<citation datée de Voky pour CET objet>"` ; refus en code 3, décision au journal `verifications.jsonl` du registre. Ce qui contourne les lanceurs vérifiés (routeur d'images ou API d'images appelés en direct, clé lue par `gcloud … get-key-string`, génération d'image de Canva ou de Blender sans accord de Voky) est refusé avant l'appel par le hook `bin/verrou-payant.py` (Voky, « 3a »). L'essai : medium rend la même finition, 4,7 fois moins cher. Complexité `--complexite-moyenne` ou `--complexite-haute`
   sur demande seulement (medium du 2026-12-07 au 2026-12-08, high avant). Défauts fixés dans les scripts (`commun.EFFORT`, `commun.COMPLEXITE` de `decor-en-calques`, copiés dans
   `generer-image-api.sh`). Effort `xhigh`
   essayé le 2026-11-20 sur 32 pages : « il donne la même qualité et puis il consomme un peu plus » (Voky ; 4 799 jetons de sortie
   par page contre environ 2 700) ; complexité `xhigh` refusée en 400. Aucun
   plafond d'appels payants : « autant que nécessaire ». Détail : [PROMPTS-CODEX.md](PROMPTS-CODEX.md).
   L'API refuse (`insufficient_quota`, `organization_spend_limit_exceeded`) : seul Voky relève la limite de dépenses
-  OpenAI ; toute image s'arrête, le reste se finit, la tâche manuelle du dépôt s'écrit et se dit ; une page ne passe
-  pas sur Codex sans son accord (2026-11-25). Le plafond de Codex (`MAQUETTE_IMAGES_MAX`) ne se relève pas et ne se
-  demande pas. Le rendu dit la route et les jetons facturés.
+  OpenAI ; toute image s'arrête, le reste se finit, la tâche manuelle du dépôt s'écrit et se dit. Le rendu dit la route et les jetons facturés.
   Un refus 429 de cadence se relance seul (six fois au plus, attente croissante, `MAQUETTE_RELANCES_429`) : une rafale de
   six pages lancées ensemble en reçoit ; un refus de quota s'arrête (2026-11-20). Un envoi resté sans réponse 300 s
   (`submit_unknown`) se relance une fois : il a pu être facturé.
@@ -129,12 +120,21 @@ créer nos applications ».
   Une disposition que Voky a placée lui-même (éditeur de disposition en artefact, blocs déplacés et étirés à la main) se donne telle
   quelle, et la feuille cherche alors la créativité de tout le reste (Voky, 2026-12-10 : « je te montre où est-ce que j'ai envie de
   placer tous les trucs […] après tout le reste, l'intelligence générative va créer lui-même »).
+- **La forme de la feuille se choisit sur la quantité de texte de l'écran, page neuve ou refaite** (Voky, 2026-12-21 : « s'il y a
+  vraiment beaucoup, beaucoup de texte, eh bien, je préfère 2 feuilles de 4, alors que si c'est juste, une scène avec, quelques mots,
+  pour désigner un titre, eh bien ça je préfère une feuille de 9 cases ») :
+
+  | Écran | Feuille | Idées |
+  |---|---|---|
+  | 1 et 3, peu de texte (une scène, quelques mots de titre) | une feuille de 9 cases (3 × 3) | 9, écrites par Claude |
+  | 1 et 3, beaucoup de texte | deux feuilles de 4 cases (2 × 2) | 8, écrites par Claude |
+  | 2 | quatre images seules (page de profil : ses quatre parties) | aucune idée dictée |
+
 - **L'écran 1 d'une page neuve part toujours d'une feuille de miniatures par l'API d'OpenAI (effort `max`, complexité basse) que Voky
   choisit, jamais d'une génération directe** (Voky, 2026-12-18 : « il fallait premièrement que tu me proposes les grilles […] une
   grille de mosaïque de 9 cases en effort maximal, en complexité basse, afin que je puisse choisir celle que je préfère » ; deux pages
-  neuves avaient eu leur écran 1 direct par Nano Banana). **La demande la plus récente de Voky fait foi sur la forme** : ce jour-là, 9
-  cases (3 × 3) ; le 2026-12-07 il avait arrêté les grilles de 9 pour deux feuilles de quatre. Forme non dite : je la lui demande.
-- **Une page refaite part de deux feuilles de quatre miniatures, et Voky choisit** (forme du 2026-12-07, tant qu'il n'en dit pas une autre ; 2026-12-07 : « on va arrêter désormais
+  neuves avaient eu leur écran 1 direct par Nano Banana).
+- **Deux feuilles de quatre miniatures, et Voky choisit** (beaucoup de texte, tableau ci-dessus ; 2026-12-07 : « on va arrêter désormais
   les grilles de 9 cases. Je préfère que tu fasses 2 grilles de 4 cases. Les résultats ils seront meilleurs ») : huit idées toutes
   différentes, quatre par feuille (`decouper-feuille.py --grille 2x2`, `--premier 5` pour la seconde) ; chaque miniature est presque
   à la taille d'une page : 1907 × 1066 sur une feuille de 3840 × 2160, presque un écran de bureau. **Une miniature choisie
@@ -145,7 +145,7 @@ créer nos applications ».
   ce qu'elles décrivent (kumo, le café : un soleil et des étoiles ajoutés, la caméra reculée ; écart à l'original 46,5
   avec le prompt de page, 15,8 avec le prompt réduit, en `low`). Mesuré sur quatre images, `low` ≤ `medium` ≤ `high` à chaque
   fois (écart moyen : hublot 17,0 / 18,7 / 19,4 sur trois essais ; baleine 14,5 / 14,8 / 15,1 ; glycine 24,5 / 25,5 / 27,1 ;
-  café 46,5 / 68,2 / 70,5), l'effet faible quand le prompt colle à l'image. Une image inventée garde `medium`. Une icône ou un logo garde une feuille de neuf.
+  café 46,5 / 68,2 / 70,5), l'effet faible quand le prompt colle à l'image. Une icône ou un logo garde une feuille de neuf.
   **Une page à disposition placée par Voky se propose une case par image, en effort max** (`--page`, 3840 × 2160 ; kumo,
   2026-12-10 : « ça commence à faire de la merde en grille de 4 cases. On va générer ça en une seule case effort max ») : sur les deux
   feuilles de quatre du calendrier, aucune des huit n'était choisissable. **Les tailles de police se mesurent sur chaque image
@@ -158,8 +158,8 @@ créer nos applications ».
   plus petites n'y change presque rien (4 pages mesurées, 2026-12-10) : les nombres du prompt ne règlent pas la taille peinte. Un
   brouillon joint les règle : la disposition capturée sans les personnages, ses textes réduits du grossissement mesuré (kumo,
   `editeur-disposition/brouillon.mjs`, ÷ 1,35) ; aux vraies tailles, × 1,2 à 1,5 ; réduit, × 1,0 à 1,3 (2026-12-10). Aucun texte ne sort sous ~14 px en 1920 de large : réduire
-  davantage les petits textes du brouillon n'y change rien (10 px peint 13 à 15) ; d'une image à l'autre, un texte varie de ~10 %. La règle d'avant, pour mémoire :
-- **Jusqu'au 2026-12-07, une page refaite partait d'une feuille de neuf miniatures, et Voky choisissait sur la feuille** (Voky, « 1b », 2026-11-20 : « On
+  davantage les petits textes du brouillon n'y change rien (10 px peint 13 à 15) ; d'une image à l'autre, un texte varie de ~10 %.
+- **Avant : jusqu'au 2026-12-07, une page refaite partait d'une feuille de neuf miniatures, et Voky choisissait sur la feuille** (Voky, « 1b », 2026-11-20 : « On
   fait déjà une planche qui contient plusieurs miniatures et ensuite on la découpe » ; 2026-11-21 : « je veux 9 miniatures, donc une
   grille de 3×3 cases […] tout en ne dépensant qu'une seule image », « 3a ») : un appel peint neuf propositions de la page en grille,
   aussi différentes que possible (idée, arrangement, décor, fantômes de l'écran 1) ; `scripts/decouper-feuille.py` la coupe et la
@@ -172,16 +172,16 @@ créer nos applications ».
   s'arrange autrement d'une miniature à l'autre (« 5a ») ; les neuf ont la même taille (trois rangées de même hauteur, écrit dans
   le prompt : la feuille de l'accueil en `medium` avait des rangées de 1 137 à 1 474 px) ; la page peinte depuis la miniature
   garde blocs et scènes et enrichit le décor autour (« 6a »).
-- **Trois feuilles par page, une par écran** (Voky, 2026-11-23 : « on va faire 3 générations. Une génération écran 1, 9 miniatures,
+- **Une génération par écran** (forme : tableau ci-dessus ; Voky, 2026-11-23 : « on va faire 3 générations. Une génération écran 1, 9 miniatures,
   une génération de 9 miniatures écran 2, une génération de 9 miniatures écran 3 ») : chaque prompt ne porte que son écran (son
-  contenu, ses neuf idées, le monde utile), et Voky choisit un numéro par feuille ; la page en grand se peint depuis ses trois
+  contenu, ses idées pour les écrans 1 et 3, le monde utile), et Voky choisit un numéro par feuille ; la page en grand se peint depuis ses trois
   miniatures. Pourquoi : une feuille de pages entières, tout le contenu et trois listes d'idées dans un seul prompt, a peint le
   contenu en double et des décors en schémas (« tu commences à faire de la merde quand t'as trop d'informations »).
   L'écran 2, le plus chargé, se propose en quatre images seules, une proposition par image, effort `xhigh` (`--ecran`,
   1920 × 1824), l'information au minimum : une phrase par élément, les longs textes attendent le montage ; `max` seulement si
   `xhigh` déçoit (Voky, 2026-11-25 : « il est en train de faire la merde quand il y a trop d'infos […] 4 générations de une seule
   case à la fois », puis « j'aime vraiment beaucoup […] désormais, on va faire ça […] l'effort extra high, comme ça consomme
-  moins » ; avant : deux feuilles de quatre en `max`, huit idées). L'écran 1 et l'écran 3 gardent neuf miniatures. L'écran 2 se
+  moins » ; avant : deux feuilles de quatre en `max`, huit idées). L'écran 2 se
   génère sans idée dictée depuis le 2026-11-25 (Voky : « avec le strict minimum afin de voir toute la créativité de l'API ») : le
   prompt garde le contenu et ses règles, le même pour les quatre images. Avant, en feuilles.
   **Exception, l'écran 2 d'une page de profil** (Voky, 2026-12-01 : « les écritures sont toutes petites, on voit rien ») : il se
@@ -203,10 +203,11 @@ créer nos applications ».
   imagine de lui-même est permise ; reste « rien hors du sujet de la page », sans liste (Voky, 2026-11-25 : « j'ai juste pas envie
   de citer de montgolfières, j'ai envie qu'il soit le seul à y penser tout seul »). La liste « no train ride, […] no castle » et
   les refus propres à une page sont retirés de tous les prompts.
-- **Neuf idées par écran, écrites par Claude, avant la feuille** (Voky, 2026-11-23 : « tu vas me lister 9 idées […] pour l'écran 1,
+- **Neuf ou huit idées écrites par Claude avant la feuille, pour les écrans 1 et 3** (une par case ; aucune pour l'écran 2 ; avant :
+  trois listes de neuf, écran 2 et son décor compris ; Voky, 2026-11-23 : « tu vas me lister 9 idées […] pour l'écran 1,
   et ensuite 9 idées pour l'écran 2, ensuite 9 idées de différents éléments de décor de l'écran numéro 2 […] on choisira celui qu'on
-  préfère ») : trois listes de neuf (écran 1, écran 2, décor de l'écran 2), chaque idée dans le sujet de la page vu par le visiteur,
-  montrées à Voky ; la feuille en peint une ligne par miniature (miniature k = la k-ième idée de chaque liste) ; Voky choisit par
+  préfère ») : chaque idée dans le sujet de la page vu par le visiteur,
+  montrées à Voky ; la feuille en peint une ligne par miniature (miniature k = la k-ième idée de la liste) ; Voky choisit par
   écran ; la page en grand mélange ses choix (miniatures jointes, le prompt dit quoi prendre dans chacune). Pourquoi : laissée à
   elle-même, la feuille donnait neuf variantes d'une même disposition (Recrutez : profils en rangées sur deux feuilles entières).
   Un mélange joint les morceaux recadrés des miniatures (l'écran 1 de l'une, l'écran 2 d'une autre), jamais les miniatures
@@ -394,7 +395,10 @@ référence avant de la garder, puis sur la capture avant de livrer.
   ce que l'outil invente), écrite dans le prompt (« on a beautiful puffy shape of its own […] never straight on the bare sky ») ;
   « une plage calme » ne suffit pas, le ciel en est une (Voky, 2026-11-25 : « le texte […] directement dans le ciel. Je trouve que
   c'est moche de ouf […] du bleu foncé qui est sur du bleu turquoise »).
-- **Une lueur externe blanche** autour de chaque élément qui porte un personnage et de chaque élément du décor de l'écran 2 (Voky,
+- **La lueur blanche des boutons et de l'interface vaut pour tout nouveau projet, comme ACME** (Voky, 2026-12-21 : « Moi,
+  j'aime bien quand il y a des lueurs. Et au pire, je te dirai si je n'ai plus envie ») ; kumo garde son choix du 2026-12-11 :
+  sans lueur sur ses boutons, ni sur le fond (`composer-le-fond`). Les règles de décor ci-dessous sont celles d'ACME.
+- **Une lueur externe blanche** (ACME) autour de chaque élément qui porte un personnage et de chaque élément du décor de l'écran 2 (Voky,
   2026-11-23 : « les éléments qui contiennent un personnage ou les éléments de décor de l'écran 2, ils ont une outer glow blanc »),
   écrite dans le prompt et vérifiée sur la page découpée (`refonte/montage/lueur.py` chez ACME : code 1 si un élément de
   l'écran 2 n'en a pas ; la page de Recrutez validée le 2026-11-20 n'en avait sur aucun de ses quatre calques) ; et derrière le titre et derrière l'illustration principale, tous ses
@@ -514,7 +518,7 @@ travaux ». Ce qui a marché, à refaire à chaque image qui peint un décor :
 **Écran par écran, raccordés par une ligne de nuages, sans page entière** (Voky, 2026-12-13 : « cette technique de page entière
 dessinée en grand […] j'ai envie qu'on arrête de faire ça et qu'on se contente juste de mettre la ligne de nuage […] on pourra juste
 se concentrer sur un écran à la fois. C'est-à-dire l'écran 1, ensuite les différentes parties de l'écran 2, et ensuite l'écran 3 ») :
-- L'écran 1 et l'écran 3 se font chacun depuis leur feuille de neuf ; l'écran 2 se monte partie par partie, contenu en HTML.
+- L'écran 1 et l'écran 3 se font chacun depuis leur feuille (forme : tableau des « Règles de Voky ») ; l'écran 2 se monte partie par partie, contenu en HTML.
 - Entre deux écrans, une ligne de nuages couvre la jonction (ACME : `commun.ligne_nuages`, contrôlée par `nuages.mjs`).
 - L'écran 1 et l'écran 3 se reprennent en grand **sans interface peinte** (l'interface vient en HTML), et l'image se pose **entière**,
   comme la miniature choisie : jamais descendue ni rognée pour faire de la place au texte ; c'est le texte qui se resserre, à la place
@@ -525,7 +529,7 @@ se concentrer sur un écran à la fois. C'est-à-dire l'écran 1, ensuite les di
 - Le fond de l'écran 2 se compose (`composer-le-fond`) : ciel en couleur, trois nuages (`repeter-en-trois-formes`), les objets du
   sujet (`objets-du-champ-lexical`). Le contexte qu'apportait la page entière vient de la fiche de contexte (`fouiller-le-contexte`)
   et des objets du champ lexical.
-- Ce qui suit (page entière 1920 × 3840, page en grand depuis les trois miniatures) reste pour mémoire et pour les pages déjà montées.
+- Avant : ce qui suit (page entière 1920 × 3840, page en grand depuis les trois miniatures) reste pour mémoire et pour les pages déjà montées, jamais pour une page neuve.
 
 Le vocabulaire de Voky (2026-11-19, écran 3 le 2026-11-23) : **écran 1**, ce que le visiteur voit en arrivant ; **écran 2**,
 le contenu qui vient en défilant ; **écran 3**, le bas de la page : les éléments du décor, la phrase de conclusion qui invite à
@@ -598,11 +602,12 @@ cliquer sur le bouton, puis les mentions légales. Jamais « premier écran », 
 
 - Formats : bureau **1920 × 1080** et mobile **393 × 852** ; pas de tablette (Voky, 2026-12-05).
 - Une **référence bureau** par page, dans `references/` du projet. S'il n'y en a pas, la faire
-  générer par Codex depuis le brief de style de Voky et le logo ([PROMPTS-CODEX.md](PROMPTS-CODEX.md)).
+  générer par l'API depuis le brief de style de Voky et le logo ([PROMPTS-CODEX.md](PROMPTS-CODEX.md)).
 - Un canevas Claude Design et un fichier d'état qui note l'adresse du canevas et, pour chaque image
   déposée, son identifiant et son fichier local ([ARTBOARD.md](ARTBOARD.md)).
 - Un **rendu local** qui capture un artboard à un format, sert ses images depuis l'état et refuse
-  débordement, police manquante et image cassée. Dans `acme-site` : `npm run refonte:rendu`
+  débordement, police manquante et image cassée. Dans `acme-site` (les outils de `refonte/` et `app/scripts/refonte-rendu.mjs` : copie de travail
+  `acme-site-code-site` tant que la refonte n'est pas dans `main`) : `npm run refonte:rendu`
   (`app/scripts/refonte-rendu.mjs`) ; ailleurs, repartir de ce script.
 
 ## Le rangement, dans le dépôt du projet
@@ -613,11 +618,11 @@ Chaque image a une place, et une image qui ne sert plus se supprime.
 <projet>/
 ├── references/
 │   ├── <page>.png, <page>_2-1.png, <page>_mobile.png…   ce qu'on reproduit (écran 1, images de l'écran 2)
-│   ├── sources/        l'original PNG de Codex de chaque image servie (image à part, décor)
+│   ├── sources/        l'original PNG de chaque image servie (image à part, décor)
 │   └── README.md       une ligne par image : à quoi elle sert, son prompt
 ├── <maquette>/prompts-images/    un .txt par image gardée
 ├── <maquette>/medias/            les WebP que les artboards servent
-└── paillasse/…/gen/              sorties brutes de Codex, non suivies par Git
+└── paillasse/…/gen/              sorties brutes des lanceurs, non suivies par Git
 ```
 
 - Une image **gardée** : son original dans `references/` ou `references/sources/`, son prompt à côté,
@@ -633,12 +638,12 @@ Chaque étape finit sur son critère. Le bureau d'abord, en entier.
    de fond), image à part (mascotte, icône, logo d'une carte), ou balisage (barre, titres, textes,
    boutons, cartes). Relever aussi ses effets : l'arc du titre, chaque lueur externe. *Fini : chaque
    élément visible a sa classe, chaque effet est noté.*
-2. **Faire générer les images à part** par Codex, une image par élément, sur fond transparent, le
+2. **Faire générer les images à part** par l'API (effort medium), une image par élément, sur fond transparent, le
    logo et la référence joints ; un élément tiré de la page validée : skill `isoler-par-redessin` (Voky, 2026-12-08). *Fini : chaque image a été regardée sur un fond coloré, son contour
    est net, elle est convertie en WebP et déposée sur le canevas.*
 3. **Tirer le décor de la référence** (de l'écran 1 et de l'écran 3 pour une page plus haute qu'un écran ; plus de page entière depuis
    le 2026-12-13, « Une page plus haute qu'un écran ») :
-   Codex ou l'API retire l'interface et la mascotte de la référence et
+   l'API retire l'interface et la mascotte de la référence et
    laisse la scène à sa place. *Fini : posé contre la référence, le décor a ses éléments aux mêmes
    endroits.*
 4. **Relever les mesures** sur la référence : repère de conversion de l'image vers le format, boîte
@@ -665,8 +670,7 @@ Chaque étape finit sur son critère. Le bureau d'abord, en entier.
 
 | Geste | Commande |
 |---|---|
-| Une image par Codex | `scripts/generer-image.sh <prompt.txt> <dossier neuf> [références…]` : le voile d'alpha de Codex (1 à 15 sur toute la toile, plein à 240-254) y est retiré par `scripts/nettoyer-alpha.py`, l'original en `generated-brut.png` |
-| Une image par l'API (une page ; un élément quand Codex est fermé) | `scripts/generer-image-api.sh <prompt.txt> <dossier neuf> <taille> --genre=<genre> --destination=LxH [--essai-rate=<dossier>] [--transparent] [références…]` (vérifié avant l'envoi : `verifier-appel.py`) |
+| Une image par l'API (page ou élément) | `scripts/generer-image-api.sh <prompt.txt> <dossier neuf> <taille> --genre=<genre> --destination=LxH [--essai-rate=<dossier>] [--transparent] [références…]` (vérifié avant l'envoi : `verifier-appel.py`) |
 | Référence contre capture | `scripts/comparer.sh <référence> <capture> <sortie.png> [cote\|pile] [l:h:x:y]` |
 | Taille d'un texte | `node scripts/mesurer-texte.mjs <mesures.json> "<adresse Google Fonts>"` |
 | Contour d'une image détourée | `scripts/contour-alpha.sh <image>…` |
@@ -677,5 +681,5 @@ Chaque étape finit sur son critère. Le bureau d'abord, en entier.
 Les scripts lourds (`teinter-ciel`, `decouper-feuille`, `ecarts-groupes`, `nettoyer-alpha`, `comparer`, `contour-alpha`) réservent
 leur mémoire et se mesurent d'eux-mêmes au registre des pics (`creneau :` sur stderr) : [reference/memoire.md](../../reference/memoire.md).
 
-Les prompts qui ont marché, et ce que Codex fait de travers : [PROMPTS-CODEX.md](PROMPTS-CODEX.md).
+Les prompts qui ont marché, et ce que les générateurs font de travers : [PROMPTS-CODEX.md](PROMPTS-CODEX.md).
 Le relevé, le montage et leurs pièges : [ARTBOARD.md](ARTBOARD.md).

@@ -120,7 +120,7 @@ OUT.write_text(f"""<title>Textes des profils ACME</title>
 <header class="intro">
 <p class="eyebrow">Refonte du site · écran 2 des pages de profil</p>
 <h1>Textes des pages de profil</h1>
-<p class="chapo">Les textes tirés des relevés vérifiés, en six sections, tels qu'ils sont rangés dans <code>profils.md</code>. Lis, puis réponds au QCM dans le tchat.</p>
+<p class="chapo">Les textes tirés des relevés vérifiés, en huit sections, tels qu'ils sont rangés dans <code>profils.md</code>. Lis, puis réponds au QCM dans le tchat.</p>
 <div class="bascule" role="group" aria-label="Langue"><button type="button" class="langue" data-lang="fr" aria-pressed="true">Français</button><button type="button" class="langue" data-lang="en" aria-pressed="false">English</button></div>
 </header>
 <section class="aconfirmer" aria-labelledby="ac"><h2 id="ac">{total} points à confirmer</h2><ul>{resume}</ul></section>

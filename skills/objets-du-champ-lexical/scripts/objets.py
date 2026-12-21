@@ -6,7 +6,8 @@ Sortie : une erreur par ligne et le code 1, ou « juste : N objets » et le code
 
 Règles (Voky, 2026-12-10) : MAXIMUM objets au plus, fenêtres comprises ; un objet par bloc ; une fenêtre qui s'ouvre d'un bloc prend
 l'objet de ce bloc (elle n'en a pas à elle) ; une fenêtre de l'en-tête a le sien ; le décor va jusqu'à MAXIMUM, sans obligation de remplir (« 5d ») ; un seul
-porte-titre, l'objet du bloc titre (aucun sans bloc titre) ; pas de visage sur un objet de décor.
+porte-titre, l'objet du bloc titre (aucun sans bloc titre) ; un visage au seul objet unique au monde (clé ou mot « soleil » ou
+« lune »), à aucun autre, quel que soit son rôle.
 Schémas (plan PROMPT-20261210-002 de kumo, Task 2.1) :
   blocs.json  = {"application": {"titre_page", "terme" (le mot de mots.py), "histoire_en", "sujet_en", "ou_vit_en", "differences_en", "monde_en", "variantes_en",
                                   "tailles_en": {"24", "16", "13", "10"}},
@@ -26,6 +27,7 @@ MAXIMUM = 10                                       # « il faut toujours rester 
 ROLES = ('bloc', 'fenetre', 'decor')
 ENTETE = 'entete'                                  # `ouvre_depuis` d'une fenêtre ouverte depuis l'en-tête
 VISAGE = re.compile(r'\b(faces?|eyes?|smil\w*|mouth)\b', re.I)   # un visage dit dans la description anglaise
+UNIQUES = {'soleil', 'lune'}                       # uniques au monde : eux seuls portent un visage (clé ou mot)
 
 
 def verifier(objets: dict, structure: dict) -> list[str]:
@@ -46,8 +48,11 @@ def verifier(objets: dict, structure: dict) -> list[str]:
             e.append(f'objet « {o["cle"]} » : pour « {o.get("pour")} », qui n\'est pas un bloc')
         elif o['role'] == 'fenetre' and o.get('pour') not in cles_fenetres:
             e.append(f'objet « {o["cle"]} » : pour « {o.get("pour")} », qui n\'est pas une fenêtre')
-        elif o['role'] == 'decor' and VISAGE.search(o.get('en', '')):
-            e.append(f'objet « {o["cle"]} » : visage sur un objet de décor (« {VISAGE.search(o["en"]).group(0)} »)')
+
+    for o in obj:
+        visage = VISAGE.search(o.get('en', ''))
+        if visage and not UNIQUES & {o.get('cle'), o.get('mot')}:
+            e.append(f'objet « {o["cle"]} » : visage sur un objet qui n\'est pas unique au monde (« {visage.group(0)} »)')
 
     def compte(role, cle):
         return sum(1 for o in obj if o.get('role') == role and o.get('pour') == cle)

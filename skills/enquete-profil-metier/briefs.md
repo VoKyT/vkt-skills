@@ -10,13 +10,8 @@ pour le rédacteur : la surface de travail du dépôt, non suivie par Git.
 ```
 Who we are: ACME, a very small French company (SASU). A company recruits ONE of our profiles to reinforce its team (renfort d'équipe, close to "temps partagé" or staff augmentation). The visitor is a company: a founder, a manager, a hiring manager. The website is illustrated and playful (kawaii). Each profile has its own page in three screens: screen 1 = the profile's name, one sentence, an illustrated scene, a "Recruter ce profil" button; screen 2 = a LONG section (several screen heights) that must convince the buyer; screen 3 = a closing invitation, the button again, a link to the FAQ, a decorative element. The button opens a contact form already filled with the profile; we answer within 48 business hours. A separate FAQ page exists; screen 3 links to it.
 
-Screen 2 is built from six sections, chosen by the owner:
-1. Quand faire appel à ce profil, et quand s'en passer: the signs, in the client's team, that they need this profile, and when they do not
-2. Ce que nous prenons en charge: each mission, with what the client receives from it
-3. Un exemple de livrable: one illustrated fictitious deliverable, labelled "Exemple"
-4. Comment le profil rejoint votre équipe, et qui fixe les priorités: message, answer within 48 business hours, first exchange, contract, arrival, first weeks
-5. Le cadre, et si cela ne convient pas: formats, trial period, day rate, notice
-6. Renfort, recrutement ou agence ?: then two questions specific to the profile
+Screen 2 is built from eight sections, chosen by the owner:
+{SECTIONS : la liste numérotée de SKILL.md § 0}
 
 Facts decided by the owner (true, usable on the page):
 - Formats: full time or part time, as the client needs.
@@ -34,7 +29,7 @@ Hard constraints (these can NOT appear on the page): years of experience, diplom
 ```
 You are an independent reviewer. Your job: judge, objectively and critically, which sections of a "profile page" truly help convince a company to recruit one of our profiles, which are unimportant, and what is missing. The structure below was proposed by someone else: do not defer to it; keep, merge, drop, reorder or add anything. Read-only work: do not write or modify any file.
 
-{CONTEXTE, sans la liste des six sections}
+{CONTEXTE, sans la liste des huit sections}
 
 The proposed structure of screen 2: {SECTIONS PROPOSÉES, sans aucun verdict}
 
@@ -58,7 +53,7 @@ The profession: {NOM}. What this profile does for clients: {MISSIONS}.
 What to do:
 1. Find and read at least six real pages that present THIS profession to a buyer: the French market first ({PISTES FRANÇAISES}), then international ({PISTES INTERNATIONALES}). Read the raw text: fetch each page with curl and save its extracted text in your folder; use WebFetch only when a site refuses curl, and say so (WebFetch returns a model's summary, not the page). Never cite a page you did not read.
 2. Note what those pages show for this profession and what seems designed to convince the buyer, including where and how they display the price.
-3. Propose the elements our page should display for this profession, grouped by the six sections, plus any element outside them that pages for this profession show and that would matter to a buyer within the constraints. Number every element E1, E2, and so on. For each: the section; the element in one line; the concrete content for this profession (one or two lines: what the page would say or show); the evidence (URLs of pages you read that show it); why it helps a buyer decide. Be specific to this profession: its typical signs of need, missions and deliverables, the example deliverable worth illustrating, what its first weeks look like, the buyer's usual objections, and the alternatives that compete with it.
+3. Propose the elements our page should display for this profession, grouped by the eight sections, plus any element outside them that pages for this profession show and that would matter to a buyer within the constraints. Number every element E1, E2, and so on. For each: the section; the element in one line; the concrete content for this profession (one or two lines: what the page would say or show); the evidence (URLs of pages you read that show it); why it helps a buyer decide. Be specific to this profession: its typical signs of need, missions and deliverables, the example deliverable worth illustrating, what its first weeks look like, the buyer's usual objections, and the alternatives that compete with it.
 4. List briefly what those pages show that we cannot show (constraints), so nobody proposes it again.
 
 Report: in French, Markdown, about 900 words, in rapport.md in your folder, every claim about a page tied to its URL, ending with "Pages lues": each URL you actually read and the path of its saved text. Your final message: the report's path, then the report itself.
@@ -78,7 +73,7 @@ What to do:
 2. Re-fetch at least three of the pages it cites yourself (raw text with curl; WebFetch only if a site refuses curl, and say so) and check that what the report says about them is true. Note every claim you could not confirm. Check any amount derived from the day rate, and check any legal or regulatory claim against an official French source.
 3. For each element E1 to En, verdict "garder" or "enlever", with a one-line reason. Keep only what a buyer of this profession truly decides with, that is true or decided by the owner, fits the constraints, and is not redundant with another kept element. Remove what is generic, decorative, redundant, unprovable, promises what the owner has not decided (a free trial, a replacement, a guaranteed delay, practices the owner has not confirmed), or breaks a constraint. An element marked "à valider" or "à décider" is removed unless it is essential; if essential, keep it and mark it "à confirmer".
 4. If something essential for this profession is missing, name at most two such elements, with the evidence (a URL you read), marked "manque".
-5. Write the final list under the heading « ### Liste finale »: the kept elements grouped by the six sections, in reading order, each with its concrete content.
+5. Write the final list under the heading « ### Liste finale »: the kept elements grouped by the eight sections, in reading order, each with its concrete content.
 
 Verdict: in French, Markdown, about 600 words, in verification.md: a table (élément, verdict, raison), the pages re-checked and what you found, the "manque" items if any, then the final list. Your final message: the verdict's path, then the verdict itself.
 ```
@@ -97,7 +92,7 @@ Read first (read-only):
 
 {CONTEXTE}
 
-Already written for all profiles (do NOT repeat these facts; your texts sit next to them): the titles of the six sections, the arrival steps, the whole of « Le cadre » (formats, trial, day rate, invoicing, place, contract, guarantees) and the common comparison table Renfort / Recrutement / Agence.
+Already written for all profiles (do NOT repeat these facts; your texts sit next to them): the titles of the sections, the arrival steps, the whole of « Le cadre » (formats, trial, day rate, invoicing, place, contract, guarantees) and the common comparison table Renfort / Recrutement / Agence.
 
 What you write, in this order, one "- Clé : valeur" line per key, the French keys kept as is in both languages:
 - Phrase : the screen-1 sentence, one sentence in the voice "nous"
@@ -192,7 +187,7 @@ The texts and layouts, validated so far (do not rewrite them; report): {BLOC COM
 
 {CONTEXTE}
 
-For each of the six sections, in order, answer this checklist (one line per item, « ok » or the problem quoted):
+For each of the eight sections, in order, answer this checklist (one line per item, « ok » or the problem quoted):
 1. Every text key of the section and every common text is carried by exactly one box of its layout.
 2. No hard constraint is broken (tools, names, diplomas, numbers that count, prices outside the day rate, durations).
 3. Voice: « nous » for us, « vous » for the client; never « il » or « le profil » as a subject; French labour law wording.
@@ -203,7 +198,7 @@ Then across sections: motifs that should stay the same from one section to anoth
 Output file format:
 ## Relecture
 - S1 : …
-(six lines, then « Entre sections : … »)
+(eight lines, then « Entre sections : … »)
 ## À corriger
 Up to eight lines, each: the key, the problem, the smallest fix.
 

@@ -24,13 +24,13 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
    un GIF animé sur place, 8 images de 400 ms par Nano Banana 3 (la norme, plus bas ; l'ancienne voie, `animer-gif.py` par OpenAI en
    9 images de 160 ms, est refusée par le vérificateur depuis le 2026-12-11), fond transparent, petits mouvements, couleur de la mascotte écrite dans le prompt ; ce que l'original cache sous sa transparence,
    le ciel de la page sous un calque, ne part pas à l'API, qui y peignait ciel et nuages). Un élément sans personnage
-   (`montage.json` : `"sans_fantome": true`) prend `--sans-fantome` : le prompt commun faisait inventer des fantômes à un bâtiment.
+   (`montage.json` : `"sans_fantome": true`) le dit dans son prompt : un prompt commun faisait inventer des fantômes à un bâtiment.
    Un GIF bouge sans se déplacer : un élément coincé entre des blocs ou coupé par le bord de la page s'anime aussi ; coupé net par le
    bord de son image (tronc d'une branche au bord de la page), il part avec 120 px de marge transparente de ce côté, le surplus posé
    hors de la page : sans elle, l'API prolonge la coupe dans l'image voisine de sa planche et l'élément glisse (kumo, branche des
    apps, 36 px de glissement sans, 2 px avec, 2026-12-08). `--recaler` cale chaque image sur le bas du dessin : il fait trembler un
    élément dont le bas bouge (cœur qui se balance au bout d'une branche) ; sans lui dans ce cas. Une pancarte
-   animée : une faute de ses mots se corrige dans l'appel même du GIF (`--details`) ; ses versions par langue : `decor-en-calques`,
+   animée : une faute de ses mots se corrige dans le prompt même du GIF ; ses versions par langue : `decor-en-calques`,
    étape 6.
    Une fenêtre de case dont l'illustration dépasse du cadre (un ruban, une bulle) : l'original part à l'API en **rectangle plein**, sa
    bande transparente et ses coins comblés du ciel de la fenêtre, la saillie recollée au pixel ; avec la bande, l'API refaisait la
@@ -38,7 +38,7 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
    la saillie hors du cadre reste l'original, immobile (2026-12-06, Product Manager ; essai dans `acme-site`,
    `paillasse/agents/p-product-manager-1206/gif/` : `plein.py`, `poser-plein.py --saillie-fixe`, `cadre-api.py`). Pas encore dans
    `animer-gif.py` (`poser_fenetre`) : le faire à la main d'ici là, contrôles 14 à 16 de `verifier-montage` à code 0.
-   Le GIF se mesure ensuite avec son original (`fantomes.py <gif> --original <png>`, acme-site : son corps n'a pas viré au
+   Le GIF se mesure ensuite avec son original (`fantomes.py <gif> --original <png>`, acme-site, copie de travail `acme-site-code-site` tant que la refonte n'est pas dans `main` : son corps n'a pas viré au
    brun) et se fonce s'il le faut ; un fantôme éclairé en chaud reste un corps.
    **Un GIF bouge, et ça se mesure** (Voky, 2026-12-09 : « un GIF, c'est justement fait pour être animé ») : `scripts/mouvement.py
    <gif>…` donne la part des pixels qui changent d'une image à la suivante et entre l'image 1 et les autres, à 600 px de large ;
@@ -58,6 +58,11 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
    chaque pose (bras, têtes, corps), chacune nettement différente des autres, chaque intermédiaire à mi-chemin exact de ses deux poses,
    aucune image qui répète la précédente ; jamais un balancement en petits pas égaux (les ours qui patientent de kumo : 8 pas
    égaux paraissaient la même pose pendant 8 images, 18 % de pixels changés). Remplace « début, fin, accompli » du matin même.
+   **Plusieurs personnages qui échangent leurs places se corrigent par des ZONES, jamais par « même place, petits gestes »** (Voky,
+   2026-12-21, sablier de l'écran de chargement : « tu as mis quoi dans le prompt pour que le GIF il soit intact ? […] On n'avait pas
+   préparé un prompt avec 8 frames, sachant qu'il fait des choses différentes dans les 8 frames ? ») : chaque personnage garde sa zone
+   (son coin de la scène, son accessoire) et y fait les quatre poses nettes ci-dessus ; le brief du maître à l'agent le redit. Un
+   « mêmes places, petits gestes » avait donné 1,8 % de pixels changés, un GIF figé.
    **Le cadre se mesure, la consigne ne suffit pas** (Voky, 2026-12-18, écran 3 de Projets, ACME : « on voit que le GIF il descend
    et on voit une partie en arrière-plan qui monte. Enfin, il y a une partie verte derrière. On regarde en haut, on voit qu'il y a un
    dédoublement de la partie du haut du GIF ») : Nano Banana 3 décale ou zoome la scène entière d'une image à l'autre (le même jour,
@@ -108,13 +113,14 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
 2. **Poser** : l'original fixe se garde et se sert en mouvement réduit
    (`<picture><source media="(prefers-reduced-motion: reduce)" srcset="original.webp"><img src="anime.gif"></picture>`) ; le GIF sort
    son image 1 posée sur l'original (un calque, découpé à son contour, est couvert exactement ; une image à part garde son échelle, ses
-   images seulement translatées), palette exacte (un réencodage éclaircissait les fantômes, 85 → 89) ; l'original servi est `original.png`
+   images seulement translatées ; WebP dans l'artboard, MP4 à l'export du site : `lueurs-sans-lenteur`), palette exacte (un réencodage éclaircissait les fantômes, 85 → 89) ; l'original servi est `original.png`
    du dossier du GIF, même cadre, marge du mouvement comprise (poser l'union des images sur l'original décalait l'image 1 : 58 GIF sur
    75 au-delà de 2 px, 2026-11-30) ; il se pose dans la page par son contour utile (`job.json`). Limites : 256 couleurs, bord sans
    fondu (à juger en plein écran). Un élément en GIF ne prend pas de vie CSS au repos ; l'apparition au défilement reste (§ Les animations).
    Aucune lueur en `filter` sur la page qui porte des animations (règle et mesures : `maquette-par-reference`, « Une lueur externe
    blanche »).
    *Fini : chaque GIF posé par son contour utile, son original servi en mouvement réduit, la page à moins de 20 ms par image sous WebKit.*
+   Yier ou Bubu dans le GIF : skill `verifier-proportions-ours` sur l'image de départ puis sur `element.webp`, avant de le montrer à Voky.
 3. **Vérifier** : `apparitions.mjs` (code 0 : chaque groupe finit opaque et à sa place). La vue plein écran du canevas se montre
    à Voky : c'est la seule vérification qui ne se fait pas en local.
    *Fini : `apparitions.mjs` à code 0, la vue plein écran montrée à Voky.*
@@ -174,12 +180,16 @@ Scripts du skill par leur chemin entier (`${CLAUDE_SKILL_DIR}/scripts/…`). `an
 
 | Geste | Commande |
 |---|---|
-| Animer en GIF | `uv run -q --with Pillow --with numpy --with scipy python ${CLAUDE_SKILL_DIR}/scripts/animer-gif.py <élément.png> <sortie/> [--l L --h H] [--details "ce qui bouge"] [--sans-fantome | --personnages "…"] [--effort low|medium|high|xhigh|max] [--recaler] [--fenetre]` (`--personnages` : des personnages qui ne sont pas des fantômes, Yier et Bubu de kumo, décrits à la place de la phrase des fantômes et de leur couleur #6b625b) : `--effort`, les cinq efforts de l'API pour comparer un même GIF (Voky, 2026-12-08) ; sans l'option, `EFFORT_GIF` : high, le moins cher qui gardait les oreilles de Yier entières sur les neuf images (low et medium les coupaient, max les frôlait ; Voky, « 2a ») ; `--fenetre`, l'illustration entière d'une case, ciel peint compris (page de profil en fiche, 2026-12-02) : fond opaque demandé, chaque image étirée sur le cadre de l'original, calée sur lui par la couleur (l'API recadre parfois), recoupée à son alpha (le prompt commun « transparent » faisait vider la fenêtre) ; `element.gif` (son image 1 posée sur l'original), `original.png` (l'original dans le même cadre : celui qu'on sert en mouvement réduit), `brut.gif` (celui de l'API), `envoi.png` (l'image envoyée), `job.json` (taille, contour utile, alignement) ; `--recaler` : chaque image recalée sur le socle de la première (l'API décale les colonnes de sa planche), refus si du contenu sortirait du cadre ; tout refus de la pose arrive après l'appel, `job.json` (jetons compris) écrit avant lui : `--reposer` pose `brut.gif` sans l'API |
-| Reposer un GIF déjà fait (image 1 sur l'original, marge transparente de 2 px, sans API) | `uv run -q --with Pillow --with numpy --with scipy python ${CLAUDE_SKILL_DIR}/scripts/animer-gif.py <élément.png> <sortie/> --reposer` : refait `element.gif`, `element.webp` (couleurs pleines, si `cases/` existe), `original.png` (à servir avec lui) et `job.json` depuis `brut.gif` et `job.json` de `<sortie/>` (l'original : celui que nomme le job) ; repart de `brut.gif` : un fonçage fait après coup est perdu, relancer `fantomes.py --foncer` après la repose |
+| Générer la planche (un GIF, Nano Banana 3) | `python3 ${CLAUDE_SKILL_DIR}/../maquette-par-reference/scripts/generer-nb3.py <prompt.txt> <planche.png> <format> <classe> --genre=gif --destination=<zone, px CSS> --grille=2x4 [--fond=opaque] [images]` (étape 1) |
+| Couper la planche | `uv run -q --with numpy --with Pillow python ${CLAUDE_SKILL_DIR}/scripts/decouper-planche.py <planche.png> <dossier/> --original <original.png> --prompt <prompt.txt> [--fenetre]` |
+| Reposer un GIF déjà fait (image 1 sur l'original, marge transparente de 2 px, sans API) | `uv run -q --with Pillow --with numpy --with scipy python ${CLAUDE_SKILL_DIR}/scripts/animer-gif.py <élément.png> <sortie/> --reposer [--fenetre]` : refait `element.gif`, `element.webp` (couleurs pleines, si `cases/` existe), `original.png` (à servir avec lui) et `job.json` depuis `brut.gif` et `job.json` de `<sortie/>` (l'original : celui que nomme le job) ; repart de `brut.gif` : un fonçage fait après coup est perdu, relancer `fantomes.py --foncer` après la repose |
 | Apparitions entières | `node ${CLAUDE_SKILL_DIR}/scripts/apparitions.mjs <page.html>`, depuis un dossier qui a Playwright |
 | Tester les scripts | `uv run -q --with pytest --with Pillow --with numpy --with scipy python -m pytest -p no:cacheprovider ${CLAUDE_SKILL_DIR}/scripts` |
 
 ## Coûts
+
+- Un GIF (Nano Banana 3, la voie en vigueur) : 2K 0,07 $, 4K 0,13 $ la planche.
+- Avant (ancienne voie OpenAI, refusée depuis le 2026-12-11) :
 
 - Un GIF : un appel (retouche) à 1,5 fois la taille de l'élément dans la page, dans le budget de 8 294 400 pixels pour toutes ses images
   et dans la planche de l'API (1 280 px de côté au plus pour 9 images) :

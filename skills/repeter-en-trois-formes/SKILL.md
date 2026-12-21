@@ -1,6 +1,6 @@
 ---
 name: repeter-en-trois-formes
-description: Remplacer les objets qui se répètent dans une page générée (nuages, étoiles, fleurs, étincelles) par trois formes différentes, chacune redessinée seule, puis les semer par script dans le ciel libre, en miroir et en tailles variées, jusqu'à 25 % de ciel visible. Use when une page composée (composer-le-fond) reçoit ses nuages ou ses petits objets répétés, quand une page multiplie un même objet à chaque génération, ou quand le ciel visible d'une page composée sort de 20 à 30 %.
+description: Remplacer les objets qui se répètent dans une page générée (nuages, étoiles, étincelles) par trois formes différentes, chacune redessinée seule, puis posées chacune une fois par script dans le ciel libre, en tailles variées, le ciel visible contrôlé. Les plantes : composer-le-fond. Use when une page composée (composer-le-fond) reçoit ses nuages ou ses petits objets répétés, quand une page multiplie un même objet à chaque génération, ou quand le ciel visible d'une page composée sort de 20 à 30 %.
 ---
 
 # Répéter en trois formes
@@ -11,8 +11,9 @@ formes suffisent, variées par miroir et par taille, posées par un script dans 
 du calendrier de kumo) n'est pas un objet répété : il reste un élément.
 
 **Chaque forme une fois, plus de doublon** (Voky, 2026-12-11 : « tu vas mettre les 3 formes différentes en une seule fois […]
-Finalement, on ne fera plus de duplication ») : trois formes, trois objets posés (3 nuages, 3 buissons, 3 fleurs), jamais deux fois la
-même forme, miroir compris.
+Finalement, on ne fera plus de duplication ») : trois formes, trois objets posés, jamais deux fois la
+même forme, miroir compris. Les plantes (buissons, fleurs) ne passent pas par ce skill : `composer-le-fond` (12 fleurs, 4 buissons,
+95 % visibles).
 
 **Des nuages simples, rien d'autre** (Voky, 2026-12-13 : « des vrais nuages. Et pas des nuages arc-en-ciel […] des nuages sans
 décor ») : chaque forme de nuage est un nuage seul, blanc nuancé de violet très clair, sans arc-en-ciel, étoile, objet ni visage
@@ -25,8 +26,8 @@ en bas ») : chaque nuage tient tout entier au-dessus de la moitié de la hauteu
 des 5 %, dans l'ordre des couches de `composer-le-fond`. Un nuage ne touche jamais un grand bloc ; il passe derrière l'en-tête
 (« quand je dis pas cachés derrière l'interface, c'est pas les grands panneaux. Tu peux les mettre derrière le header »), tout entier
 dans l'écran (moins de 5 m, `composer-le-fond`), 25 % de lui au moins dans le ciel visible ; sans place à sa hauteur, il rapetisse
-par pas de 10 % (calendrier de kumo, le mois étiré au bord : 0,55 à 0,72 m entre l'en-tête et le haut de l'écran). Buissons, puis fleurs devant eux, devant l'arbre et derrière les personnages et
-les blocs, 60 % de chacun visible (« je les vois pas du tout » à 30 % derrière l'arbre). Kumo : `nuages-fond.py`, `bande-sol.py`.
+par pas de 10 % (calendrier de kumo, le mois étiré au bord : 0,55 à 0,72 m entre l'en-tête et le haut de l'écran). Kumo :
+`nuages-fond.py`.
 
 **Un visage seulement sur un objet unique** (Voky, 2026-12-10 : « le soleil, on est sûr de le voir qu'une seule fois, donc on va
 mettre un visage dessus », « mettre des fleurs partout comme ça, je suis pas fan ») : un objet répété (fleur, buisson, nuage,
@@ -43,31 +44,29 @@ entre deux objets, dans le rendu.*
 ```
  page validée ──► 3 exemplaires de formes différentes ──► isoler-par-redessin ×3 ──► agent vérificateur (high)
                                                                                           │
- capture de l'artboard sans les formes ──► semer.py --capture ──► poses.json ──► montage ──► mesurer-ciel.py : 20 à 30 %
+ capture de l'artboard sans les formes ──► semer.py --une-fois ──► poses.json ──► montage ──► mesurer-ciel.py : 20 à 30 %
 ```
 
 ## Les étapes
 
 1. **Relever les objets répétés** de la page : ce qui revient au moins trois fois, même sorte, sans rôle propre (nuages,
-   étoiles, fleurs, étincelles). *Fini : la liste des objets, chacun avec ses exemplaires sur la page.*
+   étoiles, étincelles ; les plantes : `composer-le-fond`). *Fini : la liste des objets, chacun avec ses exemplaires sur la page.*
 2. **Choisir trois exemplaires** par objet, de silhouettes différentes (nombre de bosses ou de branches, rapport largeur sur
    hauteur, symétrie). *Fini : trois boîtes par objet.*
-3. **Isoler chacun** : skill `isoler-par-redessin` (Codex, l'API quand il est plein), posé à l'échelle de la page
+3. **Isoler chacun** : skill `isoler-par-redessin` (par l'API), posé à l'échelle de la page
    par `poser.py`, alpha nettoyé. *Fini : trois images par objet, regardées sur orange, à l'échelle de la page.*
 4. **Vérifier les formes** : un agent vérificateur neuf (`sonnet`, effort `high`) répond, par objet, « les trois formes sont-elles
    différentes ? », sortie écrite dans un fichier (`verdict.md`) ; une forme jugée trop proche se refait (étape 2).
    *Fini : verdict écrit, aucune paire trop proche.*
 5. **Capturer** l'artboard composé sans les formes : ciel, bande du sol, décor, nuage-titre, interface (rendu du projet).
    *Fini : capture au format de l'artboard.*
-6. **Semer** : `semer.py --capture <capture.png> --formes <a> <b> <c> --cible 0.25 --graine 1 > poses.json`. Le ciel visible est le
-   ciel de `mesurer-ciel.py` sur la capture ; le ciel libre, le même érodé de 24 px (aucune forme à moins de 24 px d'un bloc, d'un
-   élément ni de la bande ; deux formes à 5 % de la largeur au moins, ci-dessus ; le cadre d'un GIF du calendrier de kumo déborde de sa pose de 11,4 px au plus). Chaque pose prend la
-   forme la moins servie, une taille de 0,6 à 1,2 fois la sienne, un miroir une fois sur deux, la place la plus éloignée des
-   formes déjà posées ; le semis s'arrête quand le ciel visible descend à la cible, ou faute de place (message sur stderr).
-   *Fini : `poses.json`, et la ligne stderr qui dit le ciel visible atteint.*
+6. **Semer** : `semer.py --capture <capture.png> --formes <a> <b> <c> --une-fois --graine 1 > poses.json`. Le ciel libre est le ciel
+   de `mesurer-ciel.py` sur la capture, érodé : aucune forme à moins de l'écart (`--ecart`, 5 % de la largeur, ci-dessus) d'un bloc,
+   d'un élément, de la bande ni d'une autre forme. Chacune est posée une fois, à une taille de 0,6 à 1,2 fois la sienne.
+   *Fini : `poses.json`, trois poses.*
 7. **Poser** dans la couche 1 (`composer-le-fond`) : chaque pose en `left: x; top: y; width: largeur` (hauteur à l'échelle),
-   `transform: scaleX(-1)` si `miroir`. Capturer, puis `mesurer-ciel.py` : hors de 20 à 30 %, nouveau semis, cible corrigée de
-   l'écart mesuré (ou autre graine). *Fini : ciel visible de 20 à 30 %, capture regardée : aucune forme sur un bloc ni un
+   `transform: scaleX(-1)` si `miroir`. Capturer, puis `mesurer-ciel.py` : hors de 20 à 30 %, nouveau semis (autre graine, ou tailles
+   par `--hauteur`), jamais une forme de plus. *Fini : ciel visible de 20 à 30 %, capture regardée : aucune forme sur un bloc ni un
    élément.*
 
 ## Mesures
@@ -82,11 +81,11 @@ Une simulation ne prévoit pas le ciel réel : les vraies captures (lueurs blanc
 ## Les commandes
 
 `${CLAUDE_SKILL_DIR}/scripts/semer.py`, lancé par `uv run -q --with Pillow --with numpy --with scipy python` ;
-inscrit au registre des pics (`reference/memoire.md`). Des objets à taille réelle (buissons, fleurs, nuages près des ours) se
+inscrit au registre des pics (`reference/memoire.md`). Des objets à taille réelle (nuages près des ours) se
 sèment à `--hauteur <px>`, la hauteur cible de `proportions.py --cible` (skill `respecter-les-proportions`).
 
 | Geste | Commande |
 |---|---|
-| Semer depuis une capture | `semer.py --capture <capture.png> --formes <a.png> <b.png> <c.png> [--cible 0.25] [--graine 1] [--marge 24] [--ecart <px>] [--hauteur <px>] > poses.json` |
-| Semer depuis des masques faits | `semer.py --libres <libres.png> [--ciel <ciel.png>] --formes …` (blanc = libre ; `ciel` = `libres` par défaut) |
+| Semer depuis une capture | `semer.py --capture <capture.png> --formes <a.png> <b.png> <c.png> --une-fois [--graine 1] [--marge 24] [--ecart <px>] [--hauteur <px>] > poses.json` |
+| Semer depuis des masques faits | `semer.py --libres <libres.png> [--ciel <ciel.png>] --formes … --une-fois` (blanc = libre ; `ciel` = `libres` par défaut) |
 | Tester | `uv run -q --with pytest --with Pillow --with numpy --with scipy python -m pytest -q -p no:cacheprovider ${CLAUDE_SKILL_DIR}/scripts` |

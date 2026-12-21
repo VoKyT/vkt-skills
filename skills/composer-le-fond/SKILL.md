@@ -1,6 +1,6 @@
 ---
 name: composer-le-fond
-description: Composer le fond d'une page générée couche par couche au lieu de le repeindre sous un masque : ciel en couleur CSS, objets répétés semés, bande du sol redessinée entière par l'API, puis décor, titre et interface par-dessus. Use when une page de maquette-par-reference doit perdre son fond peint (éléments isolés, interface en HTML), quand la bande du sol d'une page est à faire ou à refaire (colline, nuages au sol), ou quand le ciel visible d'une page composée sort de 20 à 30 %.
+description: Composer le fond d'une page générée couche par couche au lieu de le repeindre sous un masque : ciel en couleur CSS, objets répétés semés, colline en kit de trois morceaux (Nano Banana 3), puis décor, titre et interface par-dessus. Use when une page de maquette-par-reference doit perdre son fond peint (éléments isolés, interface en HTML), quand la bande du sol d'une page est à faire ou à refaire (colline, nuages au sol), ou quand le ciel visible d'une page composée sort de 20 à 30 %.
 ---
 
 # Composer le fond
@@ -59,16 +59,34 @@ droit, `boites.decor()`), jamais décalés vers un côté.
   épais et des couleurs vives et saturées (kumo : `maquette/prompts-images/fleurs-buisson-openai.txt`, 2 223 jetons, environ
   0,04 $ estimés) ; chaque plante se coupe par composantes connexes dans sa case.
 
-**La lueur blanche (outer glow) est aux personnages et à l'interface seuls** (Voky, 2026-12-11 : « Les outer glow blancs, c'est que pour
-les personnages et les éléments de l'application ») : le fond (ciel, nuages, colline, plantes, grand soleil) n'en a jamais. Les boutons et
+**La lueur blanche (outer glow), selon le projet.** kumo (Voky, 2026-12-11 : « Les outer glow blancs, c'est que pour les
+personnages et les éléments de l'application ») : le fond (ciel, nuages, colline, plantes, grand soleil) n'en a jamais ; les boutons et
 capsules de l'interface non plus (Voky, 2026-12-11 : « lorsqu'ils sont compris dans des zones qui appartiennent à l'interface […] il
-n'y a pas besoin d'outer glow blanc ») ; le halo blanc reste aux textes et aux personnages.
+n'y a pas besoin d'outer glow blanc ») ; le halo blanc reste aux textes et aux personnages. ACME et tout nouveau projet : lueur
+autour des boutons et de l'interface (Voky, 2026-12-21 : « Moi, j'aime bien quand il y a des lueurs. Et au pire, je te dirai si je n'ai
+plus envie » ; `maquette-par-reference`, qui porte aussi les règles de décor d'ACME).
 
 ## Les étapes
 
 1. **Ciel** : une couleur, mesurée sur la référence et jamais plus foncée que #a2e0f5 (`maquette-par-reference`, « Un ciel
    turquoise clair »), dans `:root` du CSS du montage (kumo : `--ciel: #75eafe`). *Fini : la variable existe, l'artboard la
    pose en fond.*
+2. **Colline** : un kit en trois morceaux (embout gauche, boucle, embout droit), prompt
+   `<projet>/maquette/prompts-images/kit-colline.txt` (le modèle : `etirer-en-tranches`, « Le prompt du kit ») ;
+   `python3 ${CLAUDE_SKILL_DIR}/../maquette-par-reference/scripts/generer-nb3.py <prompt> <kit.png> <format> <classe> --genre=colline
+   --destination=<zone de la colline, px CSS> [image de style]`, fond transparent. *Fini : regardé sur orange, trois morceaux,
+   coupes droites.*
+3. **Trancher** : `etirer-en-tranches/scripts/trancher.py <kit.png> <sortie/> --ajuster` (étape 3 de ce skill). *Fini : code 0,
+   joints zoomés ×4.*
+4. **Regarder** : la colline sur orange, puis composée (ciel, colline, éléments posés) avec chaque appui zoomé ×2. *Fini : aucune
+   tache, aucun contour rompu ; chaque élément pose sur le sol.*
+5. **Composer** la page dans l'ordre des couches ; la colline en bas, pleine largeur. Les nuages : `repeter-en-trois-formes`.
+   *Fini : capture de l'artboard, ciel visible de 20 à 30 % (`mesurer-ciel.py`).*
+
+## Ancienne voie : la bande redessinée par OpenAI
+
+Avant le 2026-12-10 ; le vérificateur refuse aujourd'hui la colline chez OpenAI. Gardée pour relire les pages déjà composées, à ne pas lancer.
+
 2. **Effacer** : `bande.py effacer` avec chaque élément posé dans la bande (son image et sa boîte : la pose du montage) et
    l'interface peinte qui y descend (masque blanc, élargi de son halo, 16 px). Chaque contour est élargi de 16 px et les fentes de
    moins de 32 px entre éléments se ferment : le ciel entre deux ours côte à côte fixait la ligne du sol 70 px trop bas.
@@ -80,19 +98,13 @@ n'y a pas besoin d'outer glow blanc ») ; le halo blanc reste aux textes et aux 
    sol du bas de la page en bas ; sous la dernière poche de ciel, l'effacé devient sol plein. Le haut de la toile prend le ciel
    qui touche la bande. Imprime et écrit `<toile>.json` : `hauteur` (rangées de la bande dans la toile), `sol` (ligne du sol),
    `ciel`. *Fini : toile regardée, aucun trou, aucun magenta, aucun objet.*
-5. **Redessiner** par l'API (avant le 2026-12-10 ; depuis, la colline passe par Nano Banana 3, `generer-nb3.py --genre=colline`, et le vérificateur refuse ce genre chez OpenAI) : `generer-image-api.sh <prompt> <dossier neuf> 1920x640 --transparent <toile>`,
+5. **Redessiner** par l'API : `generer-image-api.sh <prompt> <dossier neuf> 1920x640 --transparent <toile>`,
    effort medium et complexité basse (la norme ; en bas, des restes flous) ; le prompt ci-dessous. Environ 15 s et 1 860 jetons par appel : deux appels en parallèle,
    le meilleur gardé. *Fini : `generated.png` en 1920 × 640.*
 6. **Extraire** : `bande.py extraire <generated.png> <hauteur> <bande.webp> --sol <sol> --ciel <ciel>` : le ciel retiré, la largeur
    de la page. Code 1 si la rangée du haut porte du sol (colline coupée) ou s'il reste du transparent sous la ligne du sol (trou) :
    un nouvel appel. *Fini : code 0.*
-7. **Regarder** : la bande sur orange ; posée en couleur sur la page grisée (le sol continue la page) ; composée (ciel, bande,
-   éléments posés) avec chaque appui zoomé ×2 (pieds, objets posés). *Fini : aucune tache floue, aucun reste d'objet, aucun
-   contour rompu ; chaque élément pose sur le sol.*
-8. **Composer** la page dans l'ordre des couches ; la bande à `top: y0`, pleine largeur (le mobile en prend le milieu). Les objets
-   répétés : `repeter-en-trois-formes`. *Fini : capture de l'artboard, ciel visible de 20 à 30 % (`mesurer-ciel.py`).*
-
-## Le prompt de la bande
+### Le prompt de la bande
 
 Un repeint fidèle d'une image jointe : complexité basse, prompt réduit au sol et au style (`maquette-par-reference`, « Une page
 refaite part de deux feuilles »), aucune couleur en hexadécimal, aucun objet nommé (un objet nommé revient). Kumo,

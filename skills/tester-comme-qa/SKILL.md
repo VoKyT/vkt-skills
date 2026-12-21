@@ -34,7 +34,8 @@ Une question par test : **faut-il le vrai compte de Voky ou de vraies données ?
 ## Qui
 
 - **Playwright : autant de testeurs que de groupes de pages sans lien, jusqu'à 8 navigateurs sur la machine** (mesuré le 2026-12-20 :
-  1 page en 5 s, 8 ensemble en 14 s, 0,5 Go chacun). Agent `testeur-playwright`, qui porte son modèle, son effort et ce skill.
+  1 page en 5 s, 8 ensemble en 14 s, 0,5 Go chacun ; mesure de pages légères : les captures de pages lourdes, les artboards, restent à 2 rendus, et un testeur attend
+  leur fin). Agent `testeur-playwright`, qui porte son modèle, son effort et ce skill.
 - **Chrome : une seule session à la fois, chacune son tour**, tenu par le hook `tour-chrome.py` :
   - le premier geste prend Chrome ; une autre session est refusée et apprend qui l'a ;
   - elle lance `python3 ~/.claude/bin/tour-chrome.py attendre` **en arrière-plan** : la commande finit quand son tour vient, ce qui la
@@ -42,7 +43,7 @@ Une question par test : **faut-il le vrai compte de Voky ou de vraies données ?
   - **`python3 ~/.claude/bin/tour-chrome.py rendre` est le dernier geste de tout passage en Chrome** ; oublié, le tour se libère après
     10 min sans geste. `etat` dit qui l'a et qui attend.
 - Testeur Chrome : un agent général, `sonnet`, effort `medium`, un seul par session (ses agents partagent
-  les onglets). Outils `claude-in-chrome` absents de la session : ses tests passent à une session qui les a, dits `BLOQUÉ` sinon.
+  les onglets). Outils `claude-in-chrome` absents de la session : `reference/chrome.md`, « Autres faits mesurés » (jamais par SECOURS).
 - **Avant de lancer le testeur Chrome sur une page derrière une connexion**, vérifier dans l'onglet que la session existe (l'API du site
   répond autre chose que 401) ; sinon la session principale la fait (garde-fou « Connexion » ci-dessous), sans le demander à Voky (2026-12-18 :
   16 tests laissés `BLOQUÉ` et Voky prié de se connecter, alors qu'un clic suffisait).

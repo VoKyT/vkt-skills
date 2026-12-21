@@ -34,7 +34,8 @@ Le détail de chaque étape est au journal de la reprise (`~/.local/state/claude
 
 ## Le veilleur bascule aussi
 
-- Le veilleur (skill `relancer-apres-limite`, ADR 0016) bascule seul : sessions coupées et autre compte utilisable,
+- Le veilleur (skill `relancer-apres-limite`, ADR 0016) peut basculer seul ; **en pause depuis le 2026-12-16** (décision de Voky),
+  l'état se lit par `reprise.py veille --etat`. Hors pause, il bascule quand : sessions coupées et autre compte utilisable,
   account-b à 80 % de sa fenêtre de 5 h ou de sa semaine (de 9 h à 17 h en semaine seulement) ; sous 80 %, il laisse les sessions sur account-b. Ses lignes sont `veille :` au même journal.
 - Les sessions qui travaillaient ou étaient coupées au moment de la bascule sont notées à reprendre : le veilleur leur
   dit de reprendre dès qu'elles sont au repos sur le nouveau compte (PROMPT-20261209-001).

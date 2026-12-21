@@ -1,34 +1,21 @@
-# Appeler Codex et lui parler
+# Les prompts d'image et l'appel
 
-Codex génère par son outil `image_gen`, appelé ici en ligne de commande. Les prompts s'écrivent en
+Toute image passe par l'API (`scripts/generer-image-api.sh`) : Codex est résilié (2026-12-17). Les prompts s'écrivent en
 anglais, un fichier par image, gardés dans le projet (`refonte/prompts-images/` chez ACME).
 
 ## L'appel
 
-```bash
-scripts/generer-image.sh prompts/mascotte.txt paillasse/gen/mascotte logo.png references/landing_page.png
-```
-
-- Le dossier de sortie doit être **neuf** ; l'image sort en `generated.png` (1254 × 1254 en carré,
-  1672 × 941 en 16:9, 1536 × 1024 en 3:2, 1024 × 1536 en 2:3).
-- Une génération prend une à deux minutes. Plusieurs se lancent **en parallèle** en arrière-plan.
+- Le dossier de sortie doit être **neuf** ; l'image sort en `generated.png`. Plusieurs se lancent **en parallèle** en arrière-plan.
 - Jusqu'à 8 références jointes. Joindre le **logo** pour un personnage, la **référence** pour le style.
-- **Plafond** : les réglages de Voky portent `FORGE_SESSION_IMAGES=0`. Le script le lève à 16 images
-  par 12 heures, sur son accord du 2026-11-18. Le compte se tient dans **un registre par projet**,
-  hors du dépôt (`~/.local/state/maquette-par-reference/<projet>/`, commun à ses worktrees) : le
-  script l'annonce à chaque appel. Dire le nombre d'appels dans le rendu.
-- **Plafond atteint** : passer par l'API OpenAI tant qu'il est fermé, sans plafond d'appels payants, revenir à Codex dès qu'une place se rouvre
-  (règle de Voky du 2026-11-18). Lire le registre avant chaque image : `generer-image.sh` l'annonce, et répond
-  `session cap reached` quand les 16 places sont prises. Le plafond reste à 16.
 - **La clé** est celle de MyApp : `OPENAI_API_KEY` dans `~/projects/my-app/.env`. Le script
   la lit à chaque appel ; elle reste dans ce fichier, hors de toute sortie et de tout dépôt. Clé refusée ou absente :
-  s'arrêter, dire l'heure où Codex se rouvre, appeler Voky.
+  s'arrêter, appeler Voky.
 - **L'appel par l'API** : `scripts/generer-image-api.sh <prompt.txt> <dossier neuf> <taille> --genre=<genre> --destination=LxH [--transparent] [références…]`,
-  La taille se donne ici (Codex la lisait dans le prompt), les deux côtés multiples de 16 ; `--transparent` pour une
+  La taille se donne ici, les deux côtés multiples de 16 ; `--transparent` pour une
   image à part.
 - **Modèle : toujours `gpt-image-2.6-sunburst`** (Voky, 2026-11-18), fixé dans le script.
-- **Effort `max` pour la page en grand et les feuilles de l'écran 2 (`--page`), `xhigh` pour les feuilles de l'écran 1 et de
-  l'écran 3 (`--feuille`), `medium` sinon** (Voky, 2026-11-25 ; `max` pour toute feuille le 2026-11-21, `medium` le matin même,
+- **Effort `max` pour une page (`--page`) et une feuille de miniatures (`--feuille`), `xhigh` pour un écran seul (`--ecran`),
+  `medium` sinon** (Voky, 2026-12-09 ; avant : `xhigh` pour les feuilles des écrans 1 et 3, 2026-11-25 ; `max` pour toute feuille le 2026-11-21, `medium` le matin même,
   `high` du 2026-11-18 au 20) : c'est le
   réglage `quality` de l'API, le script l'impose selon le genre d'image. Jetons de sortie d'une image 1920 × 3840 : `medium`
   2 228 (40 s), `high` 2 700, `xhigh` 4 799 (66 s), `max` 10 798 (89 s ; accepté, au-dessus de `xhigh`), mesurés le 2026-11-21 sur
@@ -36,20 +23,16 @@ scripts/generer-image.sh prompts/mascotte.txt paillasse/gen/mascotte logo.png re
   presque sans faute sur les neuf miniatures et image plus nette qu'en `medium` ; `max` a donné des mises en page plus
   inventives (arbre, chemin, orbite), `xhigh` des habillages variés d'une même grille (timbres, coussins, bulles) : un tirage
   chacun.
-- **Complexité `high`, toujours** (Voky, 2026-11-19 : « reste toujours dans high ») : c'est le réglage `complexity`, ce
-  que le modèle prépare avant de rendre, imposé par le script comme l'effort. `medium` et `low` essayés le 2026-11-21 (feuille
+- **Complexité basse, feuille en `max`** (Voky, 2026-12-09) : c'est le réglage `complexity`, ce que le modèle prépare avant
+  de rendre, imposé par le script comme l'effort. Avant : `high` (Voky, 2026-11-19 : « reste toujours dans high »). `medium` et `low` essayés le 2026-11-21 (feuille
   de neuf de l'accueil, effort `medium`, à la demande de Voky) : acceptés, mêmes jetons qu'en `high` (2 228 en sortie, 5 309 en
   tout) et même durée (37 à 40 s) ; un tirage chacun, des écarts pas plus grands qu'entre deux tirages en `high`. En effort
   `max` (feuille de Recrutez, 2026-11-23, même prompt) : `low` a peint neuf fois la même grille de cartes, `high` neuf idées
-  (porte, coffre à talents, podium à lauriers, tapis roulant, livre) ; même prix. La complexité reste `high`.
+  (porte, coffre à talents, podium à lauriers, tapis roulant, livre) ; même prix.
   Le prix n'est pas connu de l'outil : lire `providerUsage` dans `job.json` et dire les jetons. Mesuré le
   2026-11-18 : 1 400 à 2 900 jetons de sortie par image, 40 s.
 - L'API suit le prompt de plus près que Codex : « une phrase courte » doit se chiffrer (« dix mots au plus »),
   sinon elle recopie la liste qu'on lui donne pour comprendre.
-- `TOOL_UNAVAILABLE` sur tous les appels : le compte Codex connecté n'offre pas `image_gen`. S'arrêter,
-  appeler Voky. Il se reconnecte (`codex login`) et la génération reprend sans rien changer. Sur un
-  seul prompt quand les autres passent (huit références jointes, deux fois, 2026-11-19) : ce prompt
-  passe par l'API au même format.
 - L'accueil d'ACME a coûté 12 images pour trois formats : 4 images à part, 3 décors,
   1 référence tablette, 4 essais remplacés.
 
@@ -116,7 +99,7 @@ Joindre la **capture du bureau fini** (pas la référence d'origine). Les mots d
   1.42 to 1) … Landscape image, 3:2 ».
 - Ajouter « Show only the web page itself, full-bleed: no device frame, no browser window, no status
   bar » : une image sans cadre se mesure sans rognage.
-- Codex recopie les textes français sans faute et tient toute la page dans un écran, donc en petit.
+- Avant (Codex) : il recopiait les textes français sans faute et tenait toute la page dans un écran, donc en petit.
   C'est la référence : on la suit.
 
 ### 4. Une référence de départ, quand il n'y en a pas
@@ -141,7 +124,7 @@ laisser choisir avant de construire.
 ### 5. L'écran 2 d'une page
 
 Une image au format par hauteur d'écran ([SKILL.md](SKILL.md), « Une page plus haute qu'un écran »),
-Codex d'abord. Le contenu se répartit avant : ce que montre chaque image. Joindre l'écran 1, l'image
+Par l'API. Le contenu se répartit avant : ce que montre chaque image. Joindre l'écran 1, l'image
 précédente, le logo, et ce qui porte le contenu.
 
 > The first attached image is screen 1 of the page « … » of the ACME website, on a desktop screen
@@ -166,7 +149,7 @@ précédente, le logo, et ce qui porte le contenu.
 
 ### 6. La page entière
 
-Une image 1920 × 3840 par page, par l'API, effort `medium` et complexité `medium` (`high` avant le 2026-12-07) ([SKILL.md](SKILL.md), « Une page plus haute
+Une image 1920 × 3840 par page, par l'API, effort `max`, complexité basse (avant : effort `medium`, complexité `medium`) ([SKILL.md](SKILL.md), « Une page plus haute
 qu'un écran »).
 
 #### La feuille de miniatures (2026-11-21, « 1b », neuf en grille)
@@ -243,7 +226,7 @@ proposals for the TOP / the MIDDLE / the BOTTOM of this page […] shows only th
   le cinquième profil sur toute la largeur neuf fois sur neuf, et une ligne inventée (« ACME « Recrutez nos profils » »)
   au-dessus de l'invitation de l'écran 3. Trois places sur seize par page du site, aucun jeton d'API.
   Verdict de Voky (2026-11-25) : l'API partout pour les feuilles et les pages (« quand il y a trop d'informations, comme dans
-  l'écran numéro 2, ça fait vraiment de la merde […] pour l'écran numéro 3, c'est encore pire ») ; Codex garde les éléments isolés.
+  l'écran numéro 2, ça fait vraiment de la merde […] pour l'écran numéro 3, c'est encore pire ») ; avant : Codex gardait les éléments isolés.
 
 #### La feuille à idées (2026-11-23, feuille de pages entières : historique)
 

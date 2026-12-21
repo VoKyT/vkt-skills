@@ -9,13 +9,13 @@ claude plugin install vkt-skills@vkt-skills
 
 Each skill is then called `/vkt-skills:<name>`, and Claude also loads it by itself when your request matches its description. The skills are written in French, my working language. Claude reads them the same whatever language you talk to it in.
 
-Installed, the plugin adds about 1,900 tokens to every session: the descriptions of its 16 skills (`claude plugin details vkt-skills@vkt-skills`). A skill's full text loads only when it runs.
+Installed, the plugin adds the descriptions of its 23 skills to every session (`claude plugin details vkt-skills@vkt-skills` gives their cost in tokens). A skill's full text loads only when it runs.
 
 ## The map
 
-<img src="assets/map.png" alt="The 29 skills in three families: pages from a reference image, Remote Control sessions, extensions per project" width="900">
+<img src="assets/map.png" alt="The 31 skills in three families: pages from a reference image, Remote Control sessions, extensions per project" width="900">
 
-Eighteen skills make pages and ship in the plugin. Six more run my own machine: my phone sessions and the skills each project loads. They are here to read, not to install.
+Twenty-three skills make and check pages and ship in the plugin, three of them retired. Eight more run my own machine: my phone sessions and the skills each project loads. They are here to read, not to install.
 
 ## From a reference image to a page
 
@@ -24,8 +24,8 @@ Eighteen skills make pages and ship in the plugin. Six more run my own machine: 
 I draw (or generate) one picture of the page I want. Then:
 
 1. `fouiller-le-contexte` writes a context file first: what the site is, what the page tells, what each object means. Every image prompt starts from it, so a generator never gets "small gentle motions" when the page is about a QA engineer finding a bug.
-2. `maquette-par-reference` rebuilds the picture as a page in Claude Design, desktop and mobile, and compares screenshots with the reference until they overlay. Codex draws the images.
-3. `isoler-par-redessin` turns each character or object of the page into its own image on a transparent background. It does not cut the element out: it asks Codex to redraw it alone, from a square crop centred on it. No stray pixels, no half of a neighbour.
+2. `maquette-par-reference` rebuilds the picture as a page in Claude Design, desktop and mobile, and compares screenshots with the reference until they overlay. The OpenAI image API draws the pictures.
+3. `isoler-par-redessin` turns each character or object of the page into its own image on a transparent background. It does not cut the element out: it asks the image API to redraw it alone, from a square crop centred on it. No stray pixels, no half of a neighbour.
 4. `composer-le-fond` rebuilds the background in layers instead of keeping the painted one (next section).
 5. `animer-en-gif` animates each isolated element in place, as a GIF, and keeps the still original for people who turn motion off.
 6. `verifier-montage` checks the assembled page (cut characters, missing glows, flat titles, GIFs too pale, broken text) and loops until it finds zero defects.
@@ -41,8 +41,8 @@ A generated page arrives as one flat painting. Text in it cannot be translated, 
 | Layer | Made by | What it holds |
 | --- | --- | --- |
 | Sky | `composer-le-fond` | a CSS colour, nothing painted |
-| Repeated objects | `repeter-en-trois-formes` | three different clouds (or stars, or flowers), each redrawn alone, sown by script, mirrored and resized, until about 25 % of the sky shows |
-| Ground band | `composer-le-fond` | the strip of ground or low clouds, redrawn whole by the image API |
+| Repeated objects | `repeter-en-trois-formes` | three different clouds (or stars), each redrawn alone and placed once by script; 20 to 30 % of the sky stays visible |
+| Ground band | `composer-le-fond` | the hill, drawn as a three-piece kit (left end, loop, right end) that stretches to any width |
 | Decor | `respecter-les-proportions` | every bush and flower at its real height, measured against the page's reference characters (a bear is one metre) |
 | Title shape | `etirer-en-tranches` | the painted shape behind a title (cloud, ribbon, plaque) cut into left cap, repeating loop and right cap, so it stretches to the length of its text in any language |
 | Title | the page itself | real text, in any language and any length |
@@ -68,15 +68,17 @@ The dots say what a run costs in tokens: ●○○ little more than a normal exc
 | `objets-du-champ-lexical` | Picks the objects that dress an app from the lexical field of its subject (the 50 most associated words): one per block, decor up to ten in all, checked by script. An app looks like what it is about, never default clouds. | ●●○ | no |
 | `quatre-dispositions` | Before a new or rebuilt interface is drawn, proposes four truly different layouts as grey wireframes (desktop and phone), scores them out of 10 on measured simplicity criteria (one-click gestures, visible buttons, a fixed "where am I" mark) and recommends the best total, taken by default after 15 minutes without an answer. Style comes only after: restyling a screen three times before its layout was settled cost me four hours. | ●●○ | no |
 | `isoler-par-redessin` | Turns one element of a page into its own transparent image by having it redrawn alone. Clean edges without masks. | ●●○ | yes |
-| `composer-le-fond` | Rebuilds a page background in layers: CSS sky, sown objects, redrawn ground, then decor, title and interface. | ●●○ | yes |
+| `composer-le-fond` | Rebuilds a page background in layers: CSS sky, sown objects, a stretchable hill, then decor, title and interface. | ●●○ | yes |
 | `repeter-en-trois-formes` | Replaces objects a generator repeats (clouds, stars) with three hand-picked shapes sown by script. Variety without regenerating the page. | ●○○ | yes |
 | `etirer-en-tranches` | Stretches a painted title shape to its text with a three-piece (or nine-piece) kit. A title survives translation. | ●○○ | yes |
 | `respecter-les-proportions` | Places each decor object at its real height against the page's reference characters, and checks it by script. | ●○○ | no |
+| `verifier-proportions-ours` | Measures the head and body of two cartoon bears (Yier and Bubu, drawn by someone else, no drawing included), frame by frame, against the project's model sheet, and refuses a stretched head. Written for those two; the method carries over to any mascot. | ●○○ | no |
 | `animer-en-gif` | Animates an isolated element in place as a GIF, keeps the still for reduced motion, and handles scroll-in reveals. | ●●○ | yes |
 | `verifier-montage` | Checks an assembled page (titles, glows, cut images, GIFs, text, buttons) in a loop until zero defects. | ●●○ | no |
 | `lueurs-sans-lenteur` | Keeps every white glow of a page without slowing it down, Safari first: glows baked into image and animation files, card and text glows painted once, frame rate measured under WebKit. A glow is never removed for speed. | ●○○ | no |
 | `noter-les-blocs` | Has two fresh judges per screen and format (UI: what is seen, UX: what is understood) score every block out of 10 against written grids, and fixes until all score above 7.5, before I see it. | ●●○ | no |
 | `tester-comme-qa` | Tests every feature built or fixed in my place, like a QA engineer: several tester agents work in parallel with `playwright-cli` on everything that needs no login, one drives my real Chrome for the signed-in path (sessions take turns through a small hook of mine, not included), and each writes path, expected and observed result, screenshot and status for desktop and phone, and never types credentials or presses a button that costs. I only judge taste. | ●●○ | no |
+| `lister-les-situations` | Before code with many paths is written or fixed (calendar slots, payments, access rights), one read-only agent lists every situation that can come in: what the code does, the test that covers it or none. I settle the doubtful ones, and each line becomes a test. | ●●○ | no |
 | `orchestrer-pages` | Runs several pages through the chain with one agent per page and a checker. | ●●● | yes |
 | `redecrire-un-ecran` | Removes blocks from a generated screen by describing it again and regenerating from the words. | ●●○ | yes |
 | `ecran2-en-quatre-ecrans` | Lays out the content screen of a job profile page as four 1080 px screens, end to end: measured image slots, one illustration per slot, a sample deliverable, isolated decor, animated WebP, checks. Built to run overnight on several profiles, one agent each. | ●●● | yes |
@@ -122,8 +124,8 @@ The skills assume tools from my setup. Here is what to install for the plugin to
 
 - Claude Code 2.1.341 or later (the skills find their scripts through `${CLAUDE_SKILL_DIR}`).
 - [`uv`](https://docs.astral.sh/uv/): every Python script runs as `uv run --with …`, nothing to install by hand.
-- The [Codex CLI](https://github.com/openai/codex), logged in: it draws most images. `generer-image.sh` goes through the `generate2dmedia` skill of [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge), installed as a plugin.
-- An OpenAI API key for the paid image calls: put `OPENAI_API_KEY=…` in a `.env` file and point `MAQUETTE_CLE_ENV` at it. The scripts never print it.
+- An OpenAI API key: it draws the pages and every object, in paid calls that go through the `generate2dmedia` skill of [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge), installed as a plugin. Put `OPENAI_API_KEY=…` in a `.env` file and point `MAQUETTE_CLE_ENV` at it. The scripts never print it.
+- A Google Cloud project with access to Nano Banana 3 for the GIFs and the hill, also paid: `generer-nb3.py` reads `~/.config/maquette-par-reference/nb3.json` (`gcloud`, `projet`, `cle`).
 - Access to Claude Design (claude.ai) for the mockups, and Playwright with Chromium for the screenshots.
 - For the retired `decor-en-calques` only: an NVIDIA GPU, BiRefNet and rembg.
 

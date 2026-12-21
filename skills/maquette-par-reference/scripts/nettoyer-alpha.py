@@ -2,7 +2,7 @@
 toute la toile (l'atelier de « Votre logiciel sur mesure », 2026-11-27) ; posé sur la page, le voile grise le ciel et le plein laisse
 voir le fond à travers l'objet. Alpha jusqu'à VOILE → 0, dès PLEIN → 255 ; le bord antialiasé entre les deux et les couleurs ne
 bougent pas. L'original reste à côté (<nom>-brut.png). Une image sans canal alpha ne change pas.
-Usage : nettoyer-alpha.py <image.png> [sortie.png]   (appelé par generer-image.sh sur generated.png)
+Usage : nettoyer-alpha.py <image.png> [sortie.png]   (appelé par generer-image-api.sh sur generated.png)
 Lancer : uv run -q --with Pillow --with numpy python nettoyer-alpha.py …"""
 import sys
 from pathlib import Path

@@ -19,7 +19,7 @@ MyApp, trois styles refaits avant que la disposition soit pensée pour la simpli
 3. **Quatre dispositions vraiment différentes** (pas quatre variantes d'une même), nommées en mots simples. Pour chacune : ce
    qu'on voit toujours, ce qui est caché et derrière quoi, les clics de chaque geste, comment on sait où l'on est, ses défauts.
 4. **Plans gris** (fils de fer : boîtes étiquetées, vrais mots, une teinte « action principale », une « où je suis »), bureau et
-   téléphone aux tailles de `regles/interface.md`, capturés et mesurés (0 débordement, 0 chevauchement, cibles 44 px).
+   téléphone aux tailles de `regles/interface.md`, capturés et mesurés (0 débordement, 0 chevauchement).
 5. **Les critères et les notes** : le tableau compare les quatre sur des critères cherchés et inventés pour cet écran, chacun noté
    sur 10 ; la recommandée est la mieux notée au total, jamais un goût. Critères de base, à compléter :
    | Critère | Ce qui se mesure |

@@ -1,5 +1,5 @@
 {
- "_": "Les 10 objets du champ lexical de « calendrier » (skill objets-du-champ-lexical ; 50 mots de JeuxDeMots, choix d'agents neufs, validés par Voky le 2026-12-10, « 48a », « 64a ») : seule source pour les prompts de la page et pour les dessins. 10 au plus pour toute l'application ; un par bloc (`pour` : la clé du bloc), un par fenêtre de l'en-tête, le reste en décor ; une seule forme ; le porte-titre est unique ; pas de visage au décor.",
+ "_": "Les 10 objets du champ lexical de « calendrier » (skill objets-du-champ-lexical ; 50 mots de JeuxDeMots, choix d'agents neufs, validés par Voky le 2026-12-10, « 48a », « 64a ») : seule source pour les prompts de la page et pour les dessins. 10 au plus pour toute l'application ; un par bloc (`pour` : la clé du bloc), un par fenêtre de l'en-tête, le reste en décor ; une seule forme ; le porte-titre est unique ; un visage au seul soleil ou lune.",
  "objets": [
   {
    "cle": "calendrier_papier",

@@ -19,7 +19,8 @@ profils d'ACME, le 2026-11-26.
  5      maître                    ─► fusion, contrôles, page de relecture, QCM
 ```
 
-- Les étapes 1, 2 et 4 tournent en agents **neufs** (`general-purpose`, sans `name` : un nom ferait un coéquipier), un par
+- Les étapes 1, 2 et 4 tournent en agents **neufs** (type de la ligne du rôle : `general-purpose` aux étapes 1 et 2, pour le web,
+  `ouvrier` à l'étape 4 ; sans `name` : un nom ferait un coéquipier), un par
   profil, lancés ensemble : aucun ne voit la conversation ni le travail d'un autre, c'est ce qui les rend objectifs. Briefs :
   [briefs.md](briefs.md), à recopier en remplaçant les champs `{…}`. Chaque lancement s'annonce en une ligne, chaque fin se relaie.
 - Leurs dossiers : `<dépôt>/paillasse/recherche-profils/<slug>` (chercheur, vérificateur) et `<dépôt>/paillasse/textes-profils`
@@ -42,10 +43,17 @@ profils d'ACME, le 2026-11-26.
 
 ## 0. La structure de la page
 
-- La structure retenue tient en six sections (Voky, « 1a », 2026-11-26) : quand faire appel à ce profil, et quand s'en passer ;
-  ce que nous prenons en charge, chaque mission avec ce que vous recevez ; un exemple de livrable ; comment le profil rejoint
-  votre équipe, et qui fixe les priorités ; le cadre ; renfort, recrutement ou agence, puis deux questions du profil. Une page
-  neuve la reprend.
+- La structure retenue tient en huit sections, écrites ici seulement (les briefs les recopient) : les sept du bloc commun et « Le prix »
+  (Voky, 2026-12-01). Une page neuve la reprend.
+  1. Quand faire appel à ce profil, et quand s'en passer.
+  2. Ce que nous prenons en charge, chaque mission avec ce que vous recevez.
+  3. Un exemple de livrable.
+  4. Comment le profil rejoint votre équipe, et qui fixe les priorités.
+  5. Le prix : le TJM en vedette, avec les formats, l'essai et la facturation.
+  6. Le cadre : le lieu, le contrat et les garanties.
+  7. Renfort, recrutement ou agence ?
+  8. Vos questions : les deux questions du profil.
+  Avant : six sections (Voky, « 1a », 2026-11-26).
 - Si elle doit changer : un seul agent neuf, en lecture seule, reçoit les faits et la liste des sections **sans les verdicts du
   maître** ; il lit au moins cinq pages du marché et juge chaque section par famille de profils (brief « Structure »).
 - *Fini quand : un verdict par section et par famille, avec ses sources lues.*
@@ -110,8 +118,7 @@ profils d'ACME, le 2026-11-26.
 
 - Ce que l'écran 2 d'une page de profil montre s'écrit avant toute image (Voky, 2026-12-01 : « il faudra redemander cet
   algorithme » pour un profil neuf) : par section, le nombre de cases, les clés de texte de chaque case et la scène fixe de son
-  image. Huit sections : les sept du bloc commun (« Vos questions », « Titre 7 », est une section à part entière, Voky 2026-12-01) et « Le prix » (« Titre du prix » : le TJM en vedette, avec les formats, l'essai et
-  la facturation ; « Le cadre » garde le lieu, le contrat et les garanties), une par image de l'écran 2 en quatre (`maquette-par-reference`). Brief « Schématiseur », `opus`, effort `medium`, un agent neuf par profil, après la validation de ses textes ; le premier profil
+  image. Les huit sections du § 0 (« Vos questions », « Titre 7 », est une section à part entière, Voky 2026-12-01 ; « Le prix » est le « Titre du prix »), une par image de l'écran 2 en quatre (`maquette-par-reference`). Brief « Schématiseur », `opus`, effort `medium`, un agent neuf par profil, après la validation de ses textes ; le premier profil
   seul, puis les autres ensemble, le brief corrigé de ce que la première relecture a appris.
 - Le brief ne donne aucune scène en exemple : un exemple de Voky ne s'écrit pas, il serait recopié.
 - Rangement : `python3 ${CLAUDE_SKILL_DIR}/scripts/fusionne.py --schemas <slug>-schemas.md refonte/contenu/profils.md "<nom>"`,

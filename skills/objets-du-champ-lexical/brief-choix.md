@@ -28,7 +28,8 @@ Ta tâche : choisis les objets de l'application, chacun tiré d'un de ces mots, 
   que l'on distingue d'un coup d'œil.
 - **Le porte-titre est l'objet du bloc titre** (`"titre": true`), et lui seul : un objet où l'on lit naturellement « <titre> », avec
   de la place autour des mots. Sans bloc titre, aucun porte-titre.
-- **Pas de visage sur un objet de décor.**
+- **Un visage kawaii au seul objet unique au monde (soleil, lune), et s'il est trop uni** : yeux en arcs, petite bouche fermée en un
+  trait, sans joues ni nez. Aucun autre objet n'en porte, même uni.
 
 Rends, dans ton dernier message, en français, sans rien écrire sur le disque : un tableau, une ligne par objet (rôle : bloc, fenêtre
 ou décor ; ce qu'il habille : la clé du bloc ou de la fenêtre, « — » pour le décor ; mot et rang ; l'objet ; sa description anglaise

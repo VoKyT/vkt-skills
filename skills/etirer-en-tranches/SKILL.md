@@ -27,10 +27,11 @@ fonction de ma chaîne de caractères ». Une forme peinte à la longueur d'un t
 1. **Découpe** : la boîte de la forme sur la page validée, avec une marge ; texte, voisins et ce qui la chevauche effacés au calcul,
    remplis rangée par rangée de la couleur médiane de la forme (le plus proche voisin laisse des fantômes en flocons) ; dehors, le
    ciel uni. *Fini : la forme seule, sans lettre, son contour fermé.*
-2. **Kit** : prompt `<projet>/maquette/prompts-images/kit-<nom>.txt` (« Le prompt du kit ») ; Codex (`generer-image.sh` de
-   `maquette-par-reference`), plafond fermé : `generer-image-api.sh <prompt> <dossier neuf> 1536x1024 --genre=element --destination=<zone> --transparent
-   <découpe.png>` (effort medium, complexité basse, la norme ; un cran de plus par essai raté) (voile d'alpha retiré). Rang : la page plus une. *Fini : regardé sur orange, trois morceaux, coupes droites et
-   ouvertes, aucun texte ni voisin ; sinon une seconde génération, le défaut écrit dans le prompt.*
+2. **Kit** : prompt `<projet>/maquette/prompts-images/kit-<nom>.txt` (« Le prompt du kit ») ;
+   `maquette-par-reference/scripts/generer-image-api.sh <prompt> <dossier neuf> 1536x1024 --genre=element --destination=<zone>
+   --transparent <découpe.png>` (effort medium, complexité basse, la norme ; un cran de plus par essai raté ; voile d'alpha retiré).
+   Rang : la page plus une. *Fini : regardé sur orange, trois morceaux, coupes droites et ouvertes, aucun texte ni voisin ; sinon une
+   seconde génération, le défaut écrit dans le prompt.*
 3. **Tranches** : `uv run -q --with Pillow --with numpy python scripts/trancher.py <kit.png> <sortie/> --ajuster`. Imprime le
    raccord, l'écart de couleur et les rapports largeur / hauteur ; code 1 au-delà de 2 px ou de ΔE 3, code 2 sans trois morceaux
    (voile d'alpha : `nettoyer-alpha.py` d'abord). Puis WebP sans perte (`lossless=True`), l'original du kit dans
@@ -101,8 +102,8 @@ coupes (814 à 1 294 px sur fond magenta).
 2. **Kit** : prompt `<projet>/maquette/prompts-images/kit-plaque-<nom>.txt` : neuf morceaux en grille 3 × 3 séparés par du
    transparent ; quatre coins, quatre bords dessinés en motif répétable (petites bosses, trait qui se raccorde à lui-même), le centre
    en aplat ; côtés coupés ouverts ; couleurs en hexadécimal. **Par l'API payante, sans demander** (Voky, 2026-12-11 : « tous les
-   blocs […] doivent être dessinés par l'API payante. Avec un kit futurement étirable ») : Codex tant qu'il a des places
-   (`generer-image.sh`, gratuit), sinon OpenAI, `maquette-par-reference/scripts/generer-image-api.sh <prompt> <dossier> <taille>
+   blocs […] doivent être dessinés par l'API payante. Avec un kit futurement étirable ») : OpenAI,
+   `maquette-par-reference/scripts/generer-image-api.sh <prompt> <dossier> <taille>
    --genre=kit --destination=<zone de la plaque, px CSS> --transparent [découpe ou kit de style]` ; jamais Nano Banana 3, que le
    vérificateur refuse (Voky, 2026-12-11 : un kit « doit respecter le côté kawaii cute animé, ce que n'arrive pas à faire
    nanobanana3 » ; l'agenda et le chevalet de kumo, faits par lui avant, restent) ; jamais une forme dessinée en CSS à la place. Une partie qui ne s'étire pas (reliure, ruban, pieds) se dessine

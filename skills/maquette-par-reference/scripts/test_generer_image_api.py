@@ -30,7 +30,7 @@ def _lance(tmp_path, scenario, *options, **env_plus):
     cle = tmp_path / '.env'; cle.write_text('OPENAI_API_KEY=sk-test\n')
     prompt = tmp_path / 'prompt.txt'; prompt.write_text('un fantome\n')
     env = dict(os.environ, FORGE_ROUTE_MEDIA_FAKE=str(faux), FAUX_COMPTE=str(tmp_path / 'compte'), FAUX_SCENARIO=scenario,
-               MAQUETTE_CLE_ENV=str(cle), MAQUETTE_REGISTRE=str(tmp_path / 'registre'), MAQUETTE_ATTENTE_429='0', **{'MAQUETTE_IMAGES_MAX': '0', **env_plus})
+               MAQUETTE_CLE_ENV=str(cle), MAQUETTE_REGISTRE=str(tmp_path / 'registre'), MAQUETTE_ATTENTE_429='0', **env_plus)
     sortie = tmp_path / 'gen' / 'essai'; options = list(options)
     if not any(o.startswith('--genre=') or o in ('--page', '--feuille', '--ecran') for o in options): options.append('--genre=element')
     page = any(o in ('--page', '--feuille', '--ecran') for o in options)
@@ -157,13 +157,15 @@ def test_transparent_retire_le_voile(tmp_path):
     assert not ((a > 0) & (a <= 15)).any() and not ((a >= 240) & (a < 255)).any() and (sortie / 'generated-brut.png').exists()
 
 
-def test_element_refuse_tant_que_codex_a_des_places(tmp_path):
-    """Un élément redessiné passe par Codex, gratuit, tant qu'il a des places ; --codex-impossible=<raison> le permet ici."""
-    (tmp_path / 'a').mkdir(); (tmp_path / 'b').mkdir()
-    p, appels, _ = _lance(tmp_path / 'a', 'ok', MAQUETTE_IMAGES_MAX='16')
-    assert p.returncode == 3 and appels == 0 and 'Codex' in p.stderr, p.stderr
-    p, appels, _ = _lance(tmp_path / 'b', 'ok', '--codex-impossible=taille 2048x512 que Codex ne rend pas', MAQUETTE_IMAGES_MAX='16')
-    assert p.returncode == 0 and appels == 1, p.stderr
+def test_element_part_par_l_api_sans_compter_les_places_codex(tmp_path):
+    """Codex résilié (2026-12-17) : un élément part par l'API sans option, même avec un plafond Codex ouvert ;
+    --codex-impossible=<raison>, que des scripts de projets passent encore, reste accepté sans effet."""
+    for i, options in enumerate(((), ('--codex-impossible=abonnement résilié',))):
+        d = tmp_path / str(i); d.mkdir()
+        p, appels, _ = _lance(d, 'ok', *options, MAQUETTE_IMAGES_MAX='16', FAUX_ARGS=str(d / 'args.json'))
+        assert p.returncode == 0 and appels == 1 and 'Codex' not in p.stderr, p.stderr
+        assert 'codex' not in (d / 'args.json').read_text()
+        assert not (d / 'registre' / '.libres').exists()
 
 
 def test_genre_contradictoire_ou_repete_refuse(tmp_path):

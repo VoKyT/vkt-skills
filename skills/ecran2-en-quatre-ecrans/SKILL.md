@@ -8,14 +8,15 @@ description: Monter l'écran 2 d'une page de profil ACME en quatre écrans de 1 
 Prouvé sur le Product Manager (PM), validé par Voky le 2026-12-12 (`PROMPT-20261211-001`, merge `e59eb94`). Un profil = un passage
 complet des 12 étapes. Spec : `docs/superpowers/specs/2026-12-12-ecran2-quatre-ecrans-profils-design.md`.
 
-**Avant tout** : `CLAUDE.md` du dépôt ; `cd refonte/montage` ; tests par
+**Avant tout** : les outils (`refonte/`) sont dans la copie de travail `acme-site-code-site` tant que la refonte n'est pas dans
+`main` ; `CLAUDE.md` du dépôt ; `cd refonte/montage` ; tests par
 `uv run -q --with pytest --with Pillow --with numpy --with scipy python -m pytest -p no:cacheprovider`.
 
 **Qui fait quoi.** Seul : un commit par étape. En agent d'une session maître (la nuit) : pas de commit, pas de `etat.json`, pas de
 canevas ; ni `test_*.py` ni `fixtures/` touchés ; le maître rapporte le diff, lance l'agent du thème (étape 10), dépose, publie
 (skill `maquette-sync`, canevas `canevas_directions` d'`etat.json`) et écrit l'onglet, un profil après l'autre. `paillasse/` n'est pas
 suivie, donc absente d'un worktree : travail dans `paillasse/ecran2-<slug>/` du worktree, modèles du PM lus en chemin absolu
-(`~/projects/acme-site-polices/paillasse/…`), dossiers copiés par le maître avant de retirer le worktree.
+(`~/projects/acme-site/paillasse/…`), dossiers copiés par le maître avant de retirer le worktree.
 
 ## La page, identique pour les six profils
 - 4 écrans, 8 parties, dans cet ordre (`ecran2_parties.DISPOSITION`) : 1 quand, missions · 2 exemple (gauche) | prix (droite) ·
@@ -39,9 +40,8 @@ suivie, donc absente d'un worktree : travail dans `paillasse/ecran2-<slug>/` du 
 4. **Prompts** : `prompts-ecran2.py <slug> <sources>` (un `<sources>/<nom>/prompt.txt` par place, `lancer.tsv` : nom, prompt, taille
    d'appel, mascotte jointe, place ; le foulard à la couleur du profil ; skill `maquette-par-reference`, § Ce qu'un prompt n'écrit pas). *Fini : aucun mot de lieu, aucun nombre hors du rapport de forme,
    aucun texte peint demandé.*
-5. **24 illustrations** : `lancer-ecran2.sh <slug> <sources> --codex-impossible="<raison>"` (lit `lancer.tsv` ; `--genre=objet-neuf`,
-   taille d'appel `a_generer`, `--destination` = `place_px`, mascotte sans bras jointe si la place a un fantôme ; `--genre=element`
-   est refusé tant que Codex a des places, et ses 16 places servent au décor de l'étape 8), effort medium ; modèles du PM :
+5. **24 illustrations** : `lancer-ecran2.sh <slug> <sources>` (s'il réclame `--codex-impossible=<raison>`, le passer : sans effet au lanceur ; lit `lancer.tsv` ; `--genre=objet-neuf`,
+   taille d'appel `a_generer`, `--destination` = `place_px`, mascotte sans bras jointe si la place a un fantôme), effort medium ; modèles du PM :
    `refonte/prompts-images/profil-product-manager-e2-*.txt` ; corps des fantômes ramené à 100 (`fantomes.py --foncer`).
    *Fini : chaque image regardée ; ratée : un cran d'effort de plus, une fois, avec `--essai-rate` ; encore ratée : la place garde
    l'image la moins mauvaise, nommée au rapport (le profil continue).*
@@ -57,7 +57,7 @@ suivie, donc absente d'un worktree : travail dans `paillasse/ecran2-<slug>/` du 
 7. **Import** : `importe-ecran2.py <slug> <sources>` (saute le trophée commun) (`<sources>/<nom>/generated.png` et `prompt.txt`). *Fini : test, chaque place a son image.*
 8. **Décor et ciel de l'ancienne page** : sources `references/profil-<slug>_ecran2-1.png` à `-4.png` ; à isoler : les traits (signes)
    de chacun des 8 titres (hauteur 62 px) et 2 objets en bas de l'écran 4 (150 à 180 px), objets ≤ 96 px ailleurs ; jamais un
-   personnage ni un panneau. Chacun redessiné seul (skill `isoler-par-redessin`, Codex ; l'API en effort medium quand Codex est plein),
+   personnage ni un panneau. Chacun redessiné seul (skill `isoler-par-redessin`, API en effort medium),
    importé par `importe-decor-e2.py <slug> <sources>`, posé par `ecrans2_decor` (forme : celle du PM). Le ciel : `fond-ecrans2.py <slug>`
    propose les 4 y de `ecrans2_fond` (tranches coupées sous une ligne de nuages, le moins de décor hors du ciel). Code 3 (du décor
    reste dans les tranches : TPO, chargé administratif, marketing manager, mesuré le 2026-12-12) : la meilleure proposition est prise, le
@@ -69,11 +69,11 @@ suivie, donc absente d'un worktree : travail dans `paillasse/ecran2-<slug>/` du 
 11. **Animations** (skill `animer-en-gif`) : les places au champ `anime` vrai du fichier de places, 8 images de 400 ms par Nano Banana 3.
     Arborescence : `<anim>/<nom>/prompt.txt`, `contexte.md`, `original-source.png` (l'image fixe), `planche.png`, `sortie/element.webp`.
     Modèles du PM : `refonte/prompts-images/profil-product-manager-e2-*-anime.txt` ; fiches et rejets :
-    `~/projects/acme-site-polices/paillasse/ecran2-chapitres/gif/e2-*/`. Réglages : zone = la place (px CSS), classe
+    `~/projects/acme-site/paillasse/ecran2-chapitres/gif/e2-*/`. Réglages : zone = la place (px CSS), classe
     la plus proche, sans × 2 (le vérificateur tranche) ; place plus large que haute → `--grille=2x4`, planche au rapport place ÷ 2 ;
     plus haute → `--grille=4x2`, planche au rapport place × 2 ; rapport le plus proche parmi 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9 ;
     `--fond=opaque` (une fenêtre de case) ; PM : 187 × 140 → 2x4 en 2:3, 187 × 289 → 4x2 en 4:3, 372 × 140 → 2x4 en 4:3 ; servies en WebP animé couleurs pleines
-    (`decouper-planche.py` garde les cases en couleurs pleines, `animer-gif.py --reposer --fenetre` écrit `element.webp`,
+    (WebP dans l'artboard, MP4 à l'export du site : `lueurs-sans-lenteur` ; `decouper-planche.py` garde les cases en couleurs pleines, `animer-gif.py --reposer --fenetre` écrit `element.webp`,
    `pose-anime-ecran2.py <slug> <nom> <sortie>` pose `<nom>-anime.webp` à la place × 2 au plus, jamais agrandi), l'image fixe en
    mouvement réduit ; puis `fantomes.py <webp> --foncer <webp>` et réencodage qualité 90 si un corps sort de 90 à 110. *Fini : chaque animation bouge (`mouvement.py`), corps à
     100 ± 10, places sans animation écrites dans la table.*

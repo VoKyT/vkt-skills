@@ -13,11 +13,11 @@ const OX = 200, OY = 652;          // origin (top-left corner of layer 0, tilted
 // Order from composer-le-fond, back to front.
 const LAYERS = [
   ['0  Sky', 'one CSS colour, no image', (p) => { el('rect', { x: 0, y: 0, width: PW, height: PH, fill: C.sky }, p); }],
-  ['1  Repeated objects', 'three cloud shapes, mirrored, resized', (p) => {
-    cloudShape(40, 30, 11, 0, {}, p); cloudShape(255, 28, 9, 1, { mirror: true }, p);
-    cloudShape(150, 92, 7, 2, {}, p); cloudShape(60, 96, 7, 1, {}, p); cloudShape(262, 92, 8, 0, { mirror: true }, p);
+  ['1  Repeated objects', 'three cloud shapes, each placed once', (p) => {
+    cloudShape(40, 30, 11, 0, {}, p); cloudShape(255, 28, 9, 1, {}, p);
+    cloudShape(60, 96, 7, 2, {}, p);
   }],
-  ['2  Ground band', 'redrawn whole by the image API', (p) => {
+  ['2  Ground band', 'left end + repeated loop + right end', (p) => {
     el('path', { d: `M0,128 Q90,104 180,128 T300,120 L300,${PH} L0,${PH} Z`, fill: C.hill, stroke: C.ink, 'stroke-width': 1.4 }, p);
     el('rect', { x: 0, y: 150, width: PW, height: 40, fill: C.grass }, p);
   }],

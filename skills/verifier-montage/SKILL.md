@@ -12,7 +12,8 @@ Le 2026-12-06, neuf autres (« la vérification est censée le faire ») : les c
 
 ## La boucle
 
-1. Lancer l'outil (dépôt `acme-site`) sur chaque artboard de la page, français et anglais :
+1. Lancer l'outil (dépôt `acme-site` ; copie de travail `~/projects/acme-site-code-site` tant que la refonte
+   n'est pas dans `main`) sur chaque artboard de la page, français et anglais :
    `uv run -q --with Pillow --with numpy --with scipy python refonte/montage/verifier_montage.py <artboard.dc.html>… [--sortie <dossier>]`.
    Lire tout le tableau (contrôle, mesure, verdict).
    Un artboard mobile (`-mobile`, `-mobile-menu`) : `--seulement 2,7,8,9`, puis `controles_mobile.py` pour le 19 ; les autres
@@ -20,7 +21,8 @@ Le 2026-12-06, neuf autres (« la vérification est censée le faire ») : les c
 2. Regarder de sa main `<sortie>/<page>/defauts.png` (chaque défaut encadré), `images.png` (chaque image sur orange, bords opaques
    du fichier en rouge : un bord rouge sur un personnage est une coupe), `titres.png` (chaque titre, 80 px autour) et `gifs.png`
    (images 1, 5, 9 et l'original de chaque GIF, sur orange). Jamais déléguer ce regard ; ce qu'on y voit sans contrôle se corrige aussi.
-   Plusieurs pages à la fois : deux rendus Chromium au plus sur la machine (au-delà, « page.screenshot: Timeout ») ; les pages d'une
+   Plusieurs pages à la fois : deux rendus Chromium au plus sur la machine (au-delà, « page.screenshot: Timeout » ; limite des artboards lourds, les testeurs
+   de pages légères vont jusqu'à 8, `tester-comme-qa`, et attendent la fin de ces rendus) ; les pages d'une
    même vue (FR et EN) dans un seul appel, sinon une permission de coupe servie par une seule langue se dit « sans objet ».
 3. Corriger chaque défaut à sa cause (table), régénérer l'artboard (`compose-*.py`), relancer.
 4. Recommencer jusqu'au code 0. Un défaut gardé se nomme avec sa raison, jamais en silence.

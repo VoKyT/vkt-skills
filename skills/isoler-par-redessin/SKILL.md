@@ -1,6 +1,6 @@
 ---
 name: isoler-par-redessin
-description: Isoler un élément d'une page générée (personnage, objet, mot dessiné) en le faisant redessiner seul, sur fond transparent, par Codex depuis une découpe carrée de la page, l'élément au milieu, au lieu de le découper au calcul. Use when un élément d'une page de maquette-par-reference doit devenir une image à part, un calque, un GIF ou un logo, quand Voky trouve une découpe sale (pixels qui traînent, bout de panneau, bord coupé), ou quand un calque de decor-en-calques est à refaire.
+description: Isoler un élément d'une page générée (personnage, objet, mot dessiné) en le faisant redessiner seul, sur fond transparent, par l'API d'images depuis une découpe carrée de la page, l'élément au milieu, au lieu de le découper au calcul. Use when un élément d'une page de maquette-par-reference doit devenir une image à part, un calque, un GIF ou un logo, quand Voky trouve une découpe sale (pixels qui traînent, bout de panneau, bord coupé), ou quand un calque de decor-en-calques est à refaire.
 ---
 
 # Isoler par redessin
@@ -14,7 +14,7 @@ découpe carrée de notre page, avec l'élément au milieu », jamais « morceau
    │ 1. boîte de l'élément, signes compris
    │ 2. cadrer.py : une découpe carrée, l'élément au milieu (3:2 s'il est large)
    ▼
- Codex : « recreate EXACTLY … ALONE … transparent background »   (3. prompt, 4. génération)
+ API : « recreate EXACTLY … ALONE … transparent background »   (3. prompt, 4. génération)
    │ 5. regardé sur orange et zoomé sur le ciel
    ▼
  poser.py : rogné à son contour, bordé de 2 px transparents, posé sur la boîte (même hauteur, centré)   (6.)
@@ -34,17 +34,17 @@ découpe carrée de notre page, avec l'élément au milieu », jamais « morceau
 3. **Prompt** (`<projet>/maquette/prompts-images/isoler-<nom>.txt`), le modèle ci-dessous : l'élément décrit trait par trait, ses
    voisins nommés pour être retirés. Un personnage d'un univers existant reprend la description du projet, jamais une copie
    (kumo : la phrase `OURS` de `maquette/outils/prompts.py`).
-4. **Génération** : Codex, `${CLAUDE_SKILL_DIR}/../maquette-par-reference/scripts/generer-image.sh <prompt> <dossier neuf> <decoupe.png>`
-   (16 places par 12 heures, registre du projet ; environ 1 minute par image) ; plafond fermé, l'API (effort medium, complexité basse, la norme ;
-   un cran de plus par essai raté) : `generer-image-api.sh <prompt> <dossier neuf> 1024x1024 --genre=element --destination=<zone où l'élément s'affiche, px CSS> --transparent <decoupe.png>` (environ 2 000 jetons en bas ; le voile
-   d'alpha y est retiré comme chez Codex ; un voile plus fort, alpha 16 à 27, passe le seuil 15 de `nettoyer-alpha.py` et élargit la
-   boîte : tout pixel à plus de 8 px du dessin plein passe à 0, kumo, 82 630 px sur un nuage, 2026-12-08). La découpe carrée
-   seule en entrée.
+4. **Génération** : l'API (effort medium, complexité basse, la norme ; un cran de plus par essai raté) :
+   `${CLAUDE_SKILL_DIR}/../maquette-par-reference/scripts/generer-image-api.sh <prompt> <dossier neuf> 1024x1024 --genre=element
+   --destination=<zone où l'élément s'affiche, px CSS> --transparent <decoupe.png>` (environ 2 000 jetons en bas ; le voile d'alpha y
+   est retiré ; un voile plus fort, alpha 16 à 27, passe le seuil 15 de `nettoyer-alpha.py` et élargit la boîte : tout pixel à plus
+   de 8 px du dessin plein passe à 0, kumo, 82 630 px sur un nuage, 2026-12-08). La découpe carrée seule en entrée.
    **Rang** : l'image refaite est d'un rang de plus que la page, son GIF d'un rang encore ; trois générations au plus
    (`maquette-par-reference`, « Trois générations au plus »).
 5. **Regarder** : l'image sur orange, à côté de la découpe ; ses bords zoomés ×2 posés sur le ciel de la page ; visage et signes comptés
    contre la découpe. *Fini : aucun voisin, aucun liseré, les signes au complet, le visage tenu (kumo : pas de nez, rien sous la
    bouche) ; sinon un nouvel appel, le défaut écrit dans le prompt.*
+   Yier ou Bubu dans l'image : skill `verifier-proportions-ours`, avant de la montrer à Voky.
 6. **Poser** : `uv run -q --with "Pillow>=10.1" --with numpy python scripts/poser.py <generated.png> <x0,y0,x1,y1> <element.png>
    --page <page.png>` : rogné à son contour puis bordé de 2 px transparents (au ras, une forme retournée se lit « coupée »),
    posé sur la hauteur de la boîte, centré ; imprime la pose (`left`, `top`, `width`,
@@ -70,7 +70,7 @@ hublot de connexion.
 | Alpha | net : 0,4 % de pixels partiels ; aucun liseré au zoom ×2 sur le ciel |
 | Contre la découpe au calcul | plus de bout de panneau collé à l'oreille de Bubu, plus de pixels qui traînent |
 | Fidélité | même dessin redessiné, pas les mêmes pixels : écart médian 10 à la page ; 22 à 40 % des pixels à plus de 60 (contours décalés de quelques pixels) ; Yier un peu plus large (traits d'effort écartés : 1,42 contre 1,30) |
-| Durée | environ 1 minute par image Codex |
+| Durée | environ 1 minute par image (mesurée avec Codex) |
 | API, effort bas (`quality=low`, complexité medium) | bords aussi nets que Codex ; écart médian 26 (Yier) et 8 (Bubu) ; 2 000 jetons par image ; même voile d'alpha que Codex (28 à 38 % de pixels partiels avant `nettoyer-alpha.py`) ; essai demandé par Voky pour le jour où les places de Codex sont prises, son jugement attendu |
 
 Le fond derrière les éléments ne vient pas de ce skill : il se compose en couches (`composer-le-fond`) ; `repeindre-le-fond`

@@ -5,7 +5,7 @@ description: Découper au calcul le décor d'une page générée en un calque pa
 
 # Décor en calques
 
-**Technique abandonnée au profit d'`isoler-par-redessin`** (Voky, 2026-12-08) : un élément s'isole en étant redessiné seul par Codex
+**Technique abandonnée au profit d'`isoler-par-redessin`** (Voky, 2026-12-08) : un élément s'isole en étant redessiné seul par l'API
 depuis une découpe carrée de la page, car la découpe au calcul « laisse traîner des pixels en plus ». Ce skill est gardé en secours, pas
 supprimé (« ne supprime pas encore notre technique précédente »). Depuis le même jour, une technique par skill (Voky, « 6a ») : le
 fond se repeint par `repeindre-le-fond`, un élément s'anime par `animer-en-gif` ; ce skill ne garde que la découpe. Son
@@ -26,13 +26,14 @@ montage de toute page entière jusqu'au 2026-12-08.
    ├─► 5. montage : fond (ciel teinté par calcul) + calques + vrais textes
    ├─► 6. langues et pancartes : un groupe à texte peint par langue
    ├─► 7. animer-en-gif : chaque élément isolé animé en GIF sur place, l'original gardé
-   └─► 8. verifier-montage : neuf contrôles de la page montée, jusqu'au code 0
+   └─► 8. verifier-montage : les contrôles de la page montée, jusqu'au code 0
 ```
 
 ## Les étapes
 
 0. **Ramener les fantômes à leur clarté** avant la découpe : une page dont la luma du corps n'est pas à 100 ± 2 passe par
-   `refonte/montage/fantomes.py <page> --foncer <sortie>` (acme-site), corps ramené à 100 (Voky, 2026-12-01), le reste au
+   `refonte/montage/fantomes.py <page> --foncer <sortie>` (acme-site, copie de travail `acme-site-code-site` tant que la
+   refonte n'est pas dans `main`), corps ramené à 100 (Voky, 2026-12-01), le reste au
    pixel ; un GIF se mesure à son tour (`animer-en-gif`). **Rangs** : une page faite depuis sa miniature est la 2e génération
    (`maquette-par-reference`, « Trois générations au plus ») ; le rang du repeint et des GIF : `repeindre-le-fond`, `animer-en-gif`.
    Un élément que le montage élimine (petit ou moyen sans fantôme, hors sujet, marqué, ou dans l'écran 1 hors de la scène) ne
@@ -111,9 +112,9 @@ un vide. Un signe resté au fond pendant que son fantôme saute est un défaut (
 6. **Langues et pancartes.** Une pancarte (mots courts peints sur un objet du décor, « Bienvenue dans l'équipe ») a une version
    par langue, fixe ou animée (`animer-en-gif`), chacune faite depuis la page en un seul appel (3e génération), jamais depuis une
    autre version. Un panneau de l'interface n'est jamais une
-   image : vrai texte. Pour une page de rang 1, un groupe qui porte un texte peint se régénère par Codex, texte traduit (« Replace ONLY
+   image : vrai texte. Pour une page de rang 1, un groupe qui porte un texte peint se régénère par l'API, texte traduit (« Replace ONLY
    the French words « … » on the sign by the English words « … », keep everything else EXACTLY
-   identical, transparent background »), puis `aligner.py` retire l'îlot que Codex redessine et le pose sur la boîte du calque d'origine ;
+   identical, transparent background »), puis `aligner.py` retire l'îlot que le générateur redessine et le pose sur la boîte du calque d'origine ;
    le montage bascule le calque selon la langue. Voky : « l'écran en anglais, il est super ». Sans texte
    peint, rien à régénérer : l'anglais ne change que les vrais textes.
 7. **Animer en GIF** : skill `animer-en-gif`, pour chaque élément isolé (calque, scène, illustration).
@@ -143,7 +144,7 @@ un vide. Un signe resté au fond pendant que son fantôme saute est un défaut (
 | Pixels d'un voisin élargis de 3 px | son bord antialiasé gagné à l'égalité par la zone listée en dernier : territoire de l'élément le plus proche |
 | Signe = morceau qui flotte, sans plus | une ombre lavande d'un nuage collée au fantôme : un signe tranche sur le fond |
 | Calque gardant le ciel d'origine dans son bord antialiasé | fil bleuté autour de lui sur le ciel plafonné : `decouper.py` démêle le bord (`commun.demeler`) |
-| Groupe anglais posé avec son îlot (Codex le redessine) | l'îlot saute avec le groupe, qui rapetisse pour le faire tenir : `aligner.py` le retire |
+| Groupe anglais posé avec son îlot (le générateur le redessine) | l'îlot saute avec le groupe, qui rapetisse pour le faire tenir : `aligner.py` le retire |
 | Façade blanche, plateau lavande, écran bleu clair comptés comme nuage ou ciel (Recrutez régénérée, 2026-11-20) | bâtiment en trois morceaux, table sans plateau ni écran : le clair de la silhouette compte pour l'objet |
 | Recadrage du détoureur calé sur les seuls pixels colorés | 34 px au-dessus d'un écran clair, BiRefNet lâchait le plateau de la table : 120 px dans l'inventaire |
 | Clair de la silhouette sans limite | l'îlot sous un arbre compté dans l'arbre (120 px sous ses pixels colorés) : 60 px au plus |
@@ -196,4 +197,4 @@ reste ; mesure dans `carte.py`). `DECOR_CARTE=0` force le processeur.
 ## Coûts
 
 - BiRefNet (`birefnet-general-lite`, 224 Mo dans `~/.u2net`) : local, environ 12 s par zone.
-- Une langue : une image Codex par groupe qui porte un texte peint.
+- Une langue : une image par l'API (effort medium) par groupe qui porte un texte peint.

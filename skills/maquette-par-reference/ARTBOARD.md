@@ -9,7 +9,7 @@ convertit. Écran de l'image de `x0` à `x1` et de `y0` à `y1`, format `L × H`
 x_css = (x_image - x0) * L / (x1 - x0)        y_css = (y_image - y0) * H / (y1 - y0)
 ```
 
-Les deux rapports diffèrent presque toujours (Codex rend du 2:3 ou du 3:2) : on étire l'image vers
+Les deux rapports diffèrent presque toujours (l'outil rend du 2:3 ou du 3:2) : on étire l'image vers
 le format, et le décor avec elle, pour que décor et interface gardent leurs positions relatives.
 Accueil ACME : mobile 9,5 % en hauteur, tablette 5,5 %. Le dire dans les écarts.
 

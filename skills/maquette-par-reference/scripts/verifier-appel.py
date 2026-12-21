@@ -11,7 +11,7 @@ Usage : verifier-appel.py --outil openai|nb3 --genre <genre> --destination LxH [
 import argparse, datetime, json, os, pathlib, re, sys
 
 DENSITE = 2                     # px réels par px CSS : écrans Retina (Voky, « 1a », 2026-12-11)
-# Voky, 2026-12-11 (remplace le 2026-12-10) : tout objet par OpenAI, ou par Codex tant qu'il a des places (generer-image.sh, gratuit) ;
+# Voky, 2026-12-11 (remplace le 2026-12-10) : tout objet par OpenAI (Codex résilié, 2026-12-17) ;
 # Nano Banana 3 pour les GIF et les grands objets qui prennent toute la largeur de la page (la colline : « les résultats des collages
 # ils sont propres ») ; les plantes du décor (« nanobanana ne rend pas ça chibi ») et les kits extensibles (« ils doivent respecter le
 # côté kawaii cute animé, ce que n'arrive pas à faire nanobanana3 ») par OpenAI. Pages, feuilles et écrans par OpenAI.

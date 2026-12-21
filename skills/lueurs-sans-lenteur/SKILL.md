@@ -32,7 +32,7 @@ fois** est une image, que le navigateur pose sans rien recalculer.
 | Texte qui ne bouge pas (page au pixel) | cuit d'avance, ou peint à l'ouverture comme ci-dessous | — |
 | Texte qui coule (largeur variable) | **peint par le navigateur à l'ouverture** : un canevas sous le texte, ombres dessinées une fois, `text-shadow:none` en ligne ; repeint au redimensionnement et à l'arrivée d'une police | `scripts/lueur-peinte.js` (canevas gardés, repeints seuls quand leur élément change de taille ; copie d'ACME fc2f27e) |
 | Texte posé sur un fond blanc | aucune : la lueur y est invisible (écart mesuré ≤ 20 niveaux, 3 pixels au plus au-dessus de 16) | ACME 6bcc211 ; kumo 8342968 |
-| Bouton, pastille dans l'interface | selon le projet : kumo n'en met pas (Voky, 2026-12-11 : « lorsqu'ils sont compris dans des zones qui appartiennent à l'interface […] il n'y a pas besoin d'outer glow blanc ») | kumo `docs/ui.md` |
+| Bouton, pastille dans l'interface | avec lueur par défaut (Voky, 2026-12-21 : « Moi, j'aime bien quand il y a des lueurs ») ; kumo sans (Voky, 2026-12-11 : « lorsqu'ils sont compris dans des zones qui appartiennent à l'interface […] il n'y a pas besoin d'outer glow blanc ») | kumo `docs/ui.md` |
 **Une lueur peinte posée dans la page est une vraie boîte : coupée au bord de sa zone**, sinon elle élargit la zone qui défile
 (barre en largeur, dernière ligne cachée) : coupe à la partie visible d'une zone `hidden`/`clip`, dans le repère d'un ancêtre qui
 glisse (`translate`), arrondi vers le bas, la coupe dans la clé du cache ; vérifié par la mesure des zones avec et sans lueurs

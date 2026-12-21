@@ -1,5 +1,5 @@
 """Tests du vérificateur des objets d'une application (`objets.py`) : 10 au plus, un par bloc, fenêtres héritées, décor qui
-complète, porte-titre unique, pas de visage au décor (plan PROMPT-20261210-002, Task 2.1)."""
+complète, porte-titre unique, visage au seul soleil ou lune (plan PROMPT-20261210-002, Task 2.1)."""
 import json, pathlib, subprocess, sys
 
 from objets import MAXIMUM, verifier
@@ -109,9 +109,16 @@ def test_porte_titre_dit_ou_se_pose_le_titre():
     assert any('titre_sur_en' in l for l in verifier(o, s))
 
 
-def test_pas_de_visage_au_decor():
-    s = structure(); o = objets_justes(s); o['objets'][-1]['en'] = 'a smiling sun with a happy Face'
-    assert any('« d4 »' in l and 'visage' in l for l in verifier(o, s))
+def test_visage_au_soleil_accepte():
+    s = structure(); o = objets_justes(s); o['objets'][-1] = objet('soleil', 'decor', en='a smiling sun with a happy Face')
+    assert verifier(o, s) == []
+
+
+def test_visage_refuse_aux_autres():
+    s = structure(); o = objets_justes(s); o['objets'][-1] = objet('fleur', 'decor', en='a flower with a smiling face')
+    assert any('« fleur »' in l and 'visage' in l for l in verifier(o, s))
+    o = objets_justes(s); o['objets'][0]['en'] = 'a camera with two eyes'                          # un bloc non plus
+    assert any('« o_a »' in l and 'visage' in l for l in verifier(o, s))
     o = objets_justes(s); o['objets'][-1]['en'] = 'a sundial with a flat surface'                   # « surface » n'est pas un visage
     assert verifier(o, s) == []
 
