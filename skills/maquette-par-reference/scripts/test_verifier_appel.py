@@ -209,3 +209,30 @@ def test_photo_par_nano_banana_classe_la_plus_haute():
     r = juge(outil='nb3', genre='photo', classe='2K', destination=(800, 600))
     assert not r['conforme'] and any('la plus haute' in m for m in r['refus'])
     assert juge(outil='nb3', genre='photo', classe='8K', destination=(800, 600))['conforme']
+
+
+def test_icone_planche_nb3_conforme():
+    """Voky, 2026-12-21 : icônes de MyApp par Nano Banana 3, fond transparent ; une planche 4 × 4 d'icônes de 48 px → 1K."""
+    r = juge(outil='nb3', genre='icone', destination=(48, 48), effort=None, classe='1K', grille=(4, 4))
+    assert r['conforme'], r['refus']
+
+
+def test_icone_par_openai_refuse():
+    r = juge(genre='icone', destination=(48, 48), taille=(1024, 1024))
+    assert not r['conforme'] and any('Nano Banana 3' in m for m in r['refus'])
+
+
+def test_icone_classe_trop_grande_refusee():
+    r = juge(outil='nb3', genre='icone', destination=(48, 48), effort=None, classe='4K', grille=(4, 4))
+    assert not r['conforme'] and any('1K' in m for m in r['refus'])
+
+
+def test_habillage_nb3_conforme():
+    """Voky, 2026-12-21 : fonds, bords et petites images d'une interface d'app par Nano Banana 3."""
+    r = juge(outil='nb3', genre='habillage', destination=(300, 300), effort=None, classe='1K', grille=(1, 1))
+    assert r['conforme'], r['refus']
+
+
+def test_habillage_par_openai_refuse():
+    r = juge(genre='habillage', destination=(300, 300), taille=(1024, 1024))
+    assert not r['conforme'] and any('Nano Banana 3' in m for m in r['refus'])

@@ -17,7 +17,11 @@ DENSITE = 2                     # px réels par px CSS : écrans Retina (Voky, �
 # côté kawaii cute animé, ce que n'arrive pas à faire nanobanana3 ») par OpenAI. Pages, feuilles et écrans par OpenAI.
 OUTIL = {'page': 'openai', 'feuille': 'openai', 'ecran': 'openai', 'element': 'openai', 'objet-neuf': 'openai', 'forme': 'openai',
          'trous': 'openai', 'decor': 'openai', 'kit': 'openai', 'gif': 'nb3', 'colline': 'nb3',
-         'photo': 'nb3'}   # colline : tout grand objet pleine largeur ; photo : visages, scène de photographe, produit photo, classe la plus haute
+         'photo': 'nb3', 'icone': 'nb3', 'habillage': 'nb3'}   # colline : tout grand objet pleine largeur ; photo : visages, scène de photographe, produit photo, classe la plus haute
+# icone : planche d'icônes d'interface sur fond transparent, une icône par case (Voky, 2026-12-21, MyApp : « créer tes propres
+# icônes avec Nano Banana 3 avec fond transparent »)
+# habillage : tout ce qui habille une interface d'app (fonds, bords, petites images de remplissage, blocs dessinés), par Nano Banana 3
+# (Voky, 2026-12-21, MyApp : « Tu vas utiliser juste l'API Nano Banana 3 et tu décris juste ce que tu souhaites »)
 PAGE_MIN = (380, 300_000)       # px CSS : une page, un écran ou une feuille a un petit côté et une aire au moins égaux à ceux d'un
                                 # téléphone (393 × 852) ; en dessous, c'est un élément (réfutateur, 2026-12-11 : vignette déclarée feuille)
 GRILLE_MAX = 32                 # images d'une planche de GIF au plus (norme : 24 ; essai de Voky : 32)

@@ -67,7 +67,9 @@ créer nos applications ».
   […] la colline […] ça reste sur Nano Banana 3, parce que les résultats des collages ils sont propres » ; « tous les kits qui sont
   extensibles […] à l'API de OpenAI /codex, parce que ils doivent respecter le côté kawaii cute animé, ce que n'arrive pas à faire
   nanobanana3 ») : tout objet par OpenAI ou Codex (pages, éléments, objets neufs, plantes, kits extensibles) ; Nano Banana 3 pour les
-  GIF et les grands objets qui prennent toute la largeur de la page (la colline) ; **une photo réaliste (visages, scène de
+  GIF et les grands objets qui prennent toute la largeur de la page (la colline) ; les icônes d'interface en planche sur fond transparent,
+  genre `icone` (Voky, 2026-12-21 : « créer tes propres icônes avec Nano Banana 3 avec fond transparent ») ; l'habillage d'une interface d'app (fonds, bords, petites images de remplissage, blocs dessinés), genre `habillage`
+  (Voky, 2026-12-21 : « Tu vas utiliser juste l'API Nano Banana 3 et tu décris juste ce que tu souhaites ») ; **une photo réaliste (visages, scène de
   photographe, produit photo) par Nano Banana 3 à la classe la plus haute, en grande image, jamais par OpenAI** (Voky, 2026-12-18 :
   « avec l'API payante de OpenAI, lorsqu'on zoome sur les visages, on voit que c'est pas réaliste du tout » ; « Utilise l'API Nano
   Banana avec les formats maximales, tu fais une grande image »). Une seule source : `OUTIL` de
