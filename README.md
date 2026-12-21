@@ -13,9 +13,9 @@ Installed, the plugin adds about 1,900 tokens to every session: the descriptions
 
 ## The map
 
-<img src="assets/map.png" alt="The 26 skills in three families: pages from a reference image, Remote Control sessions, extensions per project" width="900">
+<img src="assets/map.png" alt="The 29 skills in three families: pages from a reference image, Remote Control sessions, extensions per project" width="900">
 
-Seventeen skills make pages and ship in the plugin. Six more run my own machine: my phone sessions and the skills each project loads. They are here to read, not to install.
+Eighteen skills make pages and ship in the plugin. Six more run my own machine: my phone sessions and the skills each project loads. They are here to read, not to install.
 
 ## From a reference image to a page
 
@@ -66,6 +66,7 @@ The dots say what a run costs in tokens: ●○○ little more than a normal exc
 | `maquette-par-reference` | Rebuilds a reference picture as a desktop and mobile page until the screenshots overlay it. The method every other skill here plugs into. | ●●○ | yes |
 | `fouiller-le-contexte` | Writes the context file a prompt starts from. A prompt without context gets a generic picture. | ●○○ | no |
 | `objets-du-champ-lexical` | Picks the objects that dress an app from the lexical field of its subject (the 50 most associated words): one per block, decor up to ten in all, checked by script. An app looks like what it is about, never default clouds. | ●●○ | no |
+| `quatre-dispositions` | Before a new or rebuilt interface is drawn, proposes four truly different layouts as grey wireframes (desktop and phone), scores them out of 10 on measured simplicity criteria (one-click gestures, visible buttons, a fixed "where am I" mark) and recommends the best total, taken by default after 15 minutes without an answer. Style comes only after: restyling a screen three times before its layout was settled cost me four hours. | ●●○ | no |
 | `isoler-par-redessin` | Turns one element of a page into its own transparent image by having it redrawn alone. Clean edges without masks. | ●●○ | yes |
 | `composer-le-fond` | Rebuilds a page background in layers: CSS sky, sown objects, redrawn ground, then decor, title and interface. | ●●○ | yes |
 | `repeter-en-trois-formes` | Replaces objects a generator repeats (clouds, stars) with three hand-picked shapes sown by script. Variety without regenerating the page. | ●○○ | yes |
