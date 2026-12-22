@@ -20,7 +20,7 @@ Le 2026-12-06, neuf autres (« la vérification est censée le faire ») : les c
    contrôles mesurent la page à 1 920 px et y sortent de faux défauts (239 sur 24 mobiles sains, 2026-12-07).
 2. Regarder de sa main `<sortie>/<page>/defauts.png` (chaque défaut encadré), `images.png` (chaque image sur orange, bords opaques
    du fichier en rouge : un bord rouge sur un personnage est une coupe), `titres.png` (chaque titre, 80 px autour) et `gifs.png`
-   (images 1, 5, 9 et l'original de chaque GIF, sur orange). Jamais déléguer ce regard ; ce qu'on y voit sans contrôle se corrige aussi.
+   (images 1, 3, 5, 7 et l'original de chaque GIF, sur orange). Jamais déléguer ce regard ; ce qu'on y voit sans contrôle se corrige aussi.
    Plusieurs pages à la fois : deux rendus Chromium au plus sur la machine (au-delà, « page.screenshot: Timeout » ; limite des artboards lourds, les testeurs
    de pages légères vont jusqu'à 8, `tester-comme-qa`, et attendent la fin de ces rendus) ; les pages d'une
    même vue (FR et EN) dans un seul appel, sinon une permission de coupe servie par une seule langue se dit « sans objet ».
