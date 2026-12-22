@@ -77,7 +77,7 @@ profils d'ACME, le 2026-11-26.
 
 ## 1. Le chercheur
 
-- Brief « Chercheur », `sonnet`, effort `high`. Chacun écrit dans son seul dossier, ses scripts compris : deux chercheurs qui posaient leurs
+- Brief « Chercheur », `opus`, effort `medium`. Chacun écrit dans son seul dossier, ses scripts compris : deux chercheurs qui posaient leurs
   outils dans un dossier commun se sont écrasés l'un l'autre.
 - Malt, Toptal et Go Fractional refusent la lecture automatique : la page se lit par WebFetch, qui rend un résumé, et le rapport
   le dit ; une page non lue ne se cite pas.
@@ -133,8 +133,8 @@ profils d'ACME, le 2026-11-26.
 ## 4 ter. Le relecteur (sur demande)
 
 - Un agent par profil, jamais un par section : un rédacteur qui voit toutes les sections évite les redites entre elles et garde les
-  motifs d'une section à l'autre ; six agents qui ne se voient pas en feraient plus (Voky, 2026-12-01, « 11a » ; 36 agents coûteraient
-  environ 3 millions de jetons contre 850 000).
+  motifs d'une section à l'autre ; six agents qui ne se voient pas en feraient plus (Voky, 2026-12-01, « 11a »).
+  C'est la qualité qui borne ici, pas les jetons ; les profils, eux, partent tous ensemble.
 - Un relecteur neuf par profil relit section par section (brief « Relecteur », `opus`, effort `medium`) quand un défaut a été vu ou qu'un profil
   neuf arrive ; mesuré : un agent de ce coût ≈ 100 000 à 140 000 jetons, la réflexion plus que la lecture.
 
