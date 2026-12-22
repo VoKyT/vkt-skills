@@ -1,6 +1,6 @@
 ---
 name: basculer-compte
-description: Use when Voky asks to switch the rc sessions to the other Claude account (« bascule », « passe sur l'autre compte », « repasse sur account-b / account-a »), usually because a plan limit is reached, or asks which account is active.
+description: Use when Voky asks to switch the rc sessions to the other Claude account (« bascule », « passe sur l'autre compte », « repasse sur account-b / account-a »), usually because a plan limit is reached, or to move only some sessions to one account (« mets les CHOUCHOU sur account-b, laisse les BUBU »), or asks which account is active.
 ---
 
 # Basculer de compte
@@ -31,6 +31,13 @@ profil inactif, pour que Voky puisse demander la bascule quand le compte actif e
 
 Le détail de chaque étape est au journal de la reprise (`~/.local/state/claude-reprise/journal.log`, lignes
 `bascule :`).
+
+## Quelques sessions seulement
+
+- « Mets CHOUCHOU1 sur account-b, laisse les BUBU » : `/usr/bin/python3 ~/.claude/bin/reprise.py deplacer 1 CHOUCHOU1` (1 account-b, 2 account-a ;
+  plusieurs noms possibles ; appel Bash `timeout: 300000`). Elles y restent : « bascule » ne les emporte plus. Retour : `deplacer 2 …`.
+- Une session au travail ou avec des agents de fond est refusée, car la fermer tue ses agents : demande à Voky ; sur son ordre seulement, `--couper`.
+- Dis le quota du compte d'arrivée : le compte d'account-b se partage avec son travail.
 
 ## Le veilleur bascule aussi
 
