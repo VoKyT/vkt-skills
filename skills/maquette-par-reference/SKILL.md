@@ -47,8 +47,8 @@ créer nos applications ».
 
 - **La référence se copie, ses tailles de texte se ramènent au tableau.** Places, couleurs, formes, bords et effets se recopient ;
   chaque texte prend une valeur du tableau des tailles (`~/.claude/regles/interface.md`, § Design / Responsive), la plus proche de celle que l'image a peinte
-  ou de celle que son rôle conseille (Voky, 2026-12-14 : « si tu vois qu'il y a du 35 en référence, tu vas prendre du H4 », 33,8 ;
-  jamais 76 mais 75,9). Avant, les tailles peintes passaient telles quelles (Voky, 2026-12-07 : kumo peignait son titre à 83 px
+  ou de celle que son rôle conseille (Voky, 2026-12-14 : « si tu vois qu'il y a du 35 en référence, tu vas prendre du H4 » ; 38,4 dans la table × 1,4 du 2026-12-23 ;
+  jamais 76 mais 75,3). Avant, les tailles peintes passaient telles quelles (Voky, 2026-12-07 : kumo peignait son titre à 83 px
   et ses événements à 15 px) ; le titre de Notre approche, lu à 117 px, prend 113,9. Les rôles sont des conseils, le niveau se
   choisit à l'endroit ; boutons et champs à la hauteur de leur texte. Les boîtes se resserrent autour de leurs textes. Le reste de
   l'image prime sur la lisibilité et sur les 44 px de cible tactile ; un écart jugé risqué se signale en une ligne dans le rendu.
