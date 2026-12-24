@@ -1,6 +1,6 @@
 # Causes mesurées : ce qui a figé la page, ce qui l'a réparée
 
-revu le : 2026-12-18
+revu le : 2026-12-24
 
 ACME (`acme-site-code-site/refonte/site`, branche `feat/code-du-nouveau-site`), WebKit de Playwright, images/s en
 défilant sauf mention ; « figée » = aucune image dessinée. Mesures sous charge (moyenne 8 à 37 sur 32 cœurs) : ×2 à ×5 d'une passe
@@ -22,6 +22,8 @@ défilant sauf mention ; « figée » = aucune image dessinée. Mesures sous cha
 | WebP animés du bloc mobile servis aux dimensions du bureau (2 à 3,5 fois les pixels de l'écran en densité 3), décodés à chaque image ; le coût suit les pixels du fichier, pas le nombre d'animations | au téléphone, une image animée se sert à sa taille d'affichage : copie réduite à la largeur affichée sur 430 px × 3, en `srcset` `w` + `sizes` en `vw`, original gardé au-delà (`mobiles.py`, c685f84) ; 14 animations à leur taille tiennent 61 images/s | 393 : Projets 13 → 61, Logiciel 9 → 40, accueil 15 → 54 ; mémoire de la page 1 045 → 739 Mo ; fidélité : 2,4 % des pixels > 16 niveaux, aucune différence vue (2026-12-18) |
 | Lueur peinte gardée périmée quand un panneau s'ouvre (trait de la FAQ : l'ombre de l'ancien panneau coupe la réponse), repeinte toute la page 300 ms plus tard (272 ms au bureau, plus sur iPhone) | une lueur peinte se repeint seule quand son élément change de taille : le `ResizeObserver` redessine, avant l'image suivante, chaque élément dont la taille diffère de celle du dessin (le premier rappel n'est plus ignoré) ; au-delà de 12 éléments, repeinte temporisée (`lueur-peinte.js`, fc2f27e) | canevas décalés à 30 ms : tous (WebKit 393 : panneau 189 px, canevas 137 px) → 0, FR et EN, Chromium et WebKit, 393 et 1920 (2026-12-18) |
 | Liste en `columns` d'une carte blanche qui hérite des 8 `text-shadow` de la racine : WebKit compte l'ombre dans la hauteur (+72 px) et gèle ~1,2 s par image à son entrée à l'écran ; Chromium ne voit rien | ses textes dans `SANS_LUEUR` (`ombres.py`) dès qu'une carte blanche naît, puces comprises | Photographie au téléphone : 5 à 7,5 → 25 à 31 images/s, pire image 1,2 s → 115 ms (2026-12-19) |
+| Page qui se redessine à chaque clic : un texte réécrit à l'identique (`textContent =`) ou un bouton recréé pareil fait retirer, remesurer et reposer sa lueur peinte et celles de ses ancêtres (revenu deux fois) | n'écrire que ce qui change (`ecrireTexte`, `poserSiNeuf` de `calendrier.js`), et un contrôle qui **compte** les lueurs retirées hors de la fenêtre (`lueurs-gardees` de `site/verifier.mjs`) : juste même ordinateur chargé | kumo au bureau : 6 à 14 lueurs reposées par clic → 0 ; 12 à 19 ms → 1 à 8 ms (2026-12-24) |
+| Fenêtre ouverte ou fermée par-dessus une grande feuille : WebKit redessine toute la feuille | la **feuille du dessous** sur son calque (`will-change:transform`), pour WebKit seul (`@supports (hanging-punctuation:first)`) ; sur Chromium il décale le lissage des bords et ne gagne rien | 42 → 16 ms par image avec la ligne du dessus ; image identique au pixel sous WebKit (2026-12-24) |
 
 ## Ouvert
 | Cause | Ce qui marche, ce qui ne marche pas | Mesure |
@@ -32,7 +34,7 @@ défilant sauf mention ; « figée » = aucune image dessinée. Mesures sous cha
 
 ## N'a rien changé (ne pas réessayer)
 - Alléger la lueur (3 couches au lieu de 8) : 10 images/s.
-- `will-change` ou calques : rien sous WebKit ; texte en calque : 11 images/s et anticrénelage changé ; sur calque, Chromium rogne `border-image-outset`.
+- `will-change` ou calques, au défilement : rien sous WebKit (à l'ouverture d'une fenêtre, si : voir « Réglé ») ; texte en calque : 11 images/s et anticrénelage changé ; sur calque, Chromium rogne `border-image-outset`.
 - Vignettes animées : n'animer que les visibles (le gel vient du décodage à l'entrée dans l'écran), `visibility:hidden`, `decoding=async`, `loading=eager`, bande CSS `steps(8)`.
 - `container-type`, couleur unie à la place d'une image de fond, `animation:none` seul, `filter:none` seul.
 - Couper les animations CSS : dans le bruit. Chromium avec CPU × 4 : 60 images/s partout, aveugle à ces lenteurs.
@@ -43,6 +45,8 @@ défilant sauf mention ; « figée » = aucune image dessinée. Mesures sous cha
 - Une `img` dans un `<picture>` garde son `src` de repli : lire `currentSrc` pour savoir ce qui est montré.
 - Sous une charge ≥ 30 sur 32 cœurs, WebKit fige avant comme après ; seules les paires avant/après à charge ≤ 20 comptent (Recrutez : une paire nette, une sans effet, gain non établi).
 - Un contrôle toujours rouge pour un faux positif (`verifier.mjs lueurs` à 393, menu fermé) cache les vrais défauts : le corriger avant de s'y fier (2026-12-19).
+- Ordinateur chargé : entrelacer les coupes **dans la même page**, tour après tour, un témoin au début et à la fin ; dix pages l'une après l'autre ne se comparent pas (2026-12-24).
+- Avant de parler de « défilement », lire ce que la mesure chronomètre : au bureau, `fluidite` de kumo mesure les 3 images après un clic qui ouvre ou ferme une fenêtre ; et sa liste de clics avait changé entre les deux chiffres comparés.
 - Positionner, attendre, puis mesurer le défilement : sinon la première image compte le saut initial (~180 ms) comme pire image.
 
 ## Valeurs
