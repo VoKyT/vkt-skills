@@ -111,11 +111,17 @@ cherche lui-même avant d'appeler les juges, et le brief qui construit un écran
 - **Un bouton nomme son objet** : « Retirer Alex », « Masquer le code », « Envoyer mon signalement », jamais « Retirer », « Masquer », « Voir ».
 - **Un même mot ne désigne pas deux objets** (« ton colis » : celui que j'envoie ou celui que je reçois ?), et deux écrans disent le
   même état avec le même mot (« en ligne » au tableau de bord, « en pause » dans la liste : contradiction).
+- **Un renvoi nomme l'écran par son vrai titre** (« Profil, « Aide et contact » », pas « Aide », qui ouvre une autre fenêtre), et l'agent
+  suit le chemin avant de l'écrire ; une consigne ne contredit pas l'état affiché ; un choix fait dit lequel, pas « 1 choisie » ;
+  un bouton qui attend dit ce qu'il attend (2026-12-26, dix écrans).
 - **Un état bloqué dit la même consigne en haut et au pied** ; un échec dit ce qui est sûr, ce qui ne l'est pas, et le geste suivant.
 - **Un nom propre ne se coupe pas dans un bouton** (espaces insécables) ; plus long que le bouton, il passe au-dessus.
 - **Titres de carte au niveau du titre de carte**, un tiers à la moitié de leur taille d'air dessous, plus au-dessus ; barres et liens
   d'une même rangée à la même hauteur à 360.
 - **Le vide** : décor et phrase groupés et centrés dans la place libre, à 20 px au moins des bords.
+- **La même graisse pour le même genre de texte, d'un écran à l'autre** (2026-12-26, dix juges, deux applications, 198 blocs sous 8 sur 551 au premier
+  tour, presque tous pour ça) : bouton éteint, échec, liste vide, échéance, consigne, délai, étiquette. Le regard qui l'aurait vu : `grep` de chaque genre
+  dans tous les écrans, avant les juges ; plusieurs agents par dossiers reçoivent cette table tranchée dans leur brief, pas après.
 - **Deux tours suffisent** : premier tour, correction par l'auteur, second tour par les mêmes juges, dernière retouche regardée par le
   maître, sans troisième tour. Le brief de correction liste les refus déjà tranchés, sinon les juges les redemandent.
 - **Un libellé changé casse les parcours réels** : chercher l'ancien texte dans `integration_test/`, `test/journeys/` et les autres
