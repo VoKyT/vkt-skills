@@ -1,6 +1,6 @@
 # Grille du juge UI : ce qui se voit
 
-revu le : 2026-12-19
+revu le : 2026-12-26
 
 Le juge UI note chaque bloc sur 10, en note entière, d'après la ligne ci-dessous dont **toutes** les conditions tiennent (la
 plus haute). Il compte d'abord les défauts par gravité (graves, visibles, légers : définis dans le brief de `SKILL.md`), puis lit
@@ -13,6 +13,17 @@ faire, c'est plutôt le travail du juge UI qui doit définir ces normes entre 0 
   manquement plafonne la note à 6 ; 7 = tout conforme, sans défaut visible.
 - **8 à 10 : « peut-il être mieux fait ? »**, en qualités vérifiables : hiérarchie lisible d'un coup d'œil, rythme régulier des
   espacements, équilibre des masses, décor qui habille les vides, cohérence bureau / téléphone.
+
+## D'abord, ligne par ligne : à quoi correspond ce texte ?
+
+Voky, 2026-12-26 : « on puisse voir chaque titre, chaque texte, est-ce que l'utilisateur peut se dire à quoi correspond ce texte […] est-ce que cette zone
+c'est un titre ou est-ce que c'est du texte ? ». Avant de noter, le juge regarde l'image seule, sans la fiche, et écrit pour chaque ligne du bloc ce qu'elle
+est : titre d'écran, titre de groupe, titre de carte, sous-titre, chiffre, geste, nom de champ, état, texte, note (les classes de
+`~/.claude/regles/interface.md`). Il la compare ensuite à ce qu'elle est vraiment.
+- **Un titre pris pour du texte, un texte pris pour un titre, ou une ligne dont on ne sait pas dire ce qu'elle est : un défaut visible chacun.**
+- **Une carte d'au moins deux textes sans titre plus grand que le reste** : un défaut visible, même si les graisses diffèrent.
+- **Un même genre de texte rendu autrement d'une carte ou d'un écran à l'autre** : un défaut visible.
+Il rend cette lecture dans `lecture` : une entrée par ligne douteuse, avec ce qu'il a cru et ce que c'est.
 
 ## Les défauts UI, par gravité
 
@@ -52,4 +63,4 @@ faire, c'est plutôt le travail du juge UI qui doit définir ces normes entre 0 
 ## Ce que le juge rend
 
 La note entière, le texte de sa ligne (`ligne`), la preuve (les défauts comptés par gravité, chacun avec où et de combien, et
-pour 8 et plus les qualités constatées avec leurs mesures).
+pour 8 et plus les qualités constatées avec leurs mesures), et `lecture` : les lignes dont le rôle ne se voit pas (vide si toutes se voient).

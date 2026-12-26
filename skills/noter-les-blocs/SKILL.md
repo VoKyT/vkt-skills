@@ -43,7 +43,7 @@ Les contrôles mesurés (verifier, marges) disent ce qui est faux ; les juges di
    `juge-ux-bureau-<écran>`, `juge-ux-telephone-<écran>` (Voky, 2026-12-19 : « un juge UI mobile, un juge UI desktop, un juge UX
    mobile, un juge UX desktop ») ; chacun reçoit aussi la capture de l'autre format et note la cohérence dans sa grille (même
    contenu, mêmes boutons, mêmes fonctions), sans juge de cohérence à part. Tous simultanés, modèle et effort de leur
-   rôle fixe (`opus`, effort `medium`, `opus`, effort `medium` ; description « Juge UI <écran> »,
+   rôle fixe (`sonnet`, effort `medium`, `sonnet`, effort `medium` ; description « Juge UI <écran> »,
    « Juge UX <écran> »), le brief ci-dessous avec sa grille ; le juge UX reçoit aussi les captures des états de l'écran qui en a (aide « i »
    ouverte, vide, attente, erreur) ; les blocs communs à plusieurs écrans (en-tête,
    titre, décor) se notent sur un seul. Il ne voit ni la conversation ni mes intentions : il juge l'écran comme Voky.
@@ -85,7 +85,7 @@ Le même brief pour les deux juges ; seuls `<UI ou UX>` et la grille changent.
 > `sous_5_pourcents` et `tailles_hors_echelle` de la fiche sont des défauts visibles tant qu'il en reste. Ne regarde pas le code.
 > Rends UNIQUEMENT ce JSON : `[{"bloc", "note": <entier 0 à 10>, "ligne": "<conditions de la ligne appliquée>", "comptes":
 > {"graves", "visibles", "legers"}, "qualites": ["<qualité, mesure>"], "a_corriger": ["<gravité> : <défaut précis, où, de
-> combien>"], "non_vus": ["<état non vu>"]}]`, sans complaisance : 8 veut dire « je le montrerais à un client sans rien dire ».
+> combien>"], "lecture": ["<ligne> : cru <rôle>, c'est <rôle>" (juge UI)], "non_vus": ["<état non vu>"]}]`, sans complaisance : 8 veut dire « je le montrerais à un client sans rien dire ».
 
 ## L'examen du juge
 
@@ -108,6 +108,8 @@ examinées (2026-12-19).
 Douze écrans d'application notés d'un coup (deux applications, 2026-12-23) : les mêmes défauts sur presque tous. L'auteur les
 cherche lui-même avant d'appeler les juges, et le brief qui construit un écran cite cette liste.
 
+- **Une carte a un titre qui se voit comme un titre** (H6 900), et ses autres lignes sont plus petites ou plus légères : lue sans la fiche, chaque ligne se dit
+  « titre », « texte », « état » ou « note » sans hésiter (Voky, 2026-12-26, cartes « Tu as gagné chez … » toutes en H7).
 - **Un bouton nomme son objet** : « Retirer Alex », « Masquer le code », « Envoyer mon signalement », jamais « Retirer », « Masquer », « Voir ».
 - **Un même mot ne désigne pas deux objets** (« ton colis » : celui que j'envoie ou celui que je reçois ?), et deux écrans disent le
   même état avec le même mot (« en ligne » au tableau de bord, « en pause » dans la liste : contradiction).
@@ -151,6 +153,18 @@ Pour conduire les corrections :
   retomber la boutique de 8 à 6.
 - **La liste des corrections donnée aux juges se vérifie sur l'image** : une correction écrite mais pas branchée a coûté un tour.
 - **Finir par compter les notes par script** (aucune sous 8), pas par les rendus.
+
+## Seize correcteurs sur une application entière (32 juges, MyApp, 2026-12-26)
+
+- **Photographier un site construit une fois**, servi par `vite preview`, jamais plusieurs serveurs de développement ni un correcteur par serveur : seize
+  correcteurs avec photos et vérification des types en même temps ont saturé le PC (charge 137 pour 32 cœurs).
+- **Une retouche s'essaie par style ajouté au site construit** (`page.addStyleTag`), sans reconstruire ; le maître contrôle types et essais une seule fois,
+  tout réuni. Trois `tsc` au plus à la fois.
+- **La moitié des défauts du second tour viennent des corrections du premier** : le correcteur regarde, avant de rendre, l'aide ouverte, l'autre format,
+  360 px et l'allemand de chaque écran touché.
+- **Les juges ne reviennent qu'une fois toutes les fenêtres photographiées** : une série coupée par sa durée a laissé 56 photos manquantes, et des blocs
+  corrigés ont gardé leur vieille note.
+- **Un libellé affiché et son nom lu à voix haute se changent ensemble** (« Choisir ce plan » s'annonçait « Choisir Auteur »).
 
 ## Pièges
 
