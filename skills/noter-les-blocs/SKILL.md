@@ -166,6 +166,20 @@ Pour conduire les corrections :
   corrigés ont gardé leur vieille note.
 - **Un libellé affiché et son nom lu à voix haute se changent ensemble** (« Choisir ce plan » s'annonçait « Choisir Auteur »).
 
+## Un site entier noté d'un coup (68 juges, ACME, 2026-12-26)
+
+- **Les captures d'abord, sûres, avant d'appeler les juges** : l'écran de chargement fini, chaque image chargée et décodée, mouvement réduit, sinon l'outil sort en
+  erreur et reprend. PC saturé, 6 pages sur 23 étaient ressorties délavées ou sans images ; des juges ont noté 4 des cartes saines, un autre 8 des cartes qu'il ne
+  voyait pas. Un état dans `non_vus` qui porte sur l'image même du bloc annule la note : reprendre la capture, puis faire renoter ce bloc seul.
+- **Une capture pleine hauteur peut manquer une lueur peinte au défilement** : une lueur « absente » se vérifie dans la fenêtre, en défilant, avant de corriger.
+- **Deux à trois captures à la fois**, pas cinq, quand d'autres sessions chargent le PC (`uptime` avant).
+- **Un dossier de travail par juge** (`mktemp -d`) : le dossier temporaire est commun, un juge y a relancé le script d'un autre.
+- **Aucun nom quand on en lance plus de vingt** (« Lock file is already being held ») : l'`agentId` suffit pour les rappeler (`subagents/*.meta.json`).
+- **Le brief du second tour dit ce qui attend Voky** (texte, disposition, niveau H, décor) : défaut écrit `voky : ` et hors note. Le rapport dit alors combien de 8
+  viennent d'une correction et combien de cette règle.
+- **Chaque recadrage d'image demandé par un juge se regarde sur l'image entière** : trois corrections avaient montré le haut et coupé le visage en bas.
+- **Un correcteur joue le contrôle de disposition de l'écran 1 avant de rendre**, et garde le même agent pour la dernière retouche : il connaît ses fichiers.
+
 ## Pièges
 
 - Le juge note l'image, pas l'intention : chaque décision de Voky (contrôles compacts, échelle des tailles, lueurs du style

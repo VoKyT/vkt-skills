@@ -1,14 +1,14 @@
 # Grille du juge UI : ce qui se voit
 
-revu le : 2026-12-26
+revu le : 2026-12-27
 
 Le juge UI note chaque bloc sur 10, en note entière, d'après la ligne ci-dessous dont **toutes** les conditions tiennent (la
 plus haute). Il compte d'abord les défauts par gravité (graves, visibles, légers : définis dans le brief de `SKILL.md`), puis lit
 la ligne. Seuil : **plus de 7,5, donc 8**. Les anciennes notes « espace », « tailles » et « mieux faire » n'existent plus à
 part (Voky, 2026-12-19 : « une belle UI, c'est une UI qui respecte un minimum de padding et des tailles convenables […] mieux
 faire, c'est plutôt le travail du juge UI qui doit définir ces normes entre 0 et 10 ») :
-- **0 à 7 : les manuels.** Tailles : le tableau à sept niveaux de `~/.claude/regles/interface.md` (une taille hors tableau est un défaut), et les trois
-  tons de H7 (une légende aussi forte que le texte courant est un défaut).
+- **0 à 7 : les manuels.** Tailles : le tableau à sept niveaux de `~/.claude/regles/interface.md` (une taille hors tableau est un défaut), et les
+  trois graisses (une légende aussi forte que le texte courant est un défaut).
   Air : les règles de `CLAUDE.md` § Design et la marge de 5 % mesurée par `marges.py` (fiche : `sous_5_pourcents`). Un seul
   manquement plafonne la note à 6 ; 7 = tout conforme, sans défaut visible.
 - **8 à 10 : « peut-il être mieux fait ? »**, en qualités vérifiables : hiérarchie lisible d'un coup d'œil, rythme régulier des
@@ -23,6 +23,8 @@ est : titre d'écran, titre de groupe, titre de carte, sous-titre, chiffre, gest
 - **Un titre pris pour du texte, un texte pris pour un titre, ou une ligne dont on ne sait pas dire ce qu'elle est : un défaut visible chacun.**
 - **Une carte d'au moins deux textes sans titre plus grand que le reste** : un défaut visible, même si les graisses diffèrent.
 - **Un même genre de texte rendu autrement d'une carte ou d'un écran à l'autre** : un défaut visible.
+- **Un texte au mauvais H ou à la mauvaise graisse** : un défaut visible, et le juge dit le geste (monter, descendre, changer de graisse, les deux à la fois :
+  un H6 léger devient souvent un H7 900), d'après les quatre questions et la table d'échange de `../classer-les-textes/SKILL.md`.
 Il rend cette lecture dans `lecture` : une entrée par ligne douteuse, avec ce qu'il a cru et ce que c'est.
 
 ## Les défauts UI, par gravité

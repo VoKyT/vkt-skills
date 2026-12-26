@@ -9,13 +9,13 @@ claude plugin install vkt-skills@vkt-skills
 
 Each skill is then called `/vkt-skills:<name>`, and Claude also loads it by itself when your request matches its description. The skills are written in French, my working language. Claude reads them the same whatever language you talk to it in.
 
-Installed, the plugin adds the descriptions of its 23 skills to every session (`claude plugin details vkt-skills@vkt-skills` gives their cost in tokens). A skill's full text loads only when it runs.
+Installed, the plugin adds the descriptions of its 24 skills to every session (`claude plugin details vkt-skills@vkt-skills` gives their cost in tokens). A skill's full text loads only when it runs.
 
 ## The map
 
-<img src="assets/map.png" alt="The 31 skills in three families: pages from a reference image, Remote Control sessions, extensions per project" width="900">
+<img src="assets/map.png" alt="The 32 skills in three families: pages from a reference image, Remote Control sessions, extensions per project" width="900">
 
-Twenty-three skills make and check pages and ship in the plugin, three of them retired. Eight more run my own machine: my phone sessions and the skills each project loads. They are here to read, not to install.
+Twenty-four skills make and check pages and ship in the plugin, three of them retired. Eight more run my own machine: my phone sessions and the skills each project loads. They are here to read, not to install.
 
 ## From a reference image to a page
 
@@ -77,6 +77,7 @@ The dots say what a run costs in tokens: ●○○ little more than a normal exc
 | `verifier-montage` | Checks an assembled page (titles, glows, cut images, GIFs, text, buttons) in a loop until zero defects. | ●●○ | no |
 | `lueurs-sans-lenteur` | Keeps every white glow of a page without slowing it down, Safari first: glows baked into image and animation files, card and text glows painted once, frame rate measured under WebKit. A glow is never removed for speed. | ●○○ | no |
 | `noter-les-blocs` | Has two fresh judges per screen and format (UI: what is seen, UX: what is understood) score every block out of 10 against written grids, and fixes until all score above 7.5, before I see it. | ●●○ | no |
+| `classer-les-textes` | Checks that every text sits at the right heading level (H1 to H7) and weight (300, 600, 900): a script lists every text of a site on desktop and phone, the UI judge says keep, move up, move down or change weight, then before/after pictures let me choose. A small bold line often beats a larger light one. | ●●○ | no |
 | `tester-comme-qa` | Tests every feature built or fixed in my place, like a QA engineer: several tester agents work in parallel with `playwright-cli` on everything that needs no login, one drives my real Chrome for the signed-in path (sessions take turns through a small hook of mine, not included), and each writes path, expected and observed result, screenshot and status for desktop and phone, and never types credentials or presses a button that costs. I only judge taste. | ●●○ | no |
 | `lister-les-situations` | Before code with many paths is written or fixed (calendar slots, payments, access rights), one read-only agent lists every situation that can come in: what the code does, the test that covers it or none. I settle the doubtful ones, and each line becomes a test. | ●●○ | no |
 | `orchestrer-pages` | Runs several pages through the chain with one agent per page and a checker. | ●●● | yes |
