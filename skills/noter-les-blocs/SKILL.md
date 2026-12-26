@@ -122,6 +122,30 @@ cherche lui-même avant d'appeler les juges, et le brief qui construit un écran
   dossiers de parcours dans le même passage (4 parcours sur 9 rouges pour ça seul), et comparer les textes en ramenant toute espace à
   une espace simple.
 
+## Deux applications, deux sites, deux outils (FourthApp et FifthApp, 2026-12-26)
+
+Environ 80 écrans d'application, 2 087 notes. Ce que l'auteur vérifie avant d'appeler les juges, car ils l'ont trouvé partout :
+
+- **Une erreur dit sa cause et le geste suivant** ; pas de « Réessayer » quand le texte dit « Réessaie demain ».
+- **Une attente a une phrase et une illustration**, et ses formes grises sont à la place exacte des vraies cartes.
+- **L'aide « i » ne décrit que des boutons présents** dans l'état affiché.
+- **Un bouton éteint garde sa taille, et sa raison est à côté de lui** ; une phrase d'état (compteur, « En ligne ») ne ressemble pas à un bouton.
+- **Une confirmation qui efface ou retire met « Garder » en bouton plein** ; un seul bouton plein par écran.
+- **Vide, erreur et réussite** : groupe centré en hauteur, décor dans les grands vides, un seul grand dessin.
+- **Coupures** : « ? », « : », un mot seul, une date ou un nom composé ne commencent pas une ligne (espaces insécables).
+- **Une donnée d'essai montre un cas possible** : la règle se lit dans la base, sinon le juge note une situation qui n'existe pas.
+
+Pour conduire les corrections :
+
+- **Deux cartes voisines** : même image, noms et valeurs à la même hauteur, le vide en bas de la plus courte. Étirer l'image ou centrer le
+  texte de l'une crée le défaut suivant (trois allers-retours pour l'avoir demandé).
+- **Une décision donnée au juge ne lève jamais une règle de Voky** (5 %, tailles) : un juge a passé à 8 une photo à 10 px pour 16 parce que je
+  l'avais dite « décidée » ; il l'a signalé, la photo est passée à 18.
+- **Un composant commun a un seul agent**, et tout écran qui l'emploie se recapture ensuite : un nom passé à la police des titres a fait
+  retomber la boutique de 8 à 6.
+- **La liste des corrections donnée aux juges se vérifie sur l'image** : une correction écrite mais pas branchée a coûté un tour.
+- **Finir par compter les notes par script** (aucune sous 8), pas par les rendus.
+
 ## Pièges
 
 - Le juge note l'image, pas l'intention : chaque décision de Voky (contrôles compacts, échelle des tailles, lueurs du style
