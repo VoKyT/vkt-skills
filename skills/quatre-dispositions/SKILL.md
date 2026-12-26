@@ -33,6 +33,7 @@ MyApp, trois styles refaits avant que la disposition soit pensée pour la simpli
    | Place de la zone de travail | surface de la zone principale |
    | Clics depuis l'accueil | de la page d'accueil aux destinations clés |
    | Risque de se perdre | contenu caché, panneaux qui se remplacent |
+   | S'adapte au nombre | objets entiers vus sans défiler avec 1, 3, 12 et 40 objets ; peu d'objets, de grandes cases ; beaucoup, des petites ; l'interface toujours visible |
 6. **Montrer** dans un onglet du brouillon (`reference/artefact-brouillon.md`) : principes, les quatre plans (bureau et
    téléphone), le tableau des critères avec les notes, la recommandée en premier ; QCM `1a` = la mieux notée.
 7. **Sans réponse en 15 min, la recommandée se prend d'office** (réveil `CronCreate`, Voky, 2026-12-21) : c'est l'exception
@@ -41,6 +42,10 @@ MyApp, trois styles refaits avant que la disposition soit pensée pour la simpli
    places ; puis les juges (`noter-les-blocs`).
 
 ## Pièges
+- Un plan dessiné avec trois objets seulement : il cache ce que devient la page quand il y en a quarante. Chaque plan d'une liste se
+  dessine avec 3 et avec 12 objets, et la place vide n'est pas une faute en soi (MyApp, Voky, 2026-12-23 : « j'ai envie que
+  on puisse avoir plein de livres […] plus il y a de livres, plus tu diminues les cadres »).
+- Des notes sans leur calcul : dire à côté du total ce que vaut chaque critère, et si la note est mesurée ou estimée sur plan.
 - Styler avant de choisir la disposition : chaque style refait coûte un tour (MyApp, 2026-12-21 : trois styles en 4 h).
 - Quatre variantes d'une même idée : la comparaison ne départage rien.
 - Un critère sans mesure (« plus clair ») : il ne note rien ; chaque note sort d'un nombre ou d'un oui/non.

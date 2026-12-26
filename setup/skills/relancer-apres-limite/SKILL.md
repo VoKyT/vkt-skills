@@ -27,6 +27,8 @@ Le quoi exact : `~/.claude/SPEC.md` § Veilleur ; le pourquoi : ADR 0016.
 - **Coupure** (message « You've hit your 5-hour limit » ou « weekly limit » de moins de 6 h) : l'autre compte
   utilisable → bascule ; sinon il attend le reset de 5 h du compte actif + 1 min, puis tape le message de reprise.
   Coupure de la semaine : bascule seulement ; sans autre compte, rien (jamais reprise sur le même compte), noté.
+  Bascules en pause : à la recharge de la semaine, personne ne relance ces sessions. Voky veut qu'elles repartent : une autre session leur
+  écrit (`SendMessage`) deux minutes après l'heure de `veille --etat` (2026-12-26, huit sessions BUBU).
   Un agent qui finit juste après la coupure ne la cache plus.
 - **Panne de réseau** (« Can't reach the API server », de moins de 6 h, état `coupée-réseau`) : dès que l'API répond et que le compte actif a
   du quota, il tape « Le réseau a coupé ; il est revenu. » et la suite. Un message par erreur, 5 min au moins entre deux ; après trois sans

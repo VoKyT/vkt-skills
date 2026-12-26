@@ -89,7 +89,7 @@ point de reprise ; continue, ne recommence pas. »
 
 ## Brief du vérificateur
 
-Rôle fixe `verificateur` (`sonnet`, effort `high`), un agent neuf par tâche, en lecture seule sur la copie :
+Rôle fixe `verificateur` (`sonnet`, effort `medium`), un agent neuf par tâche, en lecture seule sur la copie :
 
 ```
 But : relire le diff de la tâche <n> contre son brief (ci-dessous), critère par critère.
@@ -140,7 +140,7 @@ n'écrit que là). Les premières vagues viennent de ce qui est écrit (la spec 
 
 **`inventer`** (liste vide, pas de stop), pas à pas :
 1. Relis la spec et les ADR du projet, et `tournee.py etat <dépôt>` : ce qui est fait.
-2. Un `agent-neutre` en lecture seule (`opus`, effort `medium`) suit le produit de bout en bout et propose des idées.
+2. Un `agent-neutre` en lecture seule (`sonnet`, effort `medium`) suit le produit de bout en bout et propose des idées.
 3. Filtre-les. Refuse une idée qui contredit la spec ou un ADR, qui retire une demande de Voky, ou qui touche à ce qui lui est réservé (liste plus bas).
 4. Garde de 4 à 8 tâches, dans une fiche `<état>/vague-<n>.md` (format de `liste.md` : `### <nom> : <titre>`, intention, critères qu'on peut voir passer,
    `Après :`). Noms neufs à chaque vague.

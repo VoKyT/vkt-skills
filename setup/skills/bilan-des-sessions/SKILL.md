@@ -33,7 +33,7 @@ décision : ADR 0022 ; vocabulaire : `CONTEXT.md` § Bilan des sessions.
 2. **Résumé** : `python3 ~/.claude/bin/bilan.py resume` (ou `resume --depuis AAAA-MM-JJ`). Il écrit `~/.local/state/bilans/resume-AAAA-MM-JJ.md` et imprime le chemin
    et les comptes (conversations, messages, corrections, échecs). Il contient les messages de Voky avec fichier et ligne, les échecs d'outils groupés par cause,
    les refus de hooks, les agents, les skills appelés ou jamais appelés, et les propositions des bilans passés avec leur sort et le chemin de leur rapport.
-3. **Agent** : un seul, type `ouvrier`, rôle fixe `bilan` (`opus`, effort `medium`), lancé en arrière-plan avec le brief plus bas.
+3. **Agent** : un seul, type `ouvrier`, rôle fixe `bilan` (`sonnet`, effort `medium`), lancé en arrière-plan avec le brief plus bas.
    Il écrit `~/.local/state/bilans/AAAA-MM-JJ.md` (hors de git : il cite des conversations).
 4. **Contrôler** (toi, avant tout QCM) : pour chaque proposition, rouvre les deux preuves `chemin:L<ligne>` (la ligne citée, et celles autour) et vérifie que la ligne dit ce que
    la proposition dit ; recompte le « ce qui rate » dans le résumé. Une preuve fausse ou introuvable fait tomber la proposition : ôte-la du rapport et dis-le à la fin.
