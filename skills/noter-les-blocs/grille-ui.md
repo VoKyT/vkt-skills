@@ -27,6 +27,19 @@ est : titre d'écran, titre de groupe, titre de carte, sous-titre, chiffre, gest
   un H6 léger devient souvent un H7 900), d'après les quatre questions et la table d'échange de `../classer-les-textes/SKILL.md`.
 Il rend cette lecture dans `lecture` : une entrée par ligne douteuse, avec ce qu'il a cru et ce que c'est.
 
+## Ensuite : est-ce le meilleur des 21 styles, et la meilleure présentation ?
+
+Voky, 2026-12-27 : « la note elle doit aussi justement comporter le fait de s'être posé la question […] est-ce que ce qu'on voit devant nous […] c'est les
+meilleures écritures parmi les 21 choix […] Est-ce qu'une présentation différente pourrait être meilleure ? ». Un style juste ne suffit plus pour 8.
+1. **Le style** : pour chaque sorte de texte du bloc, le juge compare le style en place à ses voisins de la table (un H au-dessus, un H au-dessous, les deux autres
+   graisses, et l'échange « H plus petit en 900 »), puis écrit celui qu'il garde et pourquoi les autres font moins bien dans CE bloc.
+2. **La présentation** : il imagine une autre façon de montrer le même contenu (ordre, groupes, colonnes ou liste, chiffre détaché de sa phrase, texte coupé en deux
+   rôles) et dit laquelle se lit le mieux, sans ajouter ni retirer de contenu.
+- **Un meilleur choix trouvé : la note s'arrête à 7**, avec le geste exact (« prix : H7 900 → H5 900 ») et ce qu'on y gagne à l'œil. « Différent » n'est pas « meilleur » :
+  sans gain nommé (se repère plus vite, une ligne de moins, un rang plus clair), le choix en place gagne.
+- **Une comparaison non écrite : la note s'arrête à 7 aussi.**
+- Un style ou une disposition choisis par Voky, ou une proposition déjà essayée en image et écartée (liste du brief), ne baissent pas la note ; le juge peut dire son avis à part.
+
 ## Les défauts UI, par gravité
 
 - **Grave** (on ne peut plus lire) : texte coupé ou tronqué (« … »), texte mordu par une ombre, une lueur ou un objet (« Le prix »
@@ -58,7 +71,7 @@ Il rend cette lecture dans `lecture` : une entrée par ligne douteuse, avec ce q
 | 5 | brouillon | aucun grave, 3 visibles ou plus | titre à gauche (c03), « Trouver un moment » collé aux trois carrés (c01), zone nue (c07) |
 | 6 | presque | aucun grave, 1 ou 2 visibles ; ou aucun visible et 4 légers ou plus | un seul titre « super proche du haut de son cadre » (c04) |
 | 7 | propre | aucun grave ni visible, 3 légers au plus | rien ne se remarque au premier regard ; au zoom, deux écarts de 4 px et une icône un peu grande |
-| 8 | soigné (seuil) | aucun grave ni visible, 1 léger au plus ; **et** hiérarchie lisible d'un coup d'œil (titre, contenu, action, dans cet ordre de taille) ; **et** rythme régulier : les éléments semblables à écart égal (2 px près), chaque air dans sa règle (5 %, moitié de hauteur sous un titre, rapport 1,5) | un panneau dont le titre h4, la liste h5 et la note h6 se lisent dans l'ordre, lignes à écart égal, l'air sous le titre à la moitié de sa hauteur |
+| 8 | soigné (seuil) | aucun grave ni visible, 1 léger au plus ; **et** hiérarchie lisible d'un coup d'œil (titre, contenu, action, dans cet ordre de taille) ; **et** rythme régulier : les éléments semblables à écart égal (2 px près), chaque air dans sa règle (5 %, moitié de hauteur sous un titre, rapport 1,5) ; **et** aucun meilleur choix trouvé parmi les 21 styles ni dans une autre présentation, comparaisons écrites | un panneau dont le titre h4, la liste h5 et la note h6 se lisent dans l'ordre, lignes à écart égal, l'air sous le titre à la moitié de sa hauteur |
 | 9 | exemplaire | 8, aucun défaut ; **et** équilibre des masses (aucun côté du bloc ne pèse plus que l'autre, pas de pavé dense à côté d'un vide) ; **et** le décor habille les vides sans mordre ni charger ; **et** même bloc cohérent au bureau et au téléphone (mêmes groupes, couleurs et boutons, à l'échelle près) | une liste de créneaux aux lignes égales, un nuage dans la marge libre, identique au bureau et au téléphone |
 | 10 | référence | 9, **et** le juge ne trouve rien à proposer, **et** le bloc pourrait servir de modèle aux autres blocs de l'application | la vue Jour de l'app Calendrier d'iOS : hiérarchie, air et alignements sans un écart |
 
@@ -66,3 +79,4 @@ Il rend cette lecture dans `lecture` : une entrée par ligne douteuse, avec ce q
 
 La note entière, le texte de sa ligne (`ligne`), la preuve (les défauts comptés par gravité, chacun avec où et de combien, et
 pour 8 et plus les qualités constatées avec leurs mesures), et `lecture` : les lignes dont le rôle ne se voit pas (vide si toutes se voient).
+Plus `styles` (par sorte de texte : style en place, meilleur style, raison) et `presentation` (l'autre façon comparée, la meilleure des deux, raison).

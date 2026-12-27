@@ -1,6 +1,6 @@
 # Grille du juge UX : ce qui se comprend
 
-revu le : 2026-12-19
+revu le : 2026-12-27
 
 Le juge UX note chaque bloc sur 10, en note entière, plus un bloc `écran entier` pour le parcours, d'après la ligne ci-dessous
 dont **toutes** les conditions tiennent (la plus haute). Il se met à la place de quelqu'un qui ouvre l'écran pour la première
@@ -28,6 +28,13 @@ ce qui va se passer ? ». Il compte les défauts par gravité (définis dans le 
 Un état que le juge n'a pas sous les yeux (vide, attente, erreur, aide « i » ouverte) n'est pas un défaut : il le liste dans
 `non_vus`, et la note s'arrête à 8 tant qu'un état de l'écran reste non vu.
 
+## Ensuite : les écritures et la présentation guident-elles ?
+
+Même question que le juge UI (Voky, 2026-12-27, `grille-ui.md`), posée du côté de la compréhension : parmi les 21 styles, celui de chaque texte mène-t-il l'œil dans
+l'ordre utile (où je suis, ce que je peux faire, ce qui vient ensuite) ? Le juge écrit les trois premiers textes que l'œil attrape, puis les trois dont l'utilisateur a besoin.
+Il compare ensuite une autre présentation du même contenu. **Un autre style ou un autre ordre qui ferait comprendre plus vite : la note s'arrête à 7**, avec le geste exact et
+l'hésitation qu'il enlève ; comparaison non écrite, 7 aussi. Mêmes exceptions que l'UI : choix de Voky, propositions déjà écartées.
+
 ## L'échelle
 
 | note | ce qu'elle vaut | conditions (toutes) | référence |
@@ -40,11 +47,12 @@ Un état que le juge n'a pas sous les yeux (vide, attente, erreur, aide « i » 
 | 5 | hésitant | aucun grave, 3 visibles ou plus | pastilles de couleur sans clé, « Valider » sans objet, attente sans signe |
 | 6 | presque clair | aucun grave, 1 ou 2 visibles ; ou aucun visible et 4 légers ou plus | une seule pastille sans clé sur un écran par ailleurs clair |
 | 7 | clair | aucun grave ni visible, 3 légers au plus | tout se comprend, mais « sync » et une confirmation trop brève font relire |
-| 8 | guidé (seuil) | aucun grave ni visible, 1 léger au plus ; **et** l'écran dit où l'on est, ce qu'on peut y faire et ce qui vient ensuite (titre, phrase d'aide ou bouton « i » qui décrit chaque bouton) ; **et** chaque bouton dit son effet par son nom (verbe et objet) | un écran dont le « i » ouvre la description de chacun de ses boutons, et dont le bouton principal dit « Proposer ce créneau » |
+| 8 | guidé (seuil) | aucun grave ni visible, 1 léger au plus ; **et** l'écran dit où l'on est, ce qu'on peut y faire et ce qui vient ensuite (titre, phrase d'aide ou bouton « i » qui décrit chaque bouton) ; **et** chaque bouton dit son effet par son nom (verbe et objet) ; **et** aucun style ni ordre qui ferait comprendre plus vite, comparaisons écrites | un écran dont le « i » ouvre la description de chacun de ses boutons, et dont le bouton principal dit « Proposer ce créneau » |
 | 9 | rassurant | aucun défaut ; chaque état de l'écran (vide, attente, erreur, réussite) vu, avec sa phrase et son action ; chaque signe a sa clé visible à côté ; chaque action dit ce qui va se passer avant le clic et confirme après | Gmail : « Message envoyé » avec « Annuler » juste après l'envoi |
 | 10 | évident | 9, **et** un débutant ferait le parcours de bout en bout sans aide ni hésitation, **et** le juge ne trouve rien à proposer | le paiement Stripe Checkout : chaque champ expliqué, chaque erreur dit sa cause et sa correction sur place |
 
 ## Ce que le juge rend
 
 La note entière, le texte de sa ligne (`ligne`), la preuve (les défauts comptés par gravité, chacun avec le libellé ou le signe
-en cause et la question que l'utilisateur se pose, et pour 8 et plus les qualités constatées), les états non vus.
+en cause et la question que l'utilisateur se pose, et pour 8 et plus les qualités constatées), les états non vus,
+`styles` (les trois premiers textes vus, les trois utiles, le geste s'ils diffèrent) et `presentation` (l'autre façon comparée, la meilleure des deux, raison).

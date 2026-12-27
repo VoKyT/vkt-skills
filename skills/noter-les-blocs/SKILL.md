@@ -57,7 +57,9 @@ Les contrôles mesurés (verifier, marges) disent ce qui est faux ; les juges di
    dit ; des juges lancés par un sous-agent appartiennent à la session principale : `TaskStop` les refuse au sous-agent, qui les
    nomme dans son rendu, et le maître les ferme aussitôt (mesuré le 2026-12-18 : huit juges `juge-lj-*`) ; un juge gardé pour un tour suivant est nommé dans le rapport (Voky, 2026-12-18 : « Pourquoi il y a 10 tâches en cours ? » :
    dix juges `jugebase-*` ouverts depuis 13 h).
-4. Tout bloc sous 8 chez l'un des deux juges se corrige à la cause qu'il nomme, puis on reprend en 1. Un bloc à 8 ou plus garde
+4. **Un meilleur style ou une autre présentation proposés par un juge s'essaient en image avant / après** (`classer-les-textes`, étape 3), bureau et téléphone : meilleur à l'œil,
+   il s'applique (une disposition ou un niveau que Voky a déjà vus lui sont montrés d'abord) ; sinon il entre dans la liste « déjà écarté » du brief, pour ne pas tourner en rond.
+   Tout bloc sous 8 chez l'un des deux juges se corrige à la cause qu'il nomme, puis on reprend en 1. Un bloc à 8 ou plus garde
    ses remarques pour le rapport. Trois tours sans passer 7,5 : le dire à Voky avec les notes, pas boucler.
 5. Montrer à Voky seulement quand tout est à 8 ou plus chez les deux juges, avec le tableau des notes (bloc, note UI, note UX, la
    ligne de chaque grille appliquée).
@@ -82,10 +84,13 @@ Le même brief pour les deux juges ; seuls `<UI ou UX>` et la grille changent.
 >    premier regard), **léger** (au zoom ou à la mesure). Chaque défaut dit où et de combien (px, rapport, libellé exact).
 > 2. Compte-les, puis prends la plus haute ligne de l'échelle dont toutes les conditions tiennent. Pour 8 et plus, cite la qualité
 >    mesurée qui la gagne ; sans elle, la note reste à 7.
+> 3. Compare avant de donner 8 : chaque sorte de texte aux autres styles parmi les 21 (`~/.claude/regles/interface.md`), et le bloc à une autre
+>    présentation. Un meilleur choix, ou une comparaison non écrite, arrête la note à 7. Déjà essayé et écarté, à ne plus proposer : `<liste>`.
 > `sous_5_pourcents` et `tailles_hors_echelle` de la fiche sont des défauts visibles tant qu'il en reste. Ne regarde pas le code.
 > Rends UNIQUEMENT ce JSON : `[{"bloc", "note": <entier 0 à 10>, "ligne": "<conditions de la ligne appliquée>", "comptes":
 > {"graves", "visibles", "legers"}, "qualites": ["<qualité, mesure>"], "a_corriger": ["<gravité> : <défaut précis, où, de
-> combien>"], "lecture": ["<ligne> : cru <rôle>, c'est <rôle>" (juge UI)], "non_vus": ["<état non vu>"]}]`, sans complaisance : 8 veut dire « je le montrerais à un client sans rien dire ».
+> combien>"], "lecture": ["<ligne> : cru <rôle>, c'est <rôle>" (juge UI)], "non_vus": ["<état non vu>"],
+> "styles": [<voir la grille>], "presentation": "<autre façon, la meilleure, raison>"}]`, sans complaisance : 8 veut dire « je le montrerais à un client sans rien dire ».
 
 ## L'examen du juge
 
