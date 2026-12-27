@@ -212,3 +212,10 @@ Pour conduire les corrections :
   une fois dans un fichier, chaque agent reçoit seulement sa fiche et ses blocs.
 - Un bloc commun (en-tête, titre, décor) se note sur un seul écran ; ses défauts se corrigent pour tous.
 - Les tailles se lisent dans la variable CSS du format (une seule source, `montage.css` à kumo), jamais recopiées dans le brief.
+- **La correction demandée par un juge se compare aux demandes de Voky dans `PROMPTS_IA.md` avant de partir** : un juge voulait couper en deux
+  la puce que Voky a voulue sur une ligne (ACME, Recrutez, 2026-12-27).
+- **Trois passages de juges neufs au plus par partie, puis on s'arrête** : un défaut resté visible qui touche un niveau, un mot ou une
+  disposition déjà vus par Voky devient un essai en images à son choix, pas un quatrième passage (même jour : dix parties sur onze finies
+  ainsi ; deux juges neufs s'écartent d'un point sur la même image).
+- **Un juge voit aussi les défauts du décor, hors de sa partie** : un trait d'un pixel « léger » se zoome, il peut être un vrai défaut de la page
+  (même jour : deux moitiés de nuage en miroir, joint visible à 8 largeurs sur 14 ; 4 px de recouvrement au lieu de 1).

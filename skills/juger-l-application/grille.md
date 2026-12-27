@@ -17,8 +17,9 @@ hésite, une ou deux pages) ou **raté** (un visiteur se perd, ou l'écart touch
 | 10 | Le poids des pages | les pages importantes se voient le plus ; aucune ne paraît vide ou surchargée à côté des autres | UI |
 | 11 | La famille | couleurs, images, espaces et textes font reconnaître une seule application | UI |
 | 12 | Les deux formats | bureau et téléphone ont les mêmes pages, le même ordre et les mêmes fonctions | UI et UX |
+| 13 | Le retour | après un geste qui écrit, envoie ou supprime, la page dit que c'est fait et où le voir ; un échec dit quoi faire | UX |
 
-Le juge UI note les critères 8 à 12 et regarde les autres en passant ; le juge UX, 1 à 7 et 12.
+Le juge UI note les critères 8 à 12 et regarde les autres en passant ; le juge UX, 1 à 7, 12 et 13.
 
 ## L'échelle
 

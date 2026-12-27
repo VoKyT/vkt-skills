@@ -22,11 +22,18 @@ chaque fois en one shot […] tant qu'on n'a pas minimum 8, l'organisation de l'
    - `pages/<format>/<nn>-<page>-<écran>.png` : chaque page écran par écran, pour lire ce que la planche rend trop petit ;
    - `liens.json` : pour chaque page, son adresse, son titre, les liens et boutons qui en partent (libellé, cible) ; menu et pied notés une seule fois ;
    - `taches.md` : ce que l'application sert à faire, et les 3 à 7 tâches principales de ses visiteurs, tirées de `SPEC.md`, sans avis sur le design.
+   - **Les données d'essai montrent tous les boutons que la vraie page a** : chaque action de `liens.json` se voit sur l'image de sa page (2026-12-27 : un champ oublié
+     cachait « Modifier », le juge a compté une tâche impossible).
+   - Les pages qui suivent un geste (enregistré, envoyé, supprimé, refusé) y sont, une par sorte de geste : le critère 13 se juge sur elles.
+   - `decisions.md` dit aussi le dessin voulu par Voky (un objet par fenêtre, ordre des panneaux, longueur des aides), pas seulement l'organisation : sinon le juge UI
+     le compte comme un écart (critères 8 à 10).
    *Fini quand : chaque page de `liens.json` est sur la planche des deux formats, sans écran de chargement.*
 2. **Deux juges neufs ensemble**, UI et UX, à l'aveugle : rôles `sonnet`, effort `medium` et `#juge-application-ux`, brief ci-dessous,
    grille [grille.md](grille.md). La note de l'application est la plus basse des deux.
 3. **8 ou plus chez les deux** : l'organisation est gardée ; les pages passent à `noter-les-blocs`.
-4. **Sous 8** : trois organisations différentes au plus, en plans gris (carte des pages, menu, chemin de chaque tâche en nombre de gestes), tirées des causes nommées par
+   **Sous 8, trier d'abord les causes à l'image** : ce qui vient du dossier (donnée d'essai, décision oubliée) ou d'un mot se corrige et deux juges neufs renotent ; seul ce
+   qui touche l'organisation (pages, menu, chemins) passe à l'étape 4.
+4. **Sous 8 pour l'organisation** : trois organisations différentes au plus, en plans gris (carte des pages, menu, chemin de chaque tâche en nombre de gestes), tirées des causes nommées par
    les juges. Deux juges neufs notent chacune et l'actuelle, mêlées sans dire laquelle est en place. La mieux notée se montre à Voky, l'actuelle à côté.
    **Rien ne se déplace dans l'application avant son code** : une note sous 8 ouvre un essai, jamais un changement.
 5. **Après son code** : construire, refaire le dossier, deux juges neufs. Trois tours au plus, puis montrer les notes telles quelles.
