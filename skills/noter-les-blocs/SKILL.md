@@ -5,6 +5,8 @@ description: Faire noter sur 10, par deux juges neufs par écran (UI, ce qui se 
 
 # Noter les blocs
 
+Une application ou un site entier à réorganiser se juge d'abord par `juger-l-application` ; ici, un écran à la fois.
+
 Voky (2026-12-12) : « c'est toujours moi qui te répète des trucs. Donc il faut un vérificateur autonome […] et c'est une fois
 qu'on dépasse 75 sur 100 que là, tu me demandes mon avis ». Puis (2026-12-19) : « les agents ont tendance à écrire 70 sur 100
 […] on va rester sur 10 […] le but, c'est toujours de dépasser 7,5 sur 10 pour chaque juge […] un UI et un UX suffisent ».
@@ -54,6 +56,11 @@ Les contrôles mesurés (verifier, marges) disent ce qui est faux ; les juges di
    (refus, attente), aux deux formats, avant de dire fini (Voky, 2026-12-26 : « faut relancer tous les juges ui et ux stp vu qu'on a changé toutes les
    tailles de polices non ? » ; seuls les deux écrans principaux avaient été notés, et une case sortait de 59 px de la fenêtre « Temps pour aller à la salle »).
    Toutes les captures données aux juges viennent de la même version : de vieilles captures mêlées ont donné de faux défauts le même jour.
+   **Le juge reçoit aussi la page écran par écran**, comme un visiteur qui défile (Voky, 2026-12-27, « 122a ») : `ecran-<format>-<n>.png`, une capture par
+   hauteur de fenêtre (1920 × 1080 et 393 × 852), prise en défilant, en-tête fixe compris. Il note les blocs, puis `écran par écran` : un titre séparé de ses
+   cartes, un écran presque vide, un bouton trop loin de ce qu'il conclut. Un morceau découpé seul ne montre rien de cela.
+   **Une note sous 8 n'autorise pas à réorganiser la page** : elle autorise la correction d'un défaut (air, centrage, coupe) ; une disposition déjà vue par
+   Voky s'essaie en image et attend son code (étape 4).
    **Le même juge d'un tour à l'autre** (rappelé par `SendMessage` avec la nouvelle fiche, ce qui a été corrigé et les décisions
    ajoutées) : des juges neufs à chaque tour se contredisaient (cadre ôté, remis, ôté) et plafonnaient vers 70 sur 100 ; gardés,
    ils ont passé 75 sur 100 partout en trois tours (Voky, 2026-12-12 : « un juge unique pour un seul écran à la fois »).
@@ -89,7 +96,7 @@ designs de la version desktop » (et l'inverse ; kumo : le téléphone, jugé d'
 Le même brief pour les deux juges ; seuls `<UI ou UX>` et la grille changent.
 
 > Tu es un designer <UI ou UX> exigeant, sans lien avec celui qui a fait l'écran. Lis ta grille (`<grille-ui.md ou
-> grille-ux.md>`) en entier, puis `<fiche.json>`, la capture entière (`capture`) et chaque image de bloc (`image`), zoomées (juge
+> grille-ux.md>`) en entier, puis `<fiche.json>`, la page écran par écran (`ecran-*.png`, dans l'ordre) et chaque image de bloc (`image`), zoomées (juge
 > UX : aussi les captures d'états jointes). Note chaque bloc de la liste `<blocs à noter>` sur 10 (juge UX : plus le bloc
 > `écran entier`). Pour chaque bloc :
 > 1. Relève chaque défaut de ta grille et classe-le : **grave** (on ne peut plus lire ou plus agir), **visible** (Voky le voit au
