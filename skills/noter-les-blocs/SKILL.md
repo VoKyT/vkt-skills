@@ -50,18 +50,30 @@ Les contrôles mesurés (verifier, marges) disent ce qui est faux ; les juges di
    **Seuls les blocs changés se notent** (Voky, 2026-12-13 : « on va juste changer le décor, donc t'as pas forcément besoin de revoir
    tous les éléments […] tu actives juste les juges dans les endroits qui ont été changés ») : la liste `<blocs à noter>` ne porte
    que les blocs dont le rendu a bougé depuis leur dernière note ; un écran dont aucun bloc n'a bougé n'a pas de juge.
+   **Un changement global (tailles, police, couleurs communes) fait bouger tous les blocs : tout se renote**, chaque écran, fenêtre, aide et état
+   (refus, attente), aux deux formats, avant de dire fini (Voky, 2026-12-26 : « faut relancer tous les juges ui et ux stp vu qu'on a changé toutes les
+   tailles de polices non ? » ; seuls les deux écrans principaux avaient été notés, et une case sortait de 59 px de la fenêtre « Temps pour aller à la salle »).
+   Toutes les captures données aux juges viennent de la même version : de vieilles captures mêlées ont donné de faux défauts le même jour.
    **Le même juge d'un tour à l'autre** (rappelé par `SendMessage` avec la nouvelle fiche, ce qui a été corrigé et les décisions
    ajoutées) : des juges neufs à chaque tour se contredisaient (cadre ôté, remis, ôté) et plafonnaient vers 70 sur 100 ; gardés,
    ils ont passé 75 sur 100 partout en trois tours (Voky, 2026-12-12 : « un juge unique pour un seul écran à la fois »).
+   **Le 8 se confirme par un juge neuf, à l'aveugle** (Voky, 2026-12-27 : « Il a juste corrigé la première remarque du premier agent. Mais le 8 sur 10,
+   on ne sait pas s'il est réellement atteint par un autre juge ») : le juge qui a demandé la correction la reconnaît et la note trop bien. Quand tous les
+   blocs d'un écran sont à 8, un juge UI et un juge UX neufs renotent les blocs corrigés. Ils reçoivent la grille, les captures et les décisions de Voky,
+   jamais les notes d'avant, ni ce qui a été corrigé, ni qui l'a demandé. La note du juge neuf compte ; sous 8, le bloc repart en correction (étape 4).
    **Fin de boucle : chaque juge nommé se ferme** (`TaskStop` par son nom), dans le passage qui rend le travail, et le rapport le
    dit ; des juges lancés par un sous-agent appartiennent à la session principale : `TaskStop` les refuse au sous-agent, qui les
    nomme dans son rendu, et le maître les ferme aussitôt (mesuré le 2026-12-18 : huit juges `juge-lj-*`) ; un juge gardé pour un tour suivant est nommé dans le rapport (Voky, 2026-12-18 : « Pourquoi il y a 10 tâches en cours ? » :
    dix juges `jugebase-*` ouverts depuis 13 h).
 4. **Un meilleur style ou une autre présentation proposés par un juge s'essaient en image avant / après** (`classer-les-textes`, étape 3), bureau et téléphone : meilleur à l'œil,
    il s'applique (une disposition ou un niveau que Voky a déjà vus lui sont montrés d'abord) ; sinon il entre dans la liste « déjà écarté » du brief, pour ne pas tourner en rond.
+   **Un essai se note avant d'être montré, à l'aveugle** : la version en place et chaque essai s'appellent « version 1, 2… » dans un ordre tiré au sort, et
+   deux juges neufs (UI, UX) notent chaque version. L'essai le mieux noté se montre avec ses deux notes ; sous 8, on essaie d'abord ce que les juges
+   proposent de mieux. Un essai qui note moins bien que l'écran en place ne se montre pas (2026-12-27 : onze essais montrés sans note, Voky : « La
+   notation neutre d'un autre agent il dit que c'est à 8 ? » ; les premiers renotés valaient 6 et 7).
    Tout bloc sous 8 chez l'un des deux juges se corrige à la cause qu'il nomme, puis on reprend en 1. Un bloc à 8 ou plus garde
    ses remarques pour le rapport. Trois tours sans passer 7,5 : le dire à Voky avec les notes, pas boucler.
-5. Montrer à Voky seulement quand tout est à 8 ou plus chez les deux juges, avec le tableau des notes (bloc, note UI, note UX, la
+5. Montrer à Voky seulement quand tout est à 8 ou plus chez les deux juges neufs, avec le tableau des notes (bloc, note UI, note UX, la
    ligne de chaque grille appliquée).
 
 ## Le second format reprend le premier
@@ -129,8 +141,8 @@ cherche lui-même avant d'appeler les juges, et le brief qui construit un écran
 - **La même graisse pour le même genre de texte, d'un écran à l'autre** (2026-12-26, dix juges, deux applications, 198 blocs sous 8 sur 551 au premier
   tour, presque tous pour ça) : bouton éteint, échec, liste vide, échéance, consigne, délai, étiquette. Le regard qui l'aurait vu : `grep` de chaque genre
   dans tous les écrans, avant les juges ; plusieurs agents par dossiers reçoivent cette table tranchée dans leur brief, pas après.
-- **Deux tours suffisent** : premier tour, correction par l'auteur, second tour par les mêmes juges, dernière retouche regardée par le
-  maître, sans troisième tour. Le brief de correction liste les refus déjà tranchés, sinon les juges les redemandent.
+- **Deux tours, puis le juge neuf** : premier tour, correction par l'auteur, second tour par les mêmes juges, puis la note à l'aveugle de deux juges
+  neufs (étape 3). Le brief de correction liste les refus déjà tranchés, sinon les juges les redemandent.
 - **Un libellé changé casse les parcours réels** : chercher l'ancien texte dans `integration_test/`, `test/journeys/` et les autres
   dossiers de parcours dans le même passage (4 parcours sur 9 rouges pour ça seul), et comparer les textes en ramenant toute espace à
   une espace simple.
