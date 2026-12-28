@@ -42,7 +42,7 @@ décision : ADR 0022 ; vocabulaire : `CONTEXT.md` § Bilan des sessions.
    referait le bilan. Il ferme la période au moment du résumé : ce que Voky a écrit pendant le bilan est pour le suivant.
 6. **Prévenir** : `PushNotification`, phrase fixe « des questions attendent ta réponse » (§ Notifications de `CLAUDE.md`) ; le nombre de propositions se dit dans la réponse. Rien de solide : une ligne le dit au rapport, pas de QCM.
 7. **QCM** (§ Mes questions de `CLAUDE.md`) : une question par proposition, dans le tchat. Options : appliquer, refuser (avec sa raison), laisser en attente, « autre ».
-   Chaque question porte le lien direct de son onglet, dans l'onglet « Brouillon des explications » (`reference/artefact-brouillon.md`) : ce qui rate avec son compte,
+   Chaque question porte le lien direct de son onglet, dans le brouillon « réglages Claude » (`reference/artefact-brouillon.md`) : ce qui rate avec son compte,
    la preuve, le changement montré en entier (le texte exact avant et après), jamais un résumé. La recommandée vient en premier, avec son pourquoi.
    **Jamais d'office, aucun réveil de 15 min** (règle plus haut).
 8. **Appliquer**, seulement les codes de Voky : sur une branche de `~/.claude` (`feat/…` ou `fix/…`, jamais `main`), avec ses tests (un hook ou un programme : son test d'abord, rouge puis vert ;

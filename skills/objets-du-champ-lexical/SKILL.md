@@ -53,7 +53,7 @@ bien, tu mets ces 10 mêmes objets dans toutes les autres pages […] t'es pas o
 6. **Je relis** le tableau : doublons et paires les plus proches nommées, visage au seul soleil ou lune (leur clé : `soleil`, `lune`), porte-titre unique ; puis j'écris
    `maquette/objets/<app>.json` et je lance `scripts/objets.py verifier maquette/objets/<app>.json maquette/blocs/<app>.json` jusqu'au
    code 0 (une erreur par ligne sinon).
-7. **Voky valide en QCM, expliqué dans un onglet du « Brouillon des explications » où chaque option est dessinée** (`reference/artefact-brouillon.md`) :
+7. **Voky valide en QCM, expliqué dans un onglet du brouillon du projet où chaque option est dessinée** (`reference/artefact-brouillon.md`) :
    chaque objet avec son mot, son rang, sa forme, ce qu'il habille ; le bloc principal en vrai objet du sujet, vu de face (« 49a » :
    le mois est un vrai calendrier en papier).
 8. **Les objets validés restent dans `maquette/objets/<app>.json`**, seule source des prompts des grilles et des dessins ; rien ne se
