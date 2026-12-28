@@ -150,7 +150,7 @@ n'écrit que là). Les premières vagues viennent de ce qui est écrit (la spec 
 8. Les idées gardées et refusées (avec la raison) vont dans `<état>/idees-boucle.md`. Au rapport, avant `suivi`, recopie-les dans `taches_ia/<jour>` de la
    copie de réunion sous le titre « idées de la boucle » ; `suivi` committe le fichier. **Jamais dans `PROMPTS_IA.md`**, qui ne reçoit que les mots de Voky.
    Pas avant : une copie de réunion modifiée gêne `reunir`.
-9. Notification au jalon « vague <n> réunie » : ce qui est entré, l'adresse de l'aperçu, ce qui reste.
+9. Jalon « vague <n> réunie » : notification à phrase fixe (§ Notifications de `CLAUDE.md`), et dans la réponse ce qui est entré, l'adresse de l'aperçu, ce qui reste.
 
 Un message de Voky en route devient une demande, transcrite, en tête de liste (`ajouter <dépôt> <fiche> --tete`), avant toute idée de la boucle.
 

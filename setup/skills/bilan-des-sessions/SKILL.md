@@ -40,7 +40,7 @@ décision : ADR 0022 ; vocabulaire : `CONTEXT.md` § Bilan des sessions.
    Une proposition dont le fichier à changer n'existe pas, ou qui refait une proposition refusée, tombe aussi. Les « baissé / pareil / monté » de l'en-tête se vérifient de même.
 5. **Fait**, dès que le rapport est contrôlé : `python3 ~/.claude/bin/bilan.py fait`. Sans attendre les codes de Voky : la réservation tombe après 24 h, et une autre session
    referait le bilan. Il ferme la période au moment du résumé : ce que Voky a écrit pendant le bilan est pour le suivant.
-6. **Prévenir** : notification « bilan prêt : N propositions » (`PushNotification`, § Notifications de `CLAUDE.md`). Rien de solide : une ligne le dit au rapport, pas de QCM.
+6. **Prévenir** : `PushNotification`, phrase fixe « des questions attendent ta réponse » (§ Notifications de `CLAUDE.md`) ; le nombre de propositions se dit dans la réponse. Rien de solide : une ligne le dit au rapport, pas de QCM.
 7. **QCM** (§ Mes questions de `CLAUDE.md`) : une question par proposition, dans le tchat. Options : appliquer, refuser (avec sa raison), laisser en attente, « autre ».
    Chaque question porte le lien direct de son onglet, dans l'onglet « Brouillon des explications » (`reference/artefact-brouillon.md`) : ce qui rate avec son compte,
    la preuve, le changement montré en entier (le texte exact avant et après), jamais un résumé. La recommandée vient en premier, avec son pourquoi.
