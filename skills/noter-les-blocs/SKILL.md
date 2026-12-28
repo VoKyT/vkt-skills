@@ -204,6 +204,33 @@ Pour conduire les corrections :
 - **Chaque recadrage d'image demandé par un juge se regarde sur l'image entière** : trois corrections avaient montré le haut et coupé le visage en bas.
 - **Un correcteur joue le contrôle de disposition de l'écran 1 avant de rendre**, et garde le même agent pour la dernière retouche : il connaît ses fichiers.
 
+## Cinquante-cinq correcteurs réunis par patches (106 juges, MyApp, 2026-12-27)
+
+- **Entre la réunion des corrections et les juges, le maître regarde une planche de TOUS les écrans, aux deux formats** (six écrans de bureau, dix de téléphone par
+  image). Essais verts, trois défauts neufs s'y voyaient : un mot allongé (« Actions ») posé sur le message, une carte coupée sur ses deux bords, un
+  dessin décollé de son titre dès qu'il passe sur deux lignes.
+- **Les pièces communes (barre, fenêtre, message passager) d'abord, dans leur propre lot** : une page corrigée avant elles se recorrige.
+- **Le correcteur ne touche pas aux fichiers de langues** : il rend ses mots en JSON (clé, langue, texte), un script les réunit, refuse deux valeurs pour une
+  clé, une variable perdue, un tiret cadratin. 26 langues et 55 agents sans un conflit de fusion.
+- **Le patch se prend dans l'arbre de l'agent (`git diff`), pas dans son rendu** : onze patches annoncés écrits n'existaient pas.
+- **Un dossier par agent (`mktemp -d`), correcteurs compris** : cinq ont lancé le script d'un autre, l'un l'a appliqué dans le mauvais arbre.
+- **Un mot plus long se vérifie dans sa boîte** : le brief demande, pour chaque libellé allongé, sa largeur et la place qu'il a.
+
+## Une application, son outil et son site jusqu'au bout (FourthApp, 2026-12-27)
+
+Trois passages de juges neufs par écran ; ce que le troisième trouvait encore :
+
+- **Un même geste, un même mot, partout** : le mot tranché s'écrit dans une table donnée à chaque correcteur, puis un `grep` de l'ancien mot, essais, outils de
+  capture et parcours compris (« Voir le motif » / « Lire la réponse », « adresse » / « enseigne »).
+- **La raison d'un bouton éteint est juste sous lui, par une forme commune** : posée page par page, une page sur cinq n'en avait aucune.
+- **Un bouton dit ce que la page d'après permet**, et un nombre dans un bouton dit de quoi (« 28 en attente », pas « 28 »).
+- **Près d'une suppression ou d'un envoi, une phrase dit la suite** ; une consigne à lire avant d'agir est en 600, pas en 300.
+- **Une barre collée au bas du téléphone cache ce qu'il faut lire pour décider** : elle défile avec la page.
+- **Une ligne à flèche sans dessin garde à gauche le même vide que la flèche à droite**, sinon son texte n'est pas au milieu.
+- **Une confirmation ajoutée change l'état à photographier** : la série de captures se revoit dans le même passage.
+- **Les captures partent après la fin de la reconstruction** : effacer l'ancienne sortie d'abord, sinon les premières images montrent l'ancien écran et font
+  baisser des notes à tort (deux rubriques).
+
 ## Pièges
 
 - Le juge note l'image, pas l'intention : chaque décision de Voky (contrôles compacts, échelle des tailles, lueurs du style

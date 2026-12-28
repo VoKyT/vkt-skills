@@ -63,6 +63,8 @@ entre deux objets, dans le rendu.*
 6. **Semer** : `semer.py --capture <capture.png> --formes <a> <b> <c> --une-fois --graine 1 > poses.json`. Le ciel libre est le ciel
    de `mesurer-ciel.py` sur la capture, érodé : aucune forme à moins de l'écart (`--ecart`, 5 % de la largeur, ci-dessus) d'un bloc,
    d'un élément, de la bande ni d'une autre forme. Chacune est posée une fois, à une taille de 0,6 à 1,2 fois la sienne.
+   La mise à l'échelle change aussi l'épaisseur du trait : s'il doit garder celle de la page, refaire la forme depuis son original à la taille posée.
+   Une forme à petites pointes a une taille minimale (l'étincelle 3 de kumo : 30 px, sinon ses pointes disparaissent).
    *Fini : `poses.json`, trois poses.*
 7. **Poser** dans la couche 1 (`composer-le-fond`) : chaque pose en `left: x; top: y; width: largeur` (hauteur à l'échelle),
    `transform: scaleX(-1)` si `miroir`. Capturer, puis `mesurer-ciel.py` : hors de 20 à 30 %, nouveau semis (autre graine, ou tailles

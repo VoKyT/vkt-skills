@@ -66,13 +66,16 @@ ln -s $D/app/node_modules $W/app/node_modules     # les captures Playwright en o
 - Ce qu'il laisse dans un dossier ignoré (propositions, planches de la paillasse) se lit dans son worktree et se copie avant
   son retrait.
 - Le rendu de l'agent est un patch : `git -C $W add -N . && git -C $W diff HEAD --binary > <patch>`. Sans `HEAD`, un fichier
-  supprimé manque au patch : `add -N .` met sa suppression dans l'index (mesuré le 2026-12-09, `fond.webp` des apps).
+  supprimé manque au patch : `add -N .` met sa suppression dans l'index (mesuré le 2026-12-09, `fond.webp` des apps). Lire `status` avant : un lien
+  `node_modules` échappe au motif `node_modules/` et `add -N .` le met dans le patch (mesuré le 2026-12-28) ; alors `add -N` sur les seuls fichiers neufs,
+  et sur les fichiers supprimés.
 - Un outil partagé corrigé pendant que les agents tournent : commit du maître, puis `git diff <avant> <après> -- <outils> | git -C $W apply`
   dans chaque worktree, `cmp` de chaque fichier, message à l'agent (recomposer ; ces fichiers hors de son patch). Six worktrees
   portés trois fois le 2026-12-06 sans un conflit.
 - Les artboards sont générés : le patch d'un agent s'applique sans eux (`git apply --exclude='refonte/canevas-directions/*'`), puis le
   maître recompose et compare au rendu de l'agent (0 ligne d'écart hors `file://`) ; appliqués tels quels, ils entrent en conflit dès
   que le maître a recomposé.
+- Le port d'un serveur d'essai peut être pris par une autre session : en choisir un libre et vérifier que la réponse vient bien de son propre serveur.
 - Pourquoi pas tous dans un arbre, chemins disjoints : les contrôles qui lisent tout le projet (rendu de tous les artboards,
   `canevas.py`, suites de tests) tombent sur les fichiers à moitié écrits des autres agents, et l'index est le même pour tous.
 - Retrait, après intégration : `git -C $W status --ignored`, puis `git worktree remove --force $W`.

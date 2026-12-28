@@ -96,13 +96,22 @@ playwright-cli $S close                         # toujours, même après un KO
 - `route "<motif>" --body=… --status=…` simule une réponse ; `network-state-set offline` coupe le réseau. `playwright-cli --help <commande>`.
 - `find` ne trouve rien : l'élément n'a pas ce texte à l'écran (un menu replié n'a que son icône). `snapshot` donne son vrai nom ; en dernier
   recours, un clic aux coordonnées : `mousemove <x> <y>`, `mousedown`, `mouseup`.
+- **Un libellé peut être présent deux fois** (hero et menu) : vérifier quel élément est visé avant de cliquer, le premier n'est pas toujours le bon.
 - **Texte coupé ou qui sort de son cadre** : `scrollWidth > clientWidth` ne donne que des suspects (une lueur, un bord arrondi suffisent) ; chaque
-  suspect se capture seul (`screenshot "<sélecteur CSS>"`) et le `KO` se décide sur l'image (2026-12-20 : 4 pages signalées, 1 vraie). Un libellé
+  suspect se capture seul (`screenshot "<sélecteur CSS>"`) et le `KO` se décide sur l'image (2026-12-20 : 4 pages signalées, 1 vraie). De même un détecteur
+  de chevauchements signale à tort des vignettes défilées hors de leur bande. Un libellé
   écrit en CSS (`::before`) échappe à toute mesure : regarder les tableaux et les cartes au téléphone.
 - Changer de page : `goto <url>`. Une boucle de plus de 15 pages se lance en arrière-plan (Bash coupe à 2 min) ; scripts d'appoint à côté des captures.
 - Capture de l'écran visible d'abord ; `--full-page` seulement pour juger la page entière (lourde à lire).
 - Chaque capture se regarde (outil Read) avant d'écrire `OK` ; durée du clic à l'état attendu notée quand la demande en parle.
 - **Même parcours joué deux fois : il devient un script** du projet, rejoué sans agent.
+- **Flutter web dessine dans un canvas** : `find` ne voit rien tant que l'accessibilité n'est pas ouverte, une fois par chargement :
+  `--raw eval '() => document.querySelector("flt-semantics-placeholder")?.click()'`.
+- **Un contrôle de libellés par script compte ce qu'il a lu** : un motif trop étroit ne lisait presque rien et sortait vert (FourthApp, 2026-12-27).
+- **Un clic d'essai ne s'avale jamais** (`.click().catch(() => undefined)`) : il cachait une croix qui perdait son clic (MyApp, 2026-12-27).
+- **Un essai resté à « Chargement… » pendant que le PC est surchargé n'est pas un défaut** : le rejouer sur le site construit, 4 navigateurs au plus,
+  avant de toucher au code ; de même pour un premier essai raté sur un serveur de développement froid ou encore en
+  chargement : le chauffer d'abord ; les essais qui importent un fichier source (`/src/…`) demandent le serveur de développement.
 - Pièges : `reference/playwright.md`.
 
 ## Comment tester dans Chrome
@@ -131,6 +140,9 @@ playwright-cli $S close                         # toujours, même après un KO
   compte passe par `javascript_tool` (`[data-identifier="<compte>"]`, `.click()`), puis la page du site se relit.
 - **Un bouton qui écrit chez un tiers ou qui coûte** (envoyer, accepter, supprimer, déconnecter un agenda, appel payant) se teste
   **jusqu'au bouton**, visible et actif, sans le presser : il attend l'ordre de Voky.
+- **Essai en lecture seule sur de vraies données** (Chrome) : dès le chargement, bloquer dans l'onglet les requêtes d'écriture (`fetch` et `XHR`), les
+  noter dans `window.__bloques`, vérifier le blocage par une requête d'essai vers une adresse inexistante et relever la liste avant de fermer. Un rechargement
+  retire le blocage ; un formulaire natif et `sendBeacon` y échappent.
 - Aucune boîte de dialogue JavaScript (`alert`, `confirm`) déclenchée : elle fige l'extension.
 
 ## Rendu au maître

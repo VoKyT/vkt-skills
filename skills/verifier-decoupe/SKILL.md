@@ -22,6 +22,8 @@ boucle jusqu'à ce que le découpage soit parfait ». Rien ne se montre avant le
 
 | Défaut | Correction |
 |---|---|
+| élément collé à un bandeau ou à des nuages voisins (BiRefNet lancé sur la page entière) | détourer sur une bande recadrée de la référence |
+| détourage au calcul raté : dessin hors d'un verre uni, ou qui touche un voisin (pointe de bulle contre une tête) | passer à un redessin seul (`isoler-par-redessin`), sans répéter le détourage |
 | oubli : morceau du décor qu'aucune zone ne couvre | une zone de plus (relancer `inventaire.py`) |
 | signe oublié : petit morceau qui flotte près d'un calque | il rejoint son calque (traits, étincelles, gouttes) : zone trop petite ou morceau sorti d'elle |
 | miette : morceau détaché emporté par un calque | bout de ciel, ombre de nuage fondue, morceau loin : `decouper.py` le retire ; sinon resserrer la zone ou la boîte voisine |

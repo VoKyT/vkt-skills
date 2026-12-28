@@ -52,7 +52,7 @@ meilleures écritures parmi les 21 choix […] Est-ce qu'une présentation diff�
   taille de `tailles_hors_echelle` (hors du tableau de `CLAUDE.md` § Design), texte non centré dans son cadre (sauf les entrées
   d'un menu, collées à gauche), titre de partie collé à son contenu (air dessous sous le quart de sa hauteur) ou trop loin (plus
   que sa hauteur), libellé plus près du bloc d'avant que de celui qu'il annonce (mesurer les deux airs : celui du côté du bloc d'avant vaut
-  au moins 1,5 fois l'autre ; dire à quel bloc il se rattache), petit libellé
+  au moins 1,5 fois l'autre ; dire à quel bloc il se rattache ; l'air vers un bouton se mesure jusqu'à son bord, pas jusqu'à son icône), petit libellé
   aussi grand qu'un grand, grand libellé posé parmi des petits, zone nue alors que la page porte du décor ailleurs, contraste
   entre 3:1 et 4,5:1, choix du premier format non repris par le second (bureau ou téléphone).
 - **Léger** (au zoom ou à la mesure) : éléments semblables espacés à plus de 2 px d'écart l'un de l'autre, alignement décalé de

@@ -21,7 +21,8 @@ Le 2026-12-06, neuf autres (« la vérification est censée le faire ») : les c
 2. Regarder de sa main `<sortie>/<page>/defauts.png` (chaque défaut encadré), `images.png` (chaque image sur orange, bords opaques
    du fichier en rouge : un bord rouge sur un personnage est une coupe), `titres.png` (chaque titre, 80 px autour) et `gifs.png`
    (images 1, 3, 5, 7 et l'original de chaque GIF, sur orange). Jamais déléguer ce regard ; ce qu'on y voit sans contrôle se corrige aussi.
-   Plusieurs pages à la fois : deux rendus Chromium au plus sur la machine (au-delà, « page.screenshot: Timeout » ; limite des artboards lourds, les testeurs
+   Plusieurs pages à la fois : deux rendus Chromium au plus sur la machine (au-delà, « page.screenshot: Timeout » ; un TimeoutError sous forte charge,
+   « fonts loaded » compris, se relance à charge basse avant de chercher un défaut ; limite des artboards lourds, les testeurs
    de pages légères vont jusqu'à 8, `tester-comme-qa`, et attendent la fin de ces rendus) ; les pages d'une
    même vue (FR et EN) dans un seul appel, sinon une permission de coupe servie par une seule langue se dit « sans objet ».
 3. Corriger chaque défaut à sa cause (table), régénérer l'artboard (`compose-*.py`), relancer.
@@ -60,6 +61,11 @@ Une partie remontée hors de son habit (maquette filaire, nouvelle disposition) 
 en plaque, pastilles et leurs couleurs, couleur de la série, flèches, puces, décor. Liste et seuils : [theme-de-la-page.md](theme-de-la-page.md)
 (Voky, 2026-12-11 : « Tu aurais normalement dû avoir un système de vérificateur concernant le thème »). L'outil ne la joue pas encore :
 un agent neuf la rejoue, avant de montrer.
+
+## Captures et témoins
+
+- Une capture pleine page sans défilement peut manquer les images `loading="lazy"` et les apparitions au défilement : forcer `loading=eager` ou défiler avant.
+- Le test rouge d'un contrôle vise un témoin figé et daté, jamais un artboard vivant : une fois l'artboard corrigé, le test resterait rouge pour toujours.
 
 ## Écarts connus de l'outil
 

@@ -106,6 +106,13 @@ def test_effort_bas_refuse(tmp_path):
     assert p.returncode == 2 and appels == 0 and 'effort bas' in p.stderr, p.stderr
 
 
+def test_option_inconnue_refusee(tmp_path):
+    """« --effort=max » partait en image de référence : effort resté medium, appel raté sur une référence vide."""
+    p, appels, sortie = _lance(tmp_path, 'ok', '--effort=max')
+    assert p.returncode == 2 and appels == 0 and 'option inconnue : --effort=max' in p.stderr, p.stderr
+    assert not sortie.parent.exists()
+
+
 def _essai_rate(d, qualite):
     import hashlib, json
     e = d / f'essai-{qualite}'; e.mkdir()

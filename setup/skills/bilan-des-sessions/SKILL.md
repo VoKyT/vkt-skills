@@ -46,6 +46,7 @@ décision : ADR 0022 ; vocabulaire : `CONTEXT.md` § Bilan des sessions.
    la preuve, le changement montré en entier (le texte exact avant et après), jamais un résumé. La recommandée vient en premier, avec son pourquoi.
    **Jamais d'office, aucun réveil de 15 min** (règle plus haut).
 8. **Appliquer**, seulement les codes de Voky : sur une branche de `~/.claude` (`feat/…` ou `fix/…`, jamais `main`), avec ses tests (un hook ou un programme : son test d'abord, rouge puis vert ;
+   un hook qui refuse des commandes se rejoue en plus, en lecture seule, sur les commandes des anciennes transcriptions, pour compter ses faux positifs ;
    un skill ou une règle : les tests et vérificateurs de ce qui est touché, jamais la suite entière). La fusion et l'envoi attendent son code, au QCM de fusion. Une règle ajoutée dans `CLAUDE.md`
    en fait retirer une autre quand c'est possible : il ne grossit pas à chaque bilan.
 9. **Statut** : `python3 ~/.claude/bin/bilan.py statut <rapport> <n> "appliquée"`, `"refusée : <sa raison>"` ou `"en attente"`. Une proposition refusée ne revient pas ;
