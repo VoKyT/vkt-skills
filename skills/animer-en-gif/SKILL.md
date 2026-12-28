@@ -70,6 +70,7 @@ dernière) : rien ne se génère depuis un GIF (`maquette-par-reference`, « Tro
    poteau, bâtiment), mesurer le glissement et l'échelle de chaque image contre l'image 1 (**≤ 2 px, ≤ 2 %**), et regarder les quatre
    bords de chaque image (aucun fond découvert, aucune bande dupliquée). Un écart se recale par l'élément fixe (translation, échelle) ;
    la consigne de cadre seule ne le retient pas. Pas encore dans `mouvement.py` : à la main d'ici là.
+   Ce que la planche générée a coupé au bord d'une case n'existe pas : aucun recalage ni recadrage ne le répare, il faut un nouveau tirage (2026-12-21).
    **La norme des GIF (Voky, 2026-12-11, remplace « 24 images de 250 ms » du 2026-12-10)** : **8 images de 400 ms**, boucle de
    3,2 s (« désormais, on va travailler en 8 frames », « une frame dure 400 millisecondes »), par l'API payante de Nano Banana 3 seule
    (`animer-gif.py` par OpenAI est refusé ; il garde `--reposer`, la pose gratuite). Dans l'ordre :

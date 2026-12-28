@@ -15,7 +15,7 @@ Installed, the plugin adds the descriptions of its 25 skills to every session (`
 
 <img src="assets/map.png" alt="The 33 skills in three families: pages from a reference image, Remote Control sessions, extensions per project" width="900">
 
-Twenty-five skills make and check pages and ship in the plugin, three of them retired. Eight more run my own machine: my phone sessions and the skills each project loads. They are here to read, not to install.
+Twenty-five skills make and check pages and ship in the plugin, three of them retired. Nine more run my own machine: my phone sessions and the skills each project loads. They are here to read, not to install.
 
 ## From a reference image to a page
 
@@ -96,7 +96,7 @@ Retired, kept as a fallback for pages already made with them:
 
 ## Tied to my machine: to read
 
-These eight live in [`setup/skills/`](setup/skills), outside the plugin. They drive my sessions and my config, so they would do nothing useful on yours, but the ideas travel.
+These nine live in [`setup/skills/`](setup/skills), outside the plugin. They drive my sessions and my config, so they would do nothing useful on yours, but the ideas travel.
 
 <img src="assets/remote-sessions.gif" alt="Named Claude Code sessions on the PC, driven from the phone; a limit hits, the watcher switches account and relaunches them" width="900">
 
@@ -110,6 +110,7 @@ I drive Claude Code from my phone. Each session is a named tmux window on my PC,
 | `caler-fenetres` | Starts each account's 5-hour window at fixed hours, so the resets land when I expect them. |
 | `tournee` | I hand over a list of requests and leave: every question asked once at the start, one agent per task in its own worktree, the work merged and checked by a program, and a stop hook that keeps the session going until the list is done. Its endless mode invents the next batch until I type "stop". |
 | `bilan-des-sessions` | Once a week, a program condenses my conversations without any AI, one agent looks for what keeps going wrong, and I get five fixes at most, each tied to the exact line where it happened. Nothing changes until I say so. Inspired by the `retro` skill of [afterburner](https://github.com/ilyasturki/afterburner). |
+| `trier-les-journaux` | Every two weeks, before the images in old agent logs are removed to free disk space (73.5 GB the first time), agents read what the logs learned and look at every image: missing lessons get written down, up to 100 useful screenshots go into an album per app, and no image is removed until I say so. |
 
 <img src="assets/extensions.png" alt="From all installed skills to one project's selection: what a session loads, and the tokens it saves" width="900">
 
@@ -147,7 +148,7 @@ It needs Node and ffmpeg. `node render.mjs orchestra` renders a single picture.
 
 ## Credits
 
-I also use <!-- tiers -->558 skills from 60 sources<!-- /tiers --> written by other people, [Superpowers](https://github.com/obra/superpowers) and [Matt Pocock's skills](https://github.com/mattpocock/skills) above all. Install them from their authors: [CREDITS.md](CREDITS.md) lists every one, by source, with a link.
+I also use <!-- tiers -->576 skills from 60 sources<!-- /tiers --> written by other people, [Superpowers](https://github.com/obra/superpowers) and [Matt Pocock's skills](https://github.com/mattpocock/skills) above all. Install them from their authors: [CREDITS.md](CREDITS.md) lists every one, by source, with a link.
 
 The idea of this repository, and its layout, come from my friend's [afterburner](https://github.com/ilyasturki/afterburner).
 

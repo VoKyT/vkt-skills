@@ -41,6 +41,7 @@ Les contrôles mesurés (verifier, marges) disent ce qui est faux ; les juges di
 2. La fiche de chaque écran : `noter-blocs.py <dossier vérifié>/<artboard>…` (kumo : `maquette/outils/`). Elle découpe chaque
    bloc (16 px autour), liste ses textes avec leur taille, les tailles hors de l'échelle du format et ses objets sous 5 %
    (`sous_5_pourcents`).
+   La découpe automatique omet des blocs (écran 2, sommaire, onglets, étiquette) : comparer la fiche à la page entière avant de lancer les juges et la compléter (2026-12-25).
 3. Deux juges par écran et par format, soit quatre pour une page : `juge-ui-bureau-<écran>`, `juge-ui-telephone-<écran>`,
    `juge-ux-bureau-<écran>`, `juge-ux-telephone-<écran>` (Voky, 2026-12-19 : « un juge UI mobile, un juge UI desktop, un juge UX
    mobile, un juge UX desktop ») ; chacun reçoit aussi la capture de l'autre format et note la cohérence dans sa grille (même
