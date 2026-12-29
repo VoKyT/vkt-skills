@@ -67,7 +67,8 @@ par rôle, tirées des écrans intérieurs de 22 applications connues (`normes-a
    tailles de polices non ? » ; seuls les deux écrans principaux avaient été notés, et une case sortait de 59 px de la fenêtre « Temps pour aller à la salle »).
    Toutes les captures données aux juges viennent de la même version : de vieilles captures mêlées ont donné de faux défauts le même jour.
    **Le juge reçoit aussi la page écran par écran**, comme un visiteur qui défile (Voky, 2026-12-27, « 122a ») : `ecran-<format>-<n>.png`, une capture par
-   hauteur de fenêtre (1920 × 1080 et 393 × 852), prise en défilant, en-tête fixe compris. Il note les blocs, puis `écran par écran` : un titre séparé de ses
+   hauteur de fenêtre (1920 × 1080 et 393 × 852), prise en défilant, en-tête fixe compris. Le maître compte ces images avant de lancer : une page qui défile
+   donnée par sa seule première image ne se note pas (2026-12-29 : 16 écrans dits « à 8 » dont les juges n'avaient vu que le haut). Il note les blocs, puis `écran par écran` : un titre séparé de ses
    cartes, un écran presque vide, un bouton trop loin de ce qu'il conclut. Un morceau découpé seul ne montre rien de cela.
    **Une note sous 8 n'autorise pas à réorganiser la page** : elle autorise la correction d'un défaut (air, centrage, coupe) ; une disposition déjà vue par
    Voky s'essaie en image et attend son code (étape 4).

@@ -11,6 +11,9 @@ Les repères changent avec ce qu'on vient faire sur l'écran : table « À chaqu
 - « Oui » ou « non » d'après la phrase écrite, jamais « presque » ni d'après le goût ; le goût va dans `idees`, hors note.
 - On compte et on mesure sur l'image avant de répondre ; la preuve porte le compte.
 - Doute : « non », et la preuve dit ce qui manque. Sans objet sur cet écran (la question le dit) : « oui ».
+- **La page se juge entière, écran par écran, comme on la voit en défilant** (Voky, 2026-12-29 : « tu juges en fonction de l'écran que tu vois, mais tu scrolles même pas […] il faut que
+  tu regardes un peu tous les écrans quand tu scrolles ») : une image par hauteur de téléphone (393 × 852), `A-1.png`, puis un défilement, `A-2.png`…, jamais la page entière en un seul long rectangle. « Oui » si **chaque** écran tient la phrase ; un seul y manque : « non », et la
+  preuve nomme l'écran. Sur le premier écran seul : UI 1, UX 1 et UX 3. Un objet coupé entre deux images se juge sur celle où est son milieu. Une image de la suite absente du dossier : le dire dans `non_vus`, sans noter.
 - Défaut grave (texte coupé ou illisible, impasse) : 4 au plus.
 - Plus de choix que la limite (question 5 du juge UX) : 7 au plus, donc écran refusé, même si tout le reste est tenu (Voky, 2026-12-29, « 0 » = 271a).
 - 8 : seuil, deux normes manquent et sont nommées. 9 : une. 10 : aucune.
@@ -38,7 +41,7 @@ Les repères changent avec ce qu'on vient faire sur l'écran : table « À chaqu
 | 2 | Y a-t-il une seule chose principale à faire ? | un seul bouton plein, ou un même bouton répété par carte ; un écran qui sert à parcourir n'en a pas besoin | deux boutons pleins différents |
 | 3 | La fait-on sans défiler ? | le bouton principal, ou les cartes à toucher, est visible en entier ; écran coupé par la capture : oui | bouton sous le pli |
 | 4 | Le nom des boutons dit-il l'effet ? | chaque bouton à texte porte un verbe ou le nom de ce qu'il ouvre | « OK », « Valider » |
-| 5 | Le corps offre-t-il peu de choix ? | 10 choix au plus au téléphone, 20 au bureau (compte de `grille-ux.md`) | douze boutons différents |
+| 5 | Le corps offre-t-il peu de choix ? | 10 choix au plus au téléphone, sur chaque écran vu en défilant, jamais additionnés d'un écran à l'autre (la preuve porte un compte par écran) ; au bureau, 10 à gauche et 10 à droite, chaque côté compté seul (compte de `grille-ux.md`) | douze boutons différents |
 | 6 | L'écran se passe-t-il d'explications ? | 25 mots de mode d'emploi au plus (hors titres, noms, données, boutons et description de l'objet) | trois phrases avant la liste |
 | 7 | Ce qui décide est-il sur la carte ? | l'image, le nom et ce qui fait choisir (prix, état, distance, note, réponse…) se lisent sans rien ouvrir | il faut ouvrir pour savoir l'état |
 | 8 | Peut-on se fier à l'autre ? | une personne, un vendeur ou un paiement montré l'est avec sa note, ses avis ou sa protection ; ni personne ni argent : oui | un prénom et une initiale |
@@ -47,7 +50,7 @@ Les repères changent avec ce qu'on vient faire sur l'écran : table « À chaqu
 
 ## Rendu
 
-`[{"ecran", "role": "ui|ux", "reponses": [{"n", "oui": true|false, "preuve": "<ce qui se voit, compte ou mesure>", "geste": "<si non>"}], "grave": "", "note": <nombre de oui>, "idees": []}]`
+`[{"ecran", "role": "ui|ux", "reponses": [{"n", "oui": true|false, "preuve": "<ce qui se voit, compte ou mesure>", "geste": "<si non>"}], "grave": "", "note": <nombre de oui>, "idees": [], "non_vus": []}]`
 
 Trois juges neufs par rôle ; pour chaque question, la réponse de la majorité ; la note est leur compte, plafonds compris. Une question où les juges se partagent sur plusieurs écrans est mal écrite : on récrit la
 question, pas l'écran.

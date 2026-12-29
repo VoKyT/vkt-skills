@@ -30,19 +30,24 @@ Un état que le juge n'a pas sous les yeux (vide, attente, erreur, aide « i » 
 
 ## Combien de choix par écran ?
 
-Voky, 2026-12-29 : « pour les body mobiles, ce sera 10 choix maximum. Et pour les body sur desktop, ce sera 20 choix maximum ».
+Voky, 2026-12-29 : « pour les body mobiles, ce sera 10 choix maximum », puis, pour le bureau : « on va diviser en deux la partie droite et partie gauche […] 10 interactions à gauche et
+10 interactions maximum à droite […] Quand il y a trop d'informations à gauche, moi, je trouve ça bof ». Remplace 20 sur tout le corps.
 Un écran trop rempli fait peur à qui le découvre. Chiffres de Voky : aucune source n'en donne pour un écran entier.
 
-| Corps de l'écran | Téléphone | Bureau |
-|---|---|---|
-| Choix au plus | **10** | **20** |
+| Corps de l'écran | Téléphone | Bureau, moitié gauche | Bureau, moitié droite |
+|---|---|---|---|
+| Choix au plus | **10** | **10** | **10** |
 
-- **Ce qui se compte** : tout ce qui se touche dans le corps, vu sans faire défiler (bouton, lien, champ, onglet), même éteint.
+- **Où couper, au bureau** : entre les deux panneaux quand l'écran en a deux, sinon au milieu du corps. Un choix compte du côté où est son centre ; posé à cheval sur la coupe, il
+  compte des deux côtés. Un côté peu rempli ne rachète jamais l'autre : 12 à gauche et 4 à droite, écran refusé.
+
+- **Ce qui se compte** : tout ce qui se touche dans le corps (bouton, lien, champ, onglet), même éteint, **compté écran par écran en défilant** : la limite vaut pour chaque
+  hauteur d'écran, pas pour la page entière (Voky, 2026-12-29 : « Quand tu scrolles à l'écran suivant, est-ce qu'on voit aussi 10 interactions possibles ou est-ce qu'on en voit toujours plus »).
 - **Ne se compte pas** : l'en-tête et le pied de page (« des zones qu'on aura déjà mémorisées »).
 - **Compte pour un** : un groupe de choix semblables ou déjà connus (les 7 jours de la semaine, les 30 jours du mois, une liste de livres, une rangée d'onglets, un même
   bouton répété sur chaque ligne) ; un menu fermé, quel que soit son contenu. Ouvert, le menu ou la fenêtre est un écran à part, compté seul.
 - **Ne se groupe pas** : des champs ou des boutons différents rangés dans un même cadre ; un cadre n'est pas un groupe. Dans le doute, compter un par un et le dire.
-- **Au-delà de la limite : défaut visible**, donc 6 au plus au bloc `écran entier`. Le juge écrit la liste comptée et ce qui irait derrière un bouton ou un autre écran, le moins
+- **Au-delà de la limite, d'un seul côté suffit : défaut visible**, donc 6 au plus au bloc `écran entier`. Le juge écrit la liste comptée et ce qui irait derrière un bouton ou un autre écran, le moins
   utilisé d'abord. Cacher un geste courant pour faire le compte est un défaut **visible** aussi.
 
 ## Ensuite : les écritures et la présentation guident-elles ?
@@ -72,5 +77,5 @@ l'hésitation qu'il enlève ; comparaison non écrite, 7 aussi. Mêmes exception
 
 La note entière, le texte de sa ligne (`ligne`), la preuve (les défauts comptés par gravité, chacun avec le libellé ou le signe
 en cause et la question que l'utilisateur se pose, et pour 8 et plus les qualités constatées), les états non vus,
-`choix` (`{"compte", "limite", "liste", "a_ranger"}` pour le corps de l'écran),
+`choix` (`{"compte", "limite", "liste", "a_ranger"}` pour le corps de l'écran ; au bureau, un par côté : `{"gauche": {…}, "droite": {…}}`),
 `styles` (les trois premiers textes vus, les trois utiles, le geste s'ils diffèrent) et `presentation` (l'autre façon comparée, la meilleure des deux, raison).

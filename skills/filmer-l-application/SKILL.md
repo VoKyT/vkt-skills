@@ -13,9 +13,12 @@ aucune saccade, même sur un PC chargé.
 
 ## Les étapes
 
-1. **Le parcours** : une histoire de 20 à 30 s, 4 ou 5 gestes, qui finit par le résultat que le visiteur veut (SixthApp : je veux cette figurine, un
+1. **Le parcours** : une histoire de 20 à 35 s, 4 ou 5 gestes et les défilements, qui finit par le résultat que le visiteur veut (SixthApp : je veux cette figurine, un
    membre l'a, je propose, l'échange est fait, je note). Un objet et une personne suivis du début à la fin. Un délai réel se dit par un carton (« Quelques
    jours plus tard ») : sans lui, le film promet un échange immédiat.
+   **Chaque page plus longue que l'écran défile sous le doigt avant qu'on y touche** (Voky, 2026-12-29 : « tu ouvres les écrans, après tu cliques sur le premier truc qui arrive […] j'aimerais
+   bien aussi que tu scrolles […] un effet d'une application un peu vivante ») : ouvrir, défiler, s'arrêter une demi-seconde, puis toucher un objet que le défilement a amené. Une page au moins
+   remonte. Le doigt glisse et s'arrête avant de lâcher : l'élan dépend de l'heure réelle et désaccorde les images.
 2. **Les données** : inventées, tenues par le mode démonstration ou simulé du projet. Rien de réel (nom, adresse, agenda), aucun « Essai » dans un nom,
    une heure ronde de journée (l'heure du PC donnait « réponse avant 2 h 54 »), aucun visuel de marque.
 3. **La prise de vue** :
@@ -32,7 +35,7 @@ aucune saccade, même sur un PC chargé.
    Les boutons des stores restent visibles à côté du film.
 7. **Vérifier dans le navigateur**, bureau, téléphone et Safari : la vidéo avance (`currentTime`), rien ne déborde, mouvement réduit à l'arrêt.
 
-*Fini : la planche est regardée sans défaut, le film joue sur l'aperçu aux deux formats, et le document du projet dit la commande qui le refait.*
+*Fini : la planche est regardée sans défaut, chaque page longue y défile, le film joue sur l'aperçu aux deux formats, et le document du projet dit la commande qui le refait.*
 
 ## Pièges
 
