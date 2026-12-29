@@ -72,7 +72,7 @@ Tu n'écris que <état>/rendu-textes-<NN>.json. Tu ne modifies aucun autre fichi
 2. Pour chaque leçon : est-elle DÉJÀ ÉCRITE ? `grep -rn` sur ses mots et ses synonymes, français et anglais, puis lis le passage trouvé. Où chercher :
    ~/.claude/CLAUDE.md, CLAUDE-historique.md, regles/, reference/, skills/, agents/, docs/adr/, ~/.claude/projects/-home-voky-projects/memory/,
    et le projet nommé : CLAUDE.md, docs/, taches_ia/, commentaires du code et tests (`git -C <projet> grep`). Un projet `sasu-*` se cherche dans
-   ~/projects/acme-site-code-site ; `<projet>-<suffixe>` dans le projet sans suffixe ; `other-app` dans `fifth-app` ; `third-app` dans `fourth-app`.
+   ~/projects/acme-site-code-site ; `<projet>-<suffixe>` dans le projet sans suffixe ; `other-app` et `fifth-app` dans `sixth-app` ; `third-app` dans `fourth-app`.
 3. Verdict : `ecrite` (chemin:ligne qui dit la même chose), `corrigee` (le code ou l'outil est corrigé, l'erreur ne peut plus revenir : chemin:ligne), ou
    `absente` (au moins trois recherches différentes, listées). `ecrite` et `corrigee` demandent d'avoir lu le passage, pas la seule ligne de `grep`.
    Écrite à moitié = `absente`, avec ce qui manque.

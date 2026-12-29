@@ -1,0 +1,45 @@
+---
+name: filmer-l-application
+description: Faire la vidéo d'une application en train d'être utilisée (un doigt touche, écrit, fait défiler), filmée image par image sur la vraie application avec des données inventées, puis posée sur la page de présentation du site. Use when Voky veut montrer aux visiteurs comment marche une application, demande « une vidéo de l'application qui fonctionne », une démonstration animée pour un site ou un store, ou quand un écran filmé a changé et que le film est à refaire.
+---
+
+# Filmer l'application
+
+Voky (2026-12-29) : « c'est comme si elle était en train d'être utilisée […] pour montrer au client comment ça marche notre application. Et ça va donner
+envie aux gens de le télécharger ». Né sur SixthApp (Flutter). Gratuit : aucun appel payant.
+
+**La vraie application, jamais une maquette ni une vidéo générée** : le film dit ce que le visiteur aura. Chaque image attend que l'écran soit prêt, donc
+aucune saccade, même sur un PC chargé.
+
+## Les étapes
+
+1. **Le parcours** : une histoire de 20 à 30 s, 4 ou 5 gestes, qui finit par le résultat que le visiteur veut (SixthApp : je veux cette figurine, un
+   membre l'a, je propose, l'échange est fait, je note). Un objet et une personne suivis du début à la fin. Un délai réel se dit par un carton (« Quelques
+   jours plus tard ») : sans lui, le film promet un échange immédiat.
+2. **Les données** : inventées, tenues par le mode démonstration ou simulé du projet. Rien de réel (nom, adresse, agenda), aucun « Essai » dans un nom,
+   une heure ronde de journée (l'heure du PC donnait « réponse avant 2 h 54 »), aucun visuel de marque.
+3. **La prise de vue** :
+   | Application | Outil |
+   |---|---|
+   | Flutter | un essai : `film.dart` (l'outil : `tap`, `type`, `scroll`, `card`, `hold`) et `film_site.dart` (le parcours), dans `~/projects/sixth-app/app/test/juges/` ; à copier, puis adapter l'ouverture |
+   | Web | `scripts/filmer_web.py <parcours.json> <dossier>` ; son en-tête dit la forme du parcours, `init` pose le mode simulé avant la page |
+4. **Répéter en images arrêtées** (`FILM_ARRETS=1` ou `--arrets`, 1 min) et regarder la planche, avant le film entier (Flutter : 775 images en 3 à
+   15 min). Lancer le film en arrière-plan.
+5. **Monter** : `scripts/monter.sh <dossier d'images> <sortie sans extension>` rend le MP4 (H.264, lisible partout, Safari compris), l'image d'attente
+   et une planche d'une image par seconde. Regarder la planche entière.
+6. **Poser sur la page** : dans un cadre de téléphone, au rapport exact de l'écran filmé ; `muted`, `loop`, `playsinline`, `controls` (une animation de plus
+   de 5 s doit pouvoir s'arrêter), `preload="none"`, `poster`, `aria-label` qui raconte le film. Lecture lancée par script, sauf mouvement réduit.
+   Les boutons des stores restent visibles à côté du film.
+7. **Vérifier dans le navigateur**, bureau, téléphone et Safari : la vidéo avance (`currentTime`), rien ne déborde, mouvement réduit à l'arrêt.
+
+*Fini : la planche est regardée sans défaut, le film joue sur l'aperçu aux deux formats, et le document du projet dit la commande qui le refait.*
+
+## Pièges
+
+- Le doigt garde un fond transparent (0,35) : à 0,72, il cachait le mot du bouton touché.
+- Flutter : décoder les images avant chaque prise (`precacheImage`), peindre les ombres (`debugDisableShadows = false`), charger la vraie police.
+- Flutter : un libellé porte des espaces insécables ; chercher le texte sans elles, et seulement ce qui se touche (`hitTestable`).
+- Web : `playwright` filme sa propre vidéo en basse qualité ; ici, l'horloge de la page avance image par image. Une page en `<canvas>` ou en vidéo :
+  skill `open-3d-skills:frame-capture`.
+- Web : essayé sur une page témoin (minuterie, animation, saisie, défilement) et deux pages publiques, 2026-12-29 ; pas encore sur un parcours connecté.
+- L'application change : le film ment. Le refaire quand un écran filmé change.
