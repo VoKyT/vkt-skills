@@ -1,0 +1,52 @@
+# Grille d'un écran d'application
+
+revu le : 2026-12-29
+
+Voky, 2026-12-29 : « chaque note de 0 à 10 n'est pas bien définie, à part juste parler d'erreurs visibles […] il faut qu'il y ait des règles et des normes », puis « que tu prennes
+vraiment les pages des applications, à quoi ça ressemble exactement, une fois que tu es à l'intérieur […] Mais ça ne définit pas nos recherches à nous, ce qu'on vise ».
+Les questions viennent des écrans intérieurs de 22 applications connues (`normes-application.md`). Ces applications sont des repères, pas des modèles à copier : une règle de Voky l'emporte.
+Les repères changent avec ce qu'on vient faire sur l'écran : table « À chaque écran ses repères » du même fichier.
+
+**La note est le nombre de « oui » sur dix questions.** 0 : aucune norme tenue ; 10 : toutes. Chaque « non » donne le geste qui en ferait un « oui ».
+- « Oui » ou « non » d'après la phrase écrite, jamais « presque » ni d'après le goût ; le goût va dans `idees`, hors note.
+- On compte et on mesure sur l'image avant de répondre ; la preuve porte le compte.
+- Doute : « non », et la preuve dit ce qui manque. Sans objet sur cet écran (la question le dit) : « oui ».
+- Défaut grave (texte coupé ou illisible, impasse) : 4 au plus.
+- 8 : seuil, deux normes manquent et sont nommées. 9 : une. 10 : aucune.
+
+## UI : est-ce beau ?
+
+| n | Question | Oui, si | Exemple de non |
+|---|---|---|---|
+| 1 | Ce qu'on vient voir est-il le plus grand ? | l'image, le dessin ou le chiffre du sujet (toutes les vignettes ensemble pour une liste ; la photo entière, son fond compris) couvre au moins le quart de l'écran ; un emplacement vide ne compte pas | de petites vignettes entre des textes et des boutons |
+| 2 | Chaque groupe a-t-il une seule ligne forte ? | dans chaque carte ou groupe, une ligne est nettement plus grasse ou plus grande, les autres plus pâles ou plus petites (un prix et un bouton ne comptent pas) | trois lignes en gras dans une carte |
+| 3 | Les phrases se lisent-elles sans plisser les yeux ? | la phrase la plus petite, étirée sur toute la largeur de l'écran, tiendrait 65 caractères au plus (caractères de la ligne ÷ part de la largeur qu'elle occupe) | 54 caractères sur 60 % de la largeur, soit 90 |
+| 4 | Une seule couleur vive sert-elle à agir ? | les boutons pleins ont la même couleur, et aucune autre surface de même force ne lui fait concurrence (images exceptées) | boutons violets et rouges, bandeau jaune |
+| 5 | Le fond est-il calme ? | un fond uni, et deux teintes de surface au plus en dehors des images, de la couleur d'action et d'un signe d'état | cartes orange, vertes, bleues et roses |
+| 6 | Les textes ont-ils un seul alignement ? | tous les textes du corps partent du même bord, ou tous sont centrés (boutons, barres et prix à droite exceptés) | titre centré, texte à gauche |
+| 7 | Les cadres sont-ils rares ? | aucun cadre ni surface colorée dans un cadre (boutons, champs, étiquettes et images exceptés) | une carte qui contient deux cartes |
+| 8 | Les éléments semblables sont-ils pareils ? | cartes d'une même liste : même image, même ordre de lignes, valeurs à la même hauteur ; sans liste : oui | deux cartes voisines, un bouton de plus dans l'une |
+| 9 | L'air sépare-t-il les groupes ? | marges gauche et droite égales à 8 px réels près, et l'air entre deux groupes dépasse celui entre deux lignes d'un même groupe | tout au même écart |
+| 10 | Les images sont-elles finies ? | photos ou dessins complets, d'un même style | rond vide, initiale à la place d'une photo, aplat |
+
+## UX : est-ce clair ?
+
+| n | Question | Oui, si | Exemple de non |
+|---|---|---|---|
+| 1 | Sait-on où l'on est ? | un titre, une question ou l'objet en grand le dit en haut de l'écran | un écran qui commence par des filtres |
+| 2 | Y a-t-il une seule chose principale à faire ? | un seul bouton plein, ou un même bouton répété par carte ; un écran qui sert à parcourir n'en a pas besoin | deux boutons pleins différents |
+| 3 | La fait-on sans défiler ? | le bouton principal, ou les cartes à toucher, est visible en entier ; écran coupé par la capture : oui | bouton sous le pli |
+| 4 | Le nom des boutons dit-il l'effet ? | chaque bouton à texte porte un verbe ou le nom de ce qu'il ouvre | « OK », « Valider » |
+| 5 | Le corps offre-t-il peu de choix ? | 10 choix au plus au téléphone, 20 au bureau (compte de `grille-ux.md`) | douze boutons différents |
+| 6 | L'écran se passe-t-il d'explications ? | 25 mots de mode d'emploi au plus (hors titres, noms, données, boutons et description de l'objet) | trois phrases avant la liste |
+| 7 | Ce qui décide est-il sur la carte ? | l'image, le nom et ce qui fait choisir (prix, état, distance, note, réponse…) se lisent sans rien ouvrir | il faut ouvrir pour savoir l'état |
+| 8 | Peut-on se fier à l'autre ? | une personne, un vendeur ou un paiement montré l'est avec sa note, ses avis ou sa protection ; ni personne ni argent : oui | un prénom et une initiale |
+| 9 | L'état se voit-il sans lire ? | sélection, progression, réussite ou favori montrés par une forme ou une couleur en plus du mot ; aucun état : oui | « choisi » écrit en petit |
+| 10 | Peut-on sortir et reconnaître chaque signe ? | retour, croix ou barre du bas visible, et tout signe sans mot est universel (loupe, cœur, partage, retour, réglages) | une pastille de couleur muette |
+
+## Rendu
+
+`[{"ecran", "role": "ui|ux", "reponses": [{"n", "oui": true|false, "preuve": "<ce qui se voit, compte ou mesure>", "geste": "<si non>"}], "grave": "", "note": <nombre de oui>, "idees": []}]`
+
+Trois juges neufs par rôle ; pour chaque question, la réponse de la majorité ; la note est leur compte. Une question où les juges se partagent sur plusieurs écrans est mal écrite : on récrit la
+question, pas l'écran.

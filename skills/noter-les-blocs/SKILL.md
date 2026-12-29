@@ -12,6 +12,15 @@ qu'on dépasse 75 sur 100 que là, tu me demandes mon avis ». Puis (2026-12-19)
 […] on va rester sur 10 […] le but, c'est toujours de dépasser 7,5 sur 10 pour chaque juge […] un UI et un UX suffisent ».
 Les contrôles mesurés (verifier, marges) disent ce qui est faux ; les juges disent ce qui peut être mieux, comme Voky le dirait.
 
+## Un écran d'application se note d'abord avec `grille-application.md`
+
+Voky (2026-12-29) : « chaque note de 0 à 10 n'est pas bien définie, à part juste parler d'erreurs visibles ». La note d'un écran entier est le nombre de « oui » sur dix questions
+par rôle, tirées des écrans intérieurs de 22 applications connues (`normes-application.md`). Trois juges neufs par rôle, majorité par question : `python3 accord.py <dossier> <préfixe>`.
+- **Mesuré le 2026-12-29** (8 écrans, 3 juges par grille) : l'ancienne échelle mettait 1 en beauté à un écran de Duolingo et 2 à un écran de leboncoin, contre 6 à notre liste de matchs, où
+  la figurine couvre 5 % de l'écran. Ses juges s'accordaient (0,25 point d'écart) : **un accord ne prouve pas qu'une échelle est juste**, il faut aussi y passer des écrans qu'on sait bons.
+- `grille-ui.md` et `grille-ux.md` servent ensuite à **lister les défauts à corriger**, bloc par bloc ; elles ne donnent plus la note d'un écran entier.
+- Une question qui partage les juges sur plusieurs écrans se récrit ; une règle de Voky (textes centrés, 5 %, 10 choix) l'emporte sur une habitude des autres applications.
+
 ## Les deux juges et leurs grilles
 
 - **Juge UI** (`grille-ui.md`) : ce qui se voit, une note par bloc. Les trois notes d'avant (espace, tailles, mieux faire)
@@ -231,6 +240,17 @@ Trois passages de juges neufs par écran ; ce que le troisième trouvait encore 
 - **Une confirmation ajoutée change l'état à photographier** : la série de captures se revoit dans le même passage.
 - **Les captures partent après la fin de la reconstruction** : effacer l'ancienne sortie d'abord, sinon les premières images montrent l'ancien écran et font
   baisser des notes à tort (deux rubriques).
+
+## Une page de présentation (SixthApp, 2026-12-29)
+
+Voky : « J'ai pas l'impression qu'elle est 100% belle et qu'elle peut être mieux notée ». Chaque bloc valait 6 ou 7, la page entière 5 chez les quatre juges.
+- **Un bloc neuf ou remplacé (un film à la place d'une image) fait repasser les juges avant de montrer la page**, avec une note `page entière` en plus des blocs.
+- **Ce que l'auteur vérifie d'abord** : l'ordre de lecture (l'idée et la démonstration, les étapes numérotées sous un titre « Comment ça marche », le secondaire,
+  l'invitation à télécharger en dernier, jamais les mentions) ; les titres descendent dans cet ordre (H2, H4, H5, H6), le secondaire n'est jamais plus gros que l'essentiel.
+- **Une phrase d'état sans fond ni cadre** (« Bientôt sur… » en aplat arrondi se prend pour un bouton), et dite une fois, pas sur chaque carte.
+- **Un écran d'application montré se lit** : avec son titre et une légende au-dessus, sur toute la largeur au téléphone ; la capture des juges montre un instant parlant.
+- **Tous les titres de partie au même niveau, le même air entre toutes les parties**, et le sujet (« boîtes surprises ») nommé dès l'ouverture : quatre tours l'ont redit.
+- **S'arrêter quand les juges neufs se contredisent** (légende dessus ou dessous, trois faits en lignes ou en colonnes) : ce qui reste est un choix de Voky.
 
 ## Pièges
 
