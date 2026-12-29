@@ -1,6 +1,6 @@
 # Grille du juge UX : ce qui se comprend
 
-revu le : 2026-12-27
+revu le : 2026-12-29
 
 Le juge UX note chaque bloc sur 10, en note entière, plus un bloc `écran entier` pour le parcours, d'après la ligne ci-dessous
 dont **toutes** les conditions tiennent (la plus haute). Il se met à la place de quelqu'un qui ouvre l'écran pour la première
@@ -27,6 +27,23 @@ ce qui va se passer ? ». Il compte les défauts par gravité (définis dans le 
 
 Un état que le juge n'a pas sous les yeux (vide, attente, erreur, aide « i » ouverte) n'est pas un défaut : il le liste dans
 `non_vus`, et la note s'arrête à 8 tant qu'un état de l'écran reste non vu.
+
+## Combien de choix par écran ?
+
+Voky, 2026-12-29 : « pour les body mobiles, ce sera 10 choix maximum. Et pour les body sur desktop, ce sera 20 choix maximum ».
+Un écran trop rempli fait peur à qui le découvre. Chiffres de Voky : aucune source n'en donne pour un écran entier.
+
+| Corps de l'écran | Téléphone | Bureau |
+|---|---|---|
+| Choix au plus | **10** | **20** |
+
+- **Ce qui se compte** : tout ce qui se touche dans le corps, vu sans faire défiler (bouton, lien, champ, onglet), même éteint.
+- **Ne se compte pas** : l'en-tête et le pied de page (« des zones qu'on aura déjà mémorisées »).
+- **Compte pour un** : un groupe de choix semblables ou déjà connus (les 7 jours de la semaine, les 30 jours du mois, une liste de livres, une rangée d'onglets, un même
+  bouton répété sur chaque ligne) ; un menu fermé, quel que soit son contenu. Ouvert, le menu ou la fenêtre est un écran à part, compté seul.
+- **Ne se groupe pas** : des champs ou des boutons différents rangés dans un même cadre ; un cadre n'est pas un groupe. Dans le doute, compter un par un et le dire.
+- **Au-delà de la limite : défaut visible**, donc 6 au plus au bloc `écran entier`. Le juge écrit la liste comptée et ce qui irait derrière un bouton ou un autre écran, le moins
+  utilisé d'abord. Cacher un geste courant pour faire le compte est un défaut **visible** aussi.
 
 ## Ensuite : les écritures et la présentation guident-elles ?
 
@@ -55,4 +72,5 @@ l'hésitation qu'il enlève ; comparaison non écrite, 7 aussi. Mêmes exception
 
 La note entière, le texte de sa ligne (`ligne`), la preuve (les défauts comptés par gravité, chacun avec le libellé ou le signe
 en cause et la question que l'utilisateur se pose, et pour 8 et plus les qualités constatées), les états non vus,
+`choix` (`{"compte", "limite", "liste", "a_ranger"}` pour le corps de l'écran),
 `styles` (les trois premiers textes vus, les trois utiles, le geste s'ils diffèrent) et `presentation` (l'autre façon comparée, la meilleure des deux, raison).
