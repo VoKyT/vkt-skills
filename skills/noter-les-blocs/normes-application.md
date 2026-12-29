@@ -47,8 +47,15 @@ s'inspire de Le Bon Coin, d'autres comme Vinted […] il faut que tu t'adaptes v
 | Fixer ou lire un chiffre | BlaBlaCar, Revolut | le chiffre seul en très grand, le reste dessous |
 | Fêter une réussite | Duolingo | une phrase, un dessin, un bouton |
 | Juger une personne ou un commerce | Too Good To Go, Airbnb | la note en grand, le nombre d'avis, puis les avis |
+| Se connecter | Too Good To Go, LeafSnap, Hotels.com | une accroche, un grand dessin, les boutons empilés de même largeur, la phrase des conditions sous eux |
+| Régler ses notifications | Meetup, Redfin, Deezer | une ligne par sujet, l'interrupteur au même bord, groupes nommés ; la coupure générale en premier |
+| Chercher de l'aide | Spoke, Too Good To Go, 1.1.1.1 | une question en grand, écrire à l'équipe, puis des questions entières, une par ligne |
+| Supprimer son compte | SmartNews, Zutobi | ce qui part, ce qui reste, le délai, puis le bouton et « Annuler » |
+| Voir son compte et ses données | Zalando, Meetup | le nom en grand, des groupes nommés, la suppression tout en bas |
+| Accepter un texte | The Guardian, conditions de Pinterest (site) | le texte défile, les réponses restent en bas ; titre, date, sommaire, résumé en une phrase par partie |
 
-Pas encore de repère regardé : réglages, aide, écran vide, erreur, connexion, pages légales. En chercher avant de refaire l'un d'eux.
+Captures regardées le 2026-12-29 sur la galerie publique screensdesign.com. Pas encore de capture vue : décision de modération et contestation (Discord et Vinted, textes d'aide seulement), liste de
+membres bloqués, écran vide, erreur.
 
 ## Ce que publient les entreprises
 

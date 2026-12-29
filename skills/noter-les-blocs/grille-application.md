@@ -12,6 +12,7 @@ Les repères changent avec ce qu'on vient faire sur l'écran : table « À chaqu
 - On compte et on mesure sur l'image avant de répondre ; la preuve porte le compte.
 - Doute : « non », et la preuve dit ce qui manque. Sans objet sur cet écran (la question le dit) : « oui ».
 - Défaut grave (texte coupé ou illisible, impasse) : 4 au plus.
+- Plus de choix que la limite (question 5 du juge UX) : 7 au plus, donc écran refusé, même si tout le reste est tenu (Voky, 2026-12-29, « 0 » = 271a).
 - 8 : seuil, deux normes manquent et sont nommées. 9 : une. 10 : aucune.
 
 ## UI : est-ce beau ?
@@ -42,11 +43,11 @@ Les repères changent avec ce qu'on vient faire sur l'écran : table « À chaqu
 | 7 | Ce qui décide est-il sur la carte ? | l'image, le nom et ce qui fait choisir (prix, état, distance, note, réponse…) se lisent sans rien ouvrir | il faut ouvrir pour savoir l'état |
 | 8 | Peut-on se fier à l'autre ? | une personne, un vendeur ou un paiement montré l'est avec sa note, ses avis ou sa protection ; ni personne ni argent : oui | un prénom et une initiale |
 | 9 | L'état se voit-il sans lire ? | sélection, progression, réussite ou favori montrés par une forme ou une couleur en plus du mot ; aucun état : oui | « choisi » écrit en petit |
-| 10 | Peut-on sortir et reconnaître chaque signe ? | retour, croix ou barre du bas visible, et tout signe sans mot est universel (loupe, cœur, partage, retour, réglages) | une pastille de couleur muette |
+| 10 | Peut-on sortir et reconnaître chaque signe ? | retour, croix ou barre du bas visible (écran d'entrée, avant toute connexion : sans objet), et tout signe sans mot est universel (loupe, cœur, partage, retour, réglages) | une pastille de couleur muette |
 
 ## Rendu
 
 `[{"ecran", "role": "ui|ux", "reponses": [{"n", "oui": true|false, "preuve": "<ce qui se voit, compte ou mesure>", "geste": "<si non>"}], "grave": "", "note": <nombre de oui>, "idees": []}]`
 
-Trois juges neufs par rôle ; pour chaque question, la réponse de la majorité ; la note est leur compte. Une question où les juges se partagent sur plusieurs écrans est mal écrite : on récrit la
+Trois juges neufs par rôle ; pour chaque question, la réponse de la majorité ; la note est leur compte, plafonds compris. Une question où les juges se partagent sur plusieurs écrans est mal écrite : on récrit la
 question, pas l'écran.

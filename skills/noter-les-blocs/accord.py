@@ -22,7 +22,9 @@ def bilan(juges):
             v = [next(r['oui'] for r in j[e]['reponses'] if r['n'] == q) for j in juges]; total += 1
             if len(set(v)) > 1: partages.setdefault(q, []).append(e); seuls += 1
             if sum(v) * 2 < len(v): non.append(q)
-        notes[e] = (n, 10 - len(non), non)
+        note = 10 - len(non)
+        if juges[0][e].get('role') == 'ux' and 5 in non: note = min(note, 7)  # trop de choix : écran refusé (grille-application.md)
+        notes[e] = (n, note, non)
     return dict(ecart=round(st.mean(ecarts), 2), pire=max(pires), notes=notes, partages=dict(sorted(partages.items())), unanimes=f'{total - seuls}/{total}')
 
 
