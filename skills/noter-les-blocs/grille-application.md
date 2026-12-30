@@ -1,6 +1,6 @@
 # Grille d'un écran d'application
 
-revu le : 2026-12-29
+revu le : 2026-12-30
 
 Voky, 2026-12-29 : « chaque note de 0 à 10 n'est pas bien définie, à part juste parler d'erreurs visibles […] il faut qu'il y ait des règles et des normes », puis « que tu prennes
 vraiment les pages des applications, à quoi ça ressemble exactement, une fois que tu es à l'intérieur […] Mais ça ne définit pas nos recherches à nous, ce qu'on vise ».
@@ -25,10 +25,10 @@ Les repères changent avec ce qu'on vient faire sur l'écran : table « À chaqu
 | 1 | Ce qu'on vient voir est-il le plus grand ? | l'image, le dessin ou le chiffre du sujet (toutes les vignettes ensemble pour une liste ; la photo entière, son fond compris) couvre au moins le quart de l'écran ; un emplacement vide ne compte pas | de petites vignettes entre des textes et des boutons |
 | 2 | Chaque groupe a-t-il une seule ligne forte ? | dans chaque carte ou groupe, une ligne est nettement plus grasse ou plus grande, les autres plus pâles ou plus petites (un prix et un bouton ne comptent pas) | trois lignes en gras dans une carte |
 | 3 | Les phrases se lisent-elles sans plisser les yeux ? | la phrase la plus petite, étirée sur toute la largeur de l'écran, tiendrait 65 caractères au plus (caractères de la ligne ÷ part de la largeur qu'elle occupe) | 54 caractères sur 60 % de la largeur, soit 90 |
-| 4 | Une seule couleur vive sert-elle à agir ? | les boutons pleins ont la même couleur, et aucune autre surface de même force ne lui fait concurrence (images exceptées) | boutons violets et rouges, bandeau jaune |
-| 5 | Le fond est-il calme ? | un fond uni, et deux teintes de surface au plus en dehors des images, de la couleur d'action et d'un signe d'état | cartes orange, vertes, bleues et roses |
+| 4 | Le bouton principal se repère-t-il d'un coup d'œil ? | les boutons pleins ont la même couleur et le même relief (trait foncé, ombre ou texte fort) ; une carte de couleur n'est pas une concurrence, sauf si elle a la couleur et la forme du bouton | boutons violets et rouges ; une carte qu'on prend pour le bouton |
+| 5 | L'écran est-il vif, aux couleurs du projet ? | la teinte du thème se reconnaît, et une autre teinte claire et vive de la palette au moins couvre une carte, un bandeau ou un en-tête entier (`couleurs-ecran.py` dit « vif »), et chaque texte s’y lit ; page légale, long texte, plan ou photo plein écran, fenêtre d'un seul message : oui | que des cartes blanches sur un fond pâle ; tant de teintes égales qu'aucune ne domine ; une teinte hors de la palette |
 | 6 | Les textes ont-ils un seul alignement ? | tous les textes du corps partent du même bord, ou tous sont centrés (boutons, barres et prix à droite exceptés) | titre centré, texte à gauche |
-| 7 | Les cadres sont-ils rares ? | aucun cadre ni surface colorée dans un cadre (boutons, champs, étiquettes et images exceptés) | une carte qui contient deux cartes |
+| 7 | Chaque section a-t-elle son cadre ? | chaque groupe de contenu (un titre et ce qui va avec : tableau, liste, fiche) a une surface ou un trait qui le détache du fond, sur un seul niveau : dedans, des lignes ; hors cadre, sans défaut : titre d’écran, onglets, bouton seul, image seule, écran d’un seul groupe | un mois et le jour choisi posés sur le même crème ; une carte qui contient deux cartes |
 | 8 | Les éléments semblables sont-ils pareils ? | cartes d'une même liste : même image, même ordre de lignes, valeurs à la même hauteur ; sans liste : oui | deux cartes voisines, un bouton de plus dans l'une |
 | 9 | L'air sépare-t-il les groupes ? | marges gauche et droite égales à 8 px réels près, et l'air entre deux groupes dépasse celui entre deux lignes d'un même groupe | tout au même écart |
 | 10 | Les images sont-elles finies ? | photos ou dessins complets, d'un même style | rond vide, initiale à la place d'une photo, aplat |
@@ -41,7 +41,7 @@ Les repères changent avec ce qu'on vient faire sur l'écran : table « À chaqu
 | 2 | Y a-t-il une seule chose principale à faire ? | un seul bouton plein, ou un même bouton répété par carte ; un écran qui sert à parcourir n'en a pas besoin | deux boutons pleins différents |
 | 3 | La fait-on sans défiler ? | le bouton principal, ou les cartes à toucher, est visible en entier ; écran coupé par la capture : oui | bouton sous le pli |
 | 4 | Le nom des boutons dit-il l'effet ? | chaque bouton à texte porte un verbe ou le nom de ce qu'il ouvre | « OK », « Valider » |
-| 5 | Le corps offre-t-il peu de choix ? | moins de 10 choix (9 au plus) au téléphone, sur chaque écran vu en défilant et dans chaque fenêtre ouverte, jamais additionnés d'un écran à l'autre (la preuve porte un compte par écran) ; au bureau, moins de 10 à gauche et moins de 10 à droite, chaque côté compté seul ; les répétitions (jours du mois, de la semaine) ne comptent pas (compte de `grille-ux.md`) | douze boutons différents |
+| 5 | Le corps offre-t-il peu de choix ? | 10 choix au plus au téléphone, sur chaque écran vu en défilant et dans chaque fenêtre ouverte, jamais additionnés d'un écran à l'autre (la preuve porte un compte par écran) ; au bureau, 10 à gauche et 10 à droite, chaque côté compté seul ; les répétitions (jours du mois, de la semaine) ne comptent pas (compte de `grille-ux.md`) | douze boutons différents |
 | 6 | L'écran se passe-t-il d'explications ? | 25 mots de mode d'emploi au plus (hors titres, noms, données, boutons et description de l'objet) | trois phrases avant la liste |
 | 7 | Ce qui décide est-il sur la carte ? | l'image, le nom et ce qui fait choisir (prix, état, distance, note, réponse…) se lisent sans rien ouvrir | il faut ouvrir pour savoir l'état |
 | 8 | Peut-on se fier à l'autre ? | une personne, un vendeur ou un paiement montré l'est avec sa note, ses avis ou sa protection ; ni personne ni argent : oui | un prénom et une initiale |
@@ -54,6 +54,15 @@ Les repères changent avec ce qu'on vient faire sur l'écran : table « À chaqu
 
 Trois juges neufs par rôle ; pour chaque question, la réponse de la majorité ; la note est leur compte, plafonds compris. Une question où les juges se partagent sur plusieurs écrans est mal écrite : on récrit la
 question, pas l'écran.
+
+## Est-ce plus joli qu'avant ?
+
+Voky, 2026-12-30 : « peut-être que t'as fait exprès pour obtenir une meilleure note, mais du coup, il faudrait que ça soit plus beau ». Les questions 5 et 7 préféraient le fond uni et peu de cadres : le mois de
+kumo a perdu son blanc et son cadre, les cartes de fourth-app leurs couleurs, et les notes montaient.
+- Tout écran déjà vu par Voky et changé passe aussi devant trois juges neufs (rôle `juge-ui`) qui reçoivent deux images nommées `1` et `2`, l'ancienne et la nouvelle dans un ordre tiré au sort, sans savoir laquelle est neuve :
+  « Laquelle est la plus jolie, au premier regard ? Pourquoi, en une phrase ? »
+- L'ancienne l'emporte à la majorité : la nouvelle ne se garde pas, quelle que soit sa note ; on reprend ce que l'ancienne avait de mieux.
+- Un cadre, une couleur ou un fond que Voky a vu ne se retire jamais pour gagner une question.
 
 ## Précisions (un juge sur trois répondait autrement, 2026-12-29)
 
@@ -73,6 +82,7 @@ question, pas l'écran.
 | noms coupés par le pied à l'ouverture | une phrase allongée au pied a remonté sa bordure | recapturer l'écran après toute phrase de pied changée | la première capture, pas la page entière |
 | groupes qui se confondent | même air dans le groupe et entre les groupes | air entre groupes au moins 1,5 fois l'air interne | mesurer les deux airs |
 | vides au milieu de cartes voisines alignées | une place gardée pour une ligne que l'autre carte est seule à avoir (mention, deuxième étiquette) | une ligne d'état vraie dans chaque carte, deux statuts côte à côte dans une seule étiquette | la carte la moins remplie de la liste |
+| écran uni, toutes les cartes blanches (FourthApp, 2026-12-29) | une consigne écrite pour la note : « une grande carte de couleur devient blanche » | les couleurs remises en aplat, une teinte par carte | `couleurs-ecran.py` sur la capture d'avant et celle d'après |
 | mention posée sur le dessin | elle en cache le bas | la mention en ligne d'état, sous le nom | l'image la plus chargée |
 
 - **La note d'un écran se compte question par question, par script** : deux juges à 8 sur trois ne font pas 8 si leurs « non » diffèrent (« Mes figurines », 2026-12-30 : 8, 8 et 7 donnaient 7).

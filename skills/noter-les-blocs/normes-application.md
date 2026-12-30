@@ -16,9 +16,9 @@ Duolingo, eBay, StockX, Vinted, YouTube).
 |---|---|---|
 | L'objet prend la place, le texte reste court | Vinted, StockX, Airbnb, Tinder, Pinterest, Depop, Spotify | UI 1 |
 | Une ligne forte par carte, le reste gris ou plus petit | Airbnb, leboncoin, Too Good To Go, Uber, BlaBlaCar | UI 2 |
-| Fond blanc, crème ou noir ; une couleur pour agir | Duolingo (vert), leboncoin (orange), StockX et Too Good To Go (vert foncé), BlaBlaCar (bleu) | UI 4, 5 |
+| Une couleur pour agir ; fond blanc, crème ou noir chez eux ; chez nous, la teinte du thème domine et des cartes vives d'autres teintes de la palette la réveillent (Voky, 2026-12-30) | Duolingo (vert), leboncoin (orange), StockX et Too Good To Go (vert foncé), BlaBlaCar (bleu) | UI 4, 5 |
 | Textes des listes et des fiches à gauche ; centré pour un moment court (chiffre, réussite, question) | presque tous ; centré : Revolut, suivi de colis de Depop | UI 6 |
-| Une seule épaisseur de carte, souvent aucune : l'air sépare | Airbnb, Vinted, Too Good To Go, WhatsApp | UI 7, 9 |
+| Une seule épaisseur de carte, souvent aucune : l'air sépare ; chez nous, un cadre par section (Voky, 2026-12-30) | Airbnb, Vinted, Too Good To Go, WhatsApp | UI 7, 9 |
 | Un bouton plein, en bas ou juste sous le prix | Duolingo, Too Good To Go, StockX, leboncoin, BlaBlaCar | UX 2, 3 |
 | Presque pas de mode d'emploi | tous ; Duolingo pose une question de quatre mots | UX 6 |
 | Prix, état, note ou distance sur la carte | leboncoin, Too Good To Go, Airbnb, BlaBlaCar, eBay | UX 7 |

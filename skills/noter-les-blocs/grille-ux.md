@@ -32,12 +32,12 @@ Un état que le juge n'a pas sous les yeux (vide, attente, erreur, aide « i » 
 
 Voky, 2026-12-29 : « pour les body mobiles, ce sera 10 choix maximum », puis, pour le bureau : « on va diviser en deux la partie droite et partie gauche […] 10 interactions à gauche et
 10 interactions maximum à droite […] Quand il y a trop d'informations à gauche, moi, je trouve ça bof ». Remplace 20 sur tout le corps.
-Voky, 2026-12-30 : « chaque écran il a moins de 10 interactions possibles, à part les interactions qui sont répétitives, par exemple les jours du calendrier, ça compte pas ». Donc 9 au plus.
+Voky, 2026-12-30 : « à part les interactions qui sont répétitives, par exemple les jours du calendrier, ça compte pas » ; puis « je voulais pas dire moins de 10, je voulais vraiment dire 10 maximum ». Donc 10 est accepté, 11 refusé.
 Un écran trop rempli fait peur à qui le découvre. Chiffres de Voky : aucune source n'en donne pour un écran entier.
 
 | Corps de l'écran | Téléphone | Bureau, moitié gauche | Bureau, moitié droite |
 |---|---|---|---|
-| Choix au plus | **9** | **9** | **9** |
+| Choix au plus | **10** | **10** | **10** |
 
 - **Où couper, au bureau** : entre les deux panneaux quand l'écran en a deux, sinon au milieu du corps. Un choix compte du côté où est son centre ; posé à cheval sur la coupe, il
   compte des deux côtés. Un côté peu rempli ne rachète jamais l'autre : 12 à gauche et 4 à droite, écran refusé.
