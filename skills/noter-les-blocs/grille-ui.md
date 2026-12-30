@@ -8,7 +8,7 @@ la ligne. Seuil : **plus de 7,5, donc 8**. Les anciennes notes « espace », « 
 part (Voky, 2026-12-19 : « une belle UI, c'est une UI qui respecte un minimum de padding et des tailles convenables […] mieux
 faire, c'est plutôt le travail du juge UI qui doit définir ces normes entre 0 et 10 ») :
 - **0 à 7 : les manuels.** Tailles : le tableau à sept niveaux de `~/.claude/regles/interface.md` (une taille hors tableau est un défaut), et les
-  trois graisses (une légende aussi forte que le texte courant est un défaut).
+  trois graisses (une légende aussi forte que le texte courant est un défaut ; plus de deux tiers des lettres de l'écran en 900 aussi : le gras n'y attire plus l'œil).
   Air : les règles de `CLAUDE.md` § Design et la marge de 5 % mesurée par `marges.py` (fiche : `sous_5_pourcents`). Un seul
   manquement plafonne la note à 6 ; 7 = tout conforme, sans défaut visible.
 - **8 à 10 : « peut-il être mieux fait ? »**, en qualités vérifiables : hiérarchie lisible d'un coup d'œil, rythme régulier des

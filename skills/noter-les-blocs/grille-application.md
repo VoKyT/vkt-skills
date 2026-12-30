@@ -61,6 +61,7 @@ Voky, 2026-12-30 : « peut-être que t'as fait exprès pour obtenir une meilleur
 kumo a perdu son blanc et son cadre, les cartes de fourth-app leurs couleurs, et les notes montaient.
 - Tout écran déjà vu par Voky et changé passe aussi devant trois juges neufs (rôle `juge-ui`) qui reçoivent deux images nommées `1` et `2`, l'ancienne et la nouvelle dans un ordre tiré au sort, sans savoir laquelle est neuve :
   « Laquelle est la plus jolie, au premier regard ? Pourquoi, en une phrase ? »
+- Le résultat se dit à Voky en toutes lettres, « les trois juges préfèrent la nouvelle », « deux juges sur trois préfèrent l'ancienne », jamais « 3 à 0 » (2026-12-30 : « c'est quoi ce système de notation là ? »).
 - L'ancienne l'emporte à la majorité : la nouvelle ne se garde pas, quelle que soit sa note ; on reprend ce que l'ancienne avait de mieux.
 - Un cadre, une couleur ou un fond que Voky a vu ne se retire jamais pour gagner une question.
 

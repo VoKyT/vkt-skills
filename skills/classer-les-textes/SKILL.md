@@ -29,8 +29,8 @@ communes vivent dans `~/.claude/regles/interface.md` ; ce skill dit comment y ra
 
 ## Les quatre questions, dans l'ordre
 
-1. **Qu'est-ce que c'est ?** Titre, chiffre, geste, état, nom de champ, texte, note : le rôle donne la graisse. Ce qui se repère ou se touche 900, ce qui se lit
-   600, ce qui accompagne 300. Une ligne qui mêle deux rôles se coupe : « À partir de » 300, « 1 920 € » 900, « (8 h) » 300.
+1. **Qu'est-ce que c'est ?** Titre, chiffre, geste, état, nom de champ, texte, note : le rôle donne la graisse. Ce qui doit accrocher l'œil 900 (titre, bouton plein, choix fait), ce qui se lit
+   et le bouton blanc 600, ce qui accompagne 300. Une ligne qui mêle deux rôles se coupe : « À partir de » 300, « 1 920 € » 900, « (8 h) » 300.
 2. **Que voit-on avant et après lui ?** Le H se juge contre les voisins, jamais seul : un titre dépasse ce qu'il annonce, deux textes voisins de rôles
    différents ne portent pas le même style.
 3. **A-t-il la place ?** Compter les lignes au téléphone, dans la carte la plus étroite et dans la langue la plus longue.
