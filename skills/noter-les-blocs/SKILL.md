@@ -251,6 +251,10 @@ Voky : « J'ai pas l'impression qu'elle est 100% belle et qu'elle peut être mie
 - **Une phrase d'état sans fond ni cadre** (« Bientôt sur… » en aplat arrondi se prend pour un bouton), et dite une fois, pas sur chaque carte.
 - **Un écran d'application montré se lit** : avec son titre et une légende au-dessus, sur toute la largeur au téléphone ; la capture des juges montre un instant parlant.
 - **Tous les titres de partie au même niveau, le même air entre toutes les parties**, et le sujet (« boîtes surprises ») nommé dès l'ouverture : quatre tours l'ont redit.
+- **Le pied de page se vérifie comme un bloc** (trois juges, 2026-12-30) : nom de groupe un niveau au-dessus des liens, plus près de son premier lien que du
+  groupe d'avant, rangées d'un groupe plus serrées que les groupes, colonnes de même largeur au bureau.
+- **Mesurer les 5 % depuis le bord intérieur du cadre, par script, à 393 et à 360 px**, avant les juges : ils ont refusé un titre à 16,5 px pour 17,4.
+- **Les captures du téléphone en densité 2** : en densité 1, un juge mesure à 3 px près et refuse à tort.
 - **S'arrêter quand les juges neufs se contredisent** (légende dessus ou dessous, trois faits en lignes ou en colonnes) : ce qui reste est un choix de Voky.
 
 ## Pièges

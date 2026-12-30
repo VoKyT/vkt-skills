@@ -45,4 +45,10 @@ aucune saccade, même sur un PC chargé.
 - Web : `playwright` filme sa propre vidéo en basse qualité ; ici, l'horloge de la page avance image par image. Une page en `<canvas>` ou en vidéo :
   skill `open-3d-skills:frame-capture`.
 - Web : essayé sur une page témoin (minuterie, animation, saisie, défilement) et deux pages publiques, 2026-12-29 ; pas encore sur un parcours connecté.
+- **Un défilement qui ne bouge pas la page passe inaperçu** : le doigt partait sur le pied fixe. Le faire partir du milieu de la page, et comparer
+  l'image d'avant et celle d'après (SixthApp, 2026-12-30).
+- **Suivre un seul objet du début à la fin** (la figurine voulue est celle qu'on reçoit), et donner à chaque objet montré son dessin ou sa teinte : le même
+  dessin sous trois noms fait croire à une erreur. Chaque photo montre ce que son nom dit (« Boîte » : une boîte).
+- **L'image d'attente n'est pas la première image** : prendre celle où l'écran est le plus parlant ; elle se voit avant la lecture et en mouvement réduit.
+- `monter.sh` règle la qualité à 23 ; à 27, le film d'une application perd 30 % de son poids sans différence visible.
 - L'application change : le film ment. Le refaire quand un écran filmé change.
