@@ -22,13 +22,17 @@ profil inactif (le 1, ou le 2 quand le 1 est actif), pour que Voky puisse demand
    commandes shell), puis arrête-toi. Profil 2 : `CLAUDE_CONFIG_DIR=~/.claude-bascule claude auth login --claudeai` ;
    profil 3 : `CLAUDE_CONFIG_DIR=~/.claude-bascule-3 claude auth login --claudeai` ; profil 1 : `claude auth login --claudeai`.
    La page de connexion de claude.ai est « Blocked » pour l'extension du navigateur (2026-12-30) : ce clic revient à Voky.
-4. `tmux display -p '#S'` : hors de `SECOURS`, cette session-ci sera fermée puis relancée sous le profil choisi
+   Voky peut préférer ne rien coller : lance la commande dans tmux avec `BROWSER` = un script qui écrit l'adresse reçue, ouvre-la dans son Edge ;
+   il clique, le retour se fait seul, sans code (2026-12-30).
+4. `tmux display -p '#S'` : hors de `SECOURS` et de `SECOURS2` (attachée au profil 2, jamais fermée par une bascule ; 2026-12-30), cette session-ci sera fermée puis relancée sous le profil choisi
    pendant la bascule ; dis-le à Voky avant, il retrouvera le bilan avec `reprise.py bascule --resultat`.
    Puis `/usr/bin/python3 ~/.claude/bin/reprise.py bascule N` (N : 1, 2 ou 3), puis
    `/usr/bin/python3 ~/.claude/bin/reprise.py bascule --resultat` (appel Bash avec `timeout: 600000` : il attend
    jusqu'à 480 s). La commande ferme les sessions sans demander : l'ordre de Voky en tient lieu.
 5. Rends le bilan, en mots : profil et adresse devenus actifs, sessions revenues, échecs. Pour chaque échec,
    `tmux capture-pane -p -t NOM:` et dis ce que l'écran montre.
+   Contrôle aussi modèle et effort (barre d'état : « Opus 5.6 · medium ») et le lien : « /remote-control is active » à l'écran ; absent, tape
+   `/remote-control` puis `/rename NOM` dans la session (BUBU2, 2026-12-30).
 6. Dis à Voky, en dernier : les sessions sont dans l'app de `<adresse devenue active>` ; leurs anciennes lignes restent dans la liste
    de l'ancien compte, à archiver par Voky. SECOURS ne change de profil (une minute après ta réponse) que si l'arrivée ou le départ est le profil 1.
 
