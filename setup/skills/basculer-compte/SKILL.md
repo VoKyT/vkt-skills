@@ -1,40 +1,43 @@
 ---
 name: basculer-compte
-description: Use when Voky asks to switch the rc sessions to the other Claude account (« bascule », « passe sur l'autre compte », « repasse sur account-b / account-a »), usually because a plan limit is reached, or to move only some sessions to one account (« mets les CHOUCHOU sur account-b, laisse les BUBU »), or asks which account is active.
+description: Use when Voky asks to switch the rc sessions to another Claude account (« bascule », « passe sur l'autre compte », « repasse sur account-b / account-a / account-c »), usually because a plan limit is reached, or to move only some sessions to one account (« mets les CHOUCHOU sur account-b, laisse les BUBU »), or asks which account is active.
 ---
 
 # Basculer de compte
 
-Deux profils de configuration, deux comptes connectés en même temps : profil 1 `~/.claude`, profil 2
-`~/.claude-bascule` (des liens vers le profil 1, sauf la connexion). La bascule relance toutes les sessions tmux
-du registre sous l'autre profil, mêmes noms, mêmes conversations ; la session `SECOURS` tourne toujours sous le
-profil inactif, pour que Voky puisse demander la bascule quand le compte actif est à sa limite
+Trois profils de configuration, trois comptes connectés en même temps : profil 1 `~/.claude` (account-b), profil 2
+`~/.claude-bascule` (account-a), profil 3 `~/.claude-bascule-3` (account-c) ; 2 et 3 sont des liens vers le profil 1, sauf la
+connexion. La bascule relance toutes les sessions tmux du registre sous le profil choisi, mêmes noms, mêmes conversations ; la session `SECOURS` tourne toujours sous un
+profil inactif (le 1, ou le 2 quand le 1 est actif), pour que Voky puisse demander la bascule quand le compte actif est à sa limite
 (`~/.claude/SPEC.md` § Bascule de compte, ADR 0013).
 
 ## Étapes
 
 1. `/usr/bin/python3 ~/.claude/bin/reprise.py compte` ; dis à Voky le profil actif et l'adresse de chaque profil.
    Une demande « quel compte ? » s'arrête là.
-2. Profil cible « NON connecté » : donne à Voky la commande à taper dans un terminal du PC (l'app refuse les
+2. **Compte d'arrivée non nommé dans la demande (« bascule » tout court) : demande « Basculer dans quel compte ? »** (Voky, 2026-12-30),
+   en QCM : une option par profil autre que l'actif, son adresse et son quota (`reprise.py veille --etat`), « NON connecté » dit.
+   Nommé : ne demande rien. C'est un choix de compte, jamais pris d'office au bout de 15 min.
+3. Profil cible « NON connecté » : donne à Voky la commande à taper dans un terminal du PC (l'app refuse les
    commandes shell), puis arrête-toi. Profil 2 : `CLAUDE_CONFIG_DIR=~/.claude-bascule claude auth login --claudeai` ;
-   profil 1 : `claude auth login --claudeai`.
-3. `tmux display -p '#S'` : hors de `SECOURS`, cette session-ci sera fermée puis relancée sous l'autre profil
+   profil 3 : `CLAUDE_CONFIG_DIR=~/.claude-bascule-3 claude auth login --claudeai` ; profil 1 : `claude auth login --claudeai`.
+   La page de connexion de claude.ai est « Blocked » pour l'extension du navigateur (2026-12-30) : ce clic revient à Voky.
+4. `tmux display -p '#S'` : hors de `SECOURS`, cette session-ci sera fermée puis relancée sous le profil choisi
    pendant la bascule ; dis-le à Voky avant, il retrouvera le bilan avec `reprise.py bascule --resultat`.
-   Puis `/usr/bin/python3 ~/.claude/bin/reprise.py bascule`, puis
+   Puis `/usr/bin/python3 ~/.claude/bin/reprise.py bascule N` (N : 1, 2 ou 3), puis
    `/usr/bin/python3 ~/.claude/bin/reprise.py bascule --resultat` (appel Bash avec `timeout: 600000` : il attend
    jusqu'à 480 s). La commande ferme les sessions sans demander : l'ordre de Voky en tient lieu.
-4. Rends le bilan, en mots : profil et adresse devenus actifs, sessions revenues, échecs. Pour chaque échec,
+5. Rends le bilan, en mots : profil et adresse devenus actifs, sessions revenues, échecs. Pour chaque échec,
    `tmux capture-pane -p -t NOM:` et dis ce que l'écran montre.
-5. Dis à Voky, en dernier : les sessions sont dans l'app de `<adresse devenue active>` ; SECOURS passe sous
-   l'autre profil une minute après ta réponse et se retrouve dans l'app de l'autre adresse, pour la bascule
-   suivante.
+6. Dis à Voky, en dernier : les sessions sont dans l'app de `<adresse devenue active>` ; leurs anciennes lignes restent dans la liste
+   de l'ancien compte, à archiver par Voky. SECOURS ne change de profil (une minute après ta réponse) que si l'arrivée ou le départ est le profil 1.
 
 Le détail de chaque étape est au journal de la reprise (`~/.local/state/claude-reprise/journal.log`, lignes
 `bascule :`).
 
 ## Quelques sessions seulement
 
-- « Mets CHOUCHOU1 sur account-b, laisse les BUBU » : `/usr/bin/python3 ~/.claude/bin/reprise.py deplacer 1 CHOUCHOU1` (1 account-b, 2 account-a ;
+- « Mets CHOUCHOU1 sur account-b, laisse les BUBU » : `/usr/bin/python3 ~/.claude/bin/reprise.py deplacer 1 CHOUCHOU1` (1 account-b, 2 account-a, 3 account-c ;
   plusieurs noms possibles ; appel Bash `timeout: 300000`). Elles y restent : « bascule » ne les emporte plus. Retour : `deplacer 2 …`.
 - Une session au travail ou avec des agents de fond est refusée, car la fermer tue ses agents : demande à Voky ; sur son ordre seulement, `--couper`.
 - Dis le quota du compte d'arrivée : le compte d'account-b se partage avec son travail.
@@ -48,7 +51,7 @@ Le détail de chaque étape est au journal de la reprise (`~/.local/state/claude
   dit de reprendre dès qu'elles sont au repos sur le nouveau compte (PROMPT-20261209-001).
 - Une bascule que tu lances ici, sur ordre de Voky, **suspend** ses bascules autonomes jusqu'au prochain reset de 5 h
   du compte devenu actif : il ne la défait pas. La reprise des sessions coupées au reset continue. Dis-le à Voky à
-  l'étape 5 ; l'état se lit par `reprise.py veille --etat`.
+  l'étape 6 ; l'état se lit par `reprise.py veille --etat`.
 - Une bascule autonome en cours tient `bascule.lock` : `reprise.py bascule` est alors refusée ; lis
   `veille --etat`, puis redemande après la fin.
 
@@ -70,6 +73,6 @@ Le détail de chaque étape est au journal de la reprise (`~/.local/state/claude
 
 | Erreur | Effet | À la place |
 |---|---|---|
-| `reprise.py bascule --ici` depuis une session du registre | la bascule tue la session qui l'attend, avant la fin | `reprise.py bascule` (détachée) |
+| `reprise.py bascule --ici` depuis une session du registre | la bascule tue la session qui l'attend, avant la fin | `reprise.py bascule N` (détachée) |
 | Taper soi-même `/remote-control` ou les touches des dialogues | double réponse, mauvais choix | la bascule les passe ; lire le résultat |
-| Relancer une session à la main sous l'autre compte | `CLAUDE_CONFIG_DIR` oublié, elle reste sous l'ancien | `reprise.py bascule` |
+| Relancer une session à la main sous l'autre compte | `CLAUDE_CONFIG_DIR` oublié, elle reste sous l'ancien | `reprise.py bascule N` |

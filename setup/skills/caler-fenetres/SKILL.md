@@ -32,7 +32,7 @@ rien à corriger.
 1. « Le calage a-t-il marché ? » : `grep 'calage :' ~/.local/state/claude-reprise/journal.log | tail -20`. Par
    profil : compteur avant et après, et le verdict : `ouverte` (le reset est passé à ≈ heure + 5 h), `deja ouverte`
    (glissement ci-dessus), `echec: …` (lis la raison). Dis-le à Voky avec l'heure de reset de chaque compte.
-2. Caler maintenant, sur ordre de Voky : `/usr/bin/python3 ~/.claude/bin/reprise.py calage` (les deux profils) ou
+2. Caler maintenant, sur ordre de Voky : `/usr/bin/python3 ~/.claude/bin/reprise.py calage` (tous les profils connectés) ou
    `reprise.py calage --profil N` (un seul). Chaque appel consomme un message du compte : ne vise pas un compte
    protégé proche de ses plafonds (account-b à 80 % de sa fenêtre de 5 h ou de sa semaine, de 9 h à 17 h en semaine, ADR 0016)
    sans que Voky l'ait dit.
