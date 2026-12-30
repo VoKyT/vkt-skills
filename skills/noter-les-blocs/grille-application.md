@@ -54,3 +54,26 @@ Les repères changent avec ce qu'on vient faire sur l'écran : table « À chaqu
 
 Trois juges neufs par rôle ; pour chaque question, la réponse de la majorité ; la note est leur compte, plafonds compris. Une question où les juges se partagent sur plusieurs écrans est mal écrite : on récrit la
 question, pas l'écran.
+
+## Précisions (un juge sur trois répondait autrement, 2026-12-29)
+
+- UI 3 : une liste de mots sans verbe (« Neuve, figurine seule ») n'est pas une phrase ; elle ne se mesure pas.
+- UI 9 : marges et airs en px de l'écran réel (image de densité 2 : diviser par 2).
+- UX 6 : un nom propre et une phrase qui décrit cet échange-ci ne sont pas du mode d'emploi ; une condition ou un délai en sont.
+- UX 10 : un signe posé entre deux images qui dit leur lien (deux flèches entre deux figurines) n'est pas un bouton.
+- Ligne de texte tranchée à l'ouverture par le pied fixe : défaut grave. Image ou carte tranchée, texte entier : c'est l'invitation à défiler, pas un défaut.
+
+## Avant d'appeler les juges (SixthApp, 40 écrans, 2026-12-29)
+
+| Défaut vu par les juges | Cause | Ce qui a marché | Regard qui l'aurait vu |
+|---|---|---|---|
+| deux ou trois lignes fortes par carte | état et contenu en 900 comme le nom | le nom seul en 900, le reste en 600 | lire une carte sans la fiche |
+| noms de cartes voisines à des hauteurs différentes | un nom sur deux lignes à côté d'un nom sur une | la rangée prend la hauteur du nom le plus haut | regarder la rangée, pas la carte |
+| fonds de vignettes différents dans une liste | photo, silhouette et dessin gardaient chacun le leur | un seul fond pour toutes | comparer deux vignettes sans la même source |
+| noms coupés par le pied à l'ouverture | une phrase allongée au pied a remonté sa bordure | recapturer l'écran après toute phrase de pied changée | la première capture, pas la page entière |
+| groupes qui se confondent | même air dans le groupe et entre les groupes | air entre groupes au moins 1,5 fois l'air interne | mesurer les deux airs |
+| vides au milieu de cartes voisines alignées | une place gardée pour une ligne que l'autre carte est seule à avoir (mention, deuxième étiquette) | une ligne d'état vraie dans chaque carte, deux statuts côte à côte dans une seule étiquette | la carte la moins remplie de la liste |
+| mention posée sur le dessin | elle en cache le bas | la mention en ligne d'état, sous le nom | l'image la plus chargée |
+
+- **La note d'un écran se compte question par question, par script** : deux juges à 8 sur trois ne font pas 8 si leurs « non » diffèrent (« Mes figurines », 2026-12-30 : 8, 8 et 7 donnaient 7).
+- **Un essai de disposition relit d'abord `regles/interface.md`** (deux colonnes au téléphone, jamais une) : un essai à une carte par rangée a été dessiné pour rien le 2026-12-30.
