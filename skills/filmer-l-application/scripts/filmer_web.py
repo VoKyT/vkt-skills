@@ -5,7 +5,7 @@
 
 Le parcours : {"url", "largeur", "hauteur", "densite", "ips", "init": "<script joué avant la page>", "gestes": [...]}
 Un geste : {"attendre": 1.2} · {"toucher": "<sélecteur Playwright>"} · {"ecrire": "<sélecteur>", "texte": "…"} ·
-{"defiler": 300} · {"carton": "Le lendemain", "aller": "<url facultative>"} · {"repere": "nom"}.
+{"defiler": 300} · {"viser": 0.7} (arrêt sur chaque bouton avant de presser, dès ce geste ; tuto) · {"carton": "Le lendemain", "aller": "<url facultative>"} · {"repere": "nom"}.
 --arrets : une image par geste, pour régler le parcours. L'horloge de la page (minuteries, requestAnimationFrame, dates)
 et ses animations CSS avancent d'une image à la fois : aucune saccade, même sur un PC chargé.
 """
@@ -42,6 +42,38 @@ ANIMATIONS = """(pas) => {
   }
 }"""
 
+# Les images animées (GIF, WebP) suivent l'heure du PC, pas l'horloge arrêtée : chacune est découpée une fois, puis montrée à la bonne image.
+IMAGES_ANIMEES = r"""async (ms) => {
+  const F = window.__images ??= new Map()
+  const decouper = async (url) => {
+    const r = await fetch(url), type = r.headers.get('content-type')?.split(';')[0] ?? ''
+    if (!/^image\/(gif|webp|png|avif)$/.test(type)) return null
+    const d = new ImageDecoder({ data: await r.arrayBuffer(), type })
+    await d.tracks.ready; await d.completed
+    const nombre = d.tracks.selectedTrack.frameCount
+    if (nombre < 2) return null
+    const vues = []
+    for (let i = 0, fin = 0; i < nombre; i++) {
+      const { image: v } = await d.decode({ frameIndex: i }), c = new OffscreenCanvas(v.displayWidth, v.displayHeight)
+      c.getContext('2d').drawImage(v, 0, 0)
+      fin += (v.duration ?? 100000) / 1000
+      vues.push({ fin, src: URL.createObjectURL(await c.convertToBlob({ type: 'image/png' })) }); v.close()
+    }
+    return vues
+  }
+  await Promise.all([...document.images].map(async (img) => {
+    const url = img.dataset.film ?? img.currentSrc
+    if (!url || (url.startsWith('blob:') && !img.dataset.film)) return
+    if (!F.has(url)) F.set(url, decouper(url).catch(() => null))
+    const vues = await F.get(url)
+    if (!vues) return
+    if (!img.dataset.film) { img.dataset.film = url; img.removeAttribute('srcset'); img.loading = 'eager'; for (const s of img.closest('picture')?.querySelectorAll('source') ?? []) s.remove() }
+    const t = ms % vues.at(-1).fin, vue = vues.find((v) => t < v.fin)
+    if (img.src !== vue.src) { img.src = vue.src; await img.decode().catch(() => {}) }
+  }))
+  return [...F.values()].length
+}"""
+
 
 def doux(t):
     return 4 * t**3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
@@ -54,7 +86,7 @@ class Film:
         self.pas = 1000 / self.ips
         self.n, self.restes = 0, 0.0
         self.doigt = (parcours["largeur"] * 0.75, parcours["hauteur"] * 0.8)
-        self.vu = 0.0
+        self.vu, self.viser = 0.0, 0.0
         self.reperes = {}
 
     def poser(self, presse=0.0):
@@ -73,6 +105,7 @@ class Film:
         self.restes -= entier
         self.page.clock.run_for(entier)
         self.page.evaluate(ANIMATIONS, self.pas)
+        self.page.evaluate(IMAGES_ANIMEES, self.n * self.pas)
         if garder or not self.arrets:
             self.page.screenshot(path=self.sortie / f"{self.n:05d}.png", animations="allow")
         self.n += 1
@@ -101,7 +134,9 @@ class Film:
         x, y = boite["x"] + boite["width"] / 2, boite["y"] + boite["height"] / 2
         if not (0 <= x <= vue["width"] and 0 <= y <= vue["height"]):
             raise SystemExit(f"« {selecteur} » est hors de la vue : ajouter un geste « defiler »")
-        self.aller(x, y)
+        self.aller(x, y, 1.0 if self.viser else 0.6)
+        if self.viser:
+            self.attendre(self.viser)
         self.page.mouse.move(x, y)
         self.page.mouse.down()
         for i in range(1, 5):
@@ -173,6 +208,7 @@ def main():
             viewport={"width": parcours["largeur"], "height": parcours["hauteur"]},
             device_scale_factor=parcours.get("densite", 2),
             locale="fr-FR",
+            bypass_csp=True,
         ).new_page()
         erreurs = []
         page.on("pageerror", lambda e: erreurs.append(str(e)))
@@ -194,6 +230,8 @@ def main():
                 film.ecrire(geste["ecrire"], geste["texte"])
             elif "defiler" in geste:
                 film.defiler(geste["defiler"])
+            elif "viser" in geste:
+                film.viser = geste["viser"]
             elif "carton" in geste:
                 film.carton(geste["carton"], geste.get("aller"))
             elif "repere" in geste:

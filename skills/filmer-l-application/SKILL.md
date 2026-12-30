@@ -13,7 +13,7 @@ aucune saccade, même sur un PC chargé.
 
 ## Les étapes
 
-1. **Le parcours** : une histoire de 20 à 35 s, 4 ou 5 gestes et les défilements, qui finit par le résultat que le visiteur veut (SixthApp : je veux cette figurine, un
+1. **Le parcours** : une histoire de 20 à 35 s pour donner envie (site, store), 60 à 90 s pour un tuto (§ Le rythme d'un tuto), 4 ou 5 gestes et les défilements, qui finit par le résultat que le visiteur veut (SixthApp : je veux cette figurine, un
    membre l'a, je propose, l'échange est fait, je note). Un objet et une personne suivis du début à la fin. Un délai réel se dit par un carton (« Quelques
    jours plus tard ») : sans lui, le film promet un échange immédiat.
    **Chaque page plus longue que l'écran défile sous le doigt avant qu'on y touche** (Voky, 2026-12-29 : « tu ouvres les écrans, après tu cliques sur le premier truc qui arrive […] j'aimerais
@@ -35,10 +35,30 @@ aucune saccade, même sur un PC chargé.
    Les boutons des stores restent visibles à côté du film.
 7. **Vérifier dans le navigateur**, bureau, téléphone et Safari : la vidéo avance (`currentTime`), rien ne déborde, mouvement réduit à l'arrêt.
 
-*Fini : la planche est regardée sans défaut, chaque page longue y défile, le film joue sur l'aperçu aux deux formats, et le document du projet dit la commande qui le refait.*
+## Le rythme d'un tuto
+Voky (2026-12-30) : « tu ne laisses pas assez de temps à l'utilisateur pour réfléchir et comprendre […] en tant que nouvel utilisateur, je ne sais pas comment
+utiliser l'application si le tuto vidéo va trop vite ». Le premier film (35 s pour 13 gestes) est refusé ; les durées ci-dessous en donnent 80 à 90.
+
+| Moment | Durée |
+|---|---|
+| Premier écran, avant tout geste | 3 s |
+| Le doigt va au bouton | 1 s |
+| **Il s'arrête dessus avant de presser**, le temps de lire le bouton | 0,7 s |
+| Après le geste, le temps de lire ce qui vient d'apparaître | 1 s pour trouver où regarder, puis 3 mots par seconde : 3 s au moins pour un écran neuf, 1,5 s après une fermeture |
+| Une lettre écrite | 0,15 s |
+| Un défilement | 2 s, puis 2 s d'arrêt |
+| Un carton | 2,2 s |
+
+Un film long se rend supportable par des étapes à toucher (chacune va à sa seconde), jamais en accélérant. Il se regarde une fois en entier, à vitesse réelle,
+en se demandant à chaque geste « ai-je eu le temps de voir ce qu'il touche, puis ce que ça a fait ? » : une planche d'images ne montre pas le rythme.
+
+*Fini : la planche est regardée sans défaut, le film est regardé à vitesse réelle, les images animées gardent leur vitesse (mesurée), chaque page longue y défile, le film joue sur l'aperçu aux deux formats, et le document du projet dit la commande qui le refait.*
 
 ## Pièges
 
+- **Les images animées (GIF, WebP) s'emballent** : l'horloge arrêtée ne les tient pas, elles suivent l'heure du PC, et une image du film prend 0,3 à 0,7 s : 10 à 20 fois
+  trop vite (Voky, 2026-12-30 : « le GIF il bouge sans arrêt, ça fait bizarre »). `filmer_web.py` les découpe et les montre d'après l'horloge du film. Contrôle : sur
+  90 images de repos, l'animation change à sa durée d'origine (250 ms = toutes les 7 ou 8 images), pas à chaque image. Une `<video>` ou un fond CSS animé : pas encore tenu.
 - Le doigt garde un fond transparent (0,35) : à 0,72, il cachait le mot du bouton touché.
 - Flutter : décoder les images avant chaque prise (`precacheImage`), peindre les ombres (`debugDisableShadows = false`), charger la vraie police.
 - Flutter : un libellé porte des espaces insécables ; chercher le texte sans elles, et seulement ce qui se touche (`hitTestable`).

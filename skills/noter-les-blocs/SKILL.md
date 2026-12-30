@@ -94,13 +94,10 @@ par rôle, tirées des écrans intérieurs de 22 applications connues (`normes-a
 5. Montrer à Voky seulement quand tout est à 8 ou plus chez les deux juges neufs, avec le tableau des notes (bloc, note UI, note UX, la
    ligne de chaque grille appliquée).
 
-## Le second format reprend le premier
+## L'autre format
 
-Le premier format jugé (bureau ou téléphone, celui qu'on a travaillé d'abord) devient la référence : le second en reprend tous les
-choix avant d'être jugé (groupes et cartes, hiérarchie, couleurs secondaires, boutons pleins ou en contour, états plats, espaces
-proportionnés à ses tailles, décisions de Voky), adaptés à sa largeur et à son échelle. Ses juges reçoivent ces choix comme
-décisions. Voky, 2026-12-12 : « la partie mobile va aller s'inspirer et reprendre toutes les parties et tous les choix et tous les
-designs de la version desktop » (et l'inverse ; kumo : le téléphone, jugé d'abord, a servi au bureau).
+La cohérence bureau / téléphone a son skill, `accorder-les-formats` (Voky, 2026-12-30) : il passe avant les juges, qui reçoivent les choix du format de
+référence comme décisions.
 
 ## Le brief du juge
 
@@ -236,6 +233,10 @@ Trois passages de juges neufs par écran ; ce que le troisième trouvait encore 
 - **La raison d'un bouton éteint est juste sous lui, par une forme commune** : posée page par page, une page sur cinq n'en avait aucune.
 - **Un bouton dit ce que la page d'après permet**, et un nombre dans un bouton dit de quoi (« 28 en attente », pas « 28 »).
 - **Près d'une suppression ou d'un envoi, une phrase dit la suite** ; une consigne à lire avant d'agir est en 600, pas en 300.
+- **Un écran allégé se brife avec ses cotes d'air** (kumo, 2026-12-29 : « Trouver un moment » passé de 12 à 7 choix, noté 5 et 6) : un seul pas entre groupes, 6 à 8 px
+  entre un titre et ce qu'il annonce, l'air du dessous toujours plus petit que celui du dessus, pas plus de 90 px de vide nu (le dessin déjà présent s'agrandit), le haut du contenu
+  ancré pour qu'il ne saute pas d'un état à l'autre. Un choix pris se voit à son remplissage, pas à la seule couleur de son contour.
+- **Une date ne se coupe pas entre le jour, le numéro et le mois** : chaque fenêtre se photographie avec la plus longue (« Mercredi 30 septembre »), aux deux formats.
 - **Une barre collée au bas du téléphone cache ce qu'il faut lire pour décider** : elle défile avec la page.
 - **Une ligne à flèche sans dessin garde à gauche le même vide que la flèche à droite**, sinon son texte n'est pas au milieu.
 - **Une confirmation ajoutée change l'état à photographier** : la série de captures se revoit dans le même passage.
