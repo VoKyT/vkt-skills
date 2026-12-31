@@ -1,6 +1,6 @@
 # Credits
 
-The other skills installed on my machine: 631 skills from 60 sources, written by other people. Install them from their authors. Generated from my local catalogue on 2026-12-30; most of them are switched on only in the projects that need them.
+The other skills installed on my machine: 646 skills from 60 sources, written by other people. Install them from their authors. Generated from my local catalogue on 2026-12-31; most of them are switched on only in the projects that need them.
 
 ## Working method
 
@@ -100,7 +100,7 @@ The other skills installed on my machine: 631 skills from 60 sources, written by
 
 | Source | Skills | Names |
 | --- | ---: | --- |
-| [`synchronisé`](https://claude.ai) | 31 | `anthropic-skills:android-widget-builder`, `anthropic-skills:android-widget-builder`, `anthropic-skills:built-in-browser`, `anthropic-skills:built-in-browser`, `anthropic-skills:canvas-design`, `anthropic-skills:chrome-browser`, `anthropic-skills:chrome-browser`, `anthropic-skills:computer-use`, `anthropic-skills:computer-use`, `anthropic-skills:deep-research`, `anthropic-skills:deep-research`, `anthropic-skills:docs`, `anthropic-skills:docs`, `anthropic-skills:docx`, `anthropic-skills:docx`, `anthropic-skills:google-workspace`, `anthropic-skills:google-workspace`, `anthropic-skills:import-memory`, `anthropic-skills:import-memory`, `anthropic-skills:iphone-widget-builder`, `anthropic-skills:iphone-widget-builder`, `anthropic-skills:morning`, `anthropic-skills:morning`, `anthropic-skills:pdf`, `anthropic-skills:pdf`, `anthropic-skills:pptx`, `anthropic-skills:pptx`, `anthropic-skills:skill-creator`, `anthropic-skills:skill-creator`, `anthropic-skills:xlsx`, `anthropic-skills:xlsx` |
+| [`synchronisé`](https://claude.ai) | 46 | `anthropic-skills:android-widget-builder`, `anthropic-skills:android-widget-builder`, `anthropic-skills:android-widget-builder`, `anthropic-skills:built-in-browser`, `anthropic-skills:built-in-browser`, `anthropic-skills:built-in-browser`, `anthropic-skills:canvas-design`, `anthropic-skills:chrome-browser`, `anthropic-skills:chrome-browser`, `anthropic-skills:chrome-browser`, `anthropic-skills:computer-use`, `anthropic-skills:computer-use`, `anthropic-skills:computer-use`, `anthropic-skills:deep-research`, `anthropic-skills:deep-research`, `anthropic-skills:deep-research`, `anthropic-skills:docs`, `anthropic-skills:docs`, `anthropic-skills:docs`, `anthropic-skills:docx`, `anthropic-skills:docx`, `anthropic-skills:docx`, `anthropic-skills:google-workspace`, `anthropic-skills:google-workspace`, `anthropic-skills:google-workspace`, `anthropic-skills:import-memory`, `anthropic-skills:import-memory`, `anthropic-skills:import-memory`, `anthropic-skills:iphone-widget-builder`, `anthropic-skills:iphone-widget-builder`, `anthropic-skills:iphone-widget-builder`, `anthropic-skills:morning`, `anthropic-skills:morning`, `anthropic-skills:morning`, `anthropic-skills:pdf`, `anthropic-skills:pdf`, `anthropic-skills:pdf`, `anthropic-skills:pptx`, `anthropic-skills:pptx`, `anthropic-skills:pptx`, `anthropic-skills:skill-creator`, `anthropic-skills:skill-creator`, `anthropic-skills:skill-creator`, `anthropic-skills:xlsx`, `anthropic-skills:xlsx`, `anthropic-skills:xlsx` |
 
 ## Marketing
 

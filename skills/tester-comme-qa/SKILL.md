@@ -12,6 +12,9 @@ engineer ». Voky n'essaie plus : seul un constat de goût lui revient.
 
 - Fin de chaque fonctionnalité créée ou corrigée, une fois l'aperçu ou le serveur de dev à jour, avant de la montrer à Voky.
 - Voky dit « teste », « essaie à ma place ».
+- **D'abord : qu'est-ce qui a changé ?** Affichage seul (style, disposition, texte, image) : seuls les écrans touchés se regardent, aucun test du serveur,
+  d'agenda, de connexion ou de paiement. Serveur touché : ce qui a changé et ce qui l'emploie se teste (Voky, 2026-12-31 : « on gaspille trop de tokens en
+  lançant des gens qui vérifient si quelque chose est cassé […] si on change du front-end, je vois pas pourquoi il faut vérifier du back-end »).
 
 ## Quel navigateur
 
