@@ -47,6 +47,9 @@ par rôle, tirées des écrans intérieurs de 22 applications connues (`normes-a
    proche, et l'exemple de Voky (titre à 3 px du trieur, onglets juste dessous) passait. Les voisins du même cadre ne sont pas son
    cadre : les rayons les traversent, leur écart reste au contrôle « texte qui touche un dessin ». Un bloc se place par la
    disposition (50 px), pas par les 5 %.
+   **Les captures viennent de Playwright, sans export refait** (règle : `CLAUDE.md` § Agents, « Un test est proportionné ») : export 20 min,
+   tour de juges 1 min 30 ; deux exports lancés pendant que les juges notaient ont été jetés (kumo, 2026-12-31). Un projet dont l'export est
+   long porte son script de copie retouchée (kumo : `site/apercu-sans-export.py`). Le long d'un tour est la correction : liste courte, durée bornée.
 2. La fiche de chaque écran : `noter-blocs.py <dossier vérifié>/<artboard>…` (kumo : `maquette/outils/`). Elle découpe chaque
    bloc (16 px autour), liste ses textes avec leur taille, les tailles hors de l'échelle du format et ses objets sous 5 %
    (`sous_5_pourcents`).
