@@ -115,6 +115,11 @@ playwright-cli $S close                         # toujours, même après un KO
 - **Un essai resté à « Chargement… » pendant que le PC est surchargé n'est pas un défaut** : le rejouer sur le site construit, 4 navigateurs au plus,
   avant de toucher au code ; de même pour un premier essai raté sur un serveur de développement froid ou encore en
   chargement : le chauffer d'abord ; les essais qui importent un fichier source (`/src/…`) demandent le serveur de développement.
+- **Toute liste ou page qui défile se fait défiler, dès le clic qui l'ouvre** (Voky, 2026-12-31 : « quand tu fais des tests là, j'aimerais que tu scrolles
+  aussi quand c'est possible, afin que tu vois les images qui s'affichent après ») : une capture à 0,5 s, un défilement tout de suite, une capture en bas, avec autant
+  de lignes que dans la vraie base. `KO` si le contenu paraît plus de 1 s après le clic sans signe d'attente, si le défilement est bloqué, si une image arrive après
+  coup ou si la liste revient en haut. Le téléphone se simule : `Emulation.setCPUThrottlingRate` à 6, réponses du serveur retardées de 2 s.
+  Cas : journal de 78 lignes de kumo, figé 5 s ; les essais, à 16 lignes sur un PC rapide, passaient au vert.
 - Pièges : `reference/playwright.md`.
 
 ## Comment tester dans Chrome
