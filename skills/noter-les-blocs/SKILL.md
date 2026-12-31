@@ -1,6 +1,6 @@
 ---
 name: noter-les-blocs
-description: Faire noter sur 10, par deux juges neufs par écran (UI, ce qui se voit ; UX, ce qui se comprend), chaque bloc d'un écran d'interface (en-tête, titre, panneaux, fenêtres, décor) d'après une grille écrite de 0 à 10, puis corriger jusqu'à plus de 7,5 partout avant de montrer à Voky. Use when une boucle de correction d'un écran d'application finit (maquette, artboard, page montée), avant de montrer un écran à Voky, ou quand Voky dit qu'un texte est trop collé, qu'un bloc peut être mieux présenté, qu'un bouton ne dit pas ce qu'il fait ou qu'il répète les mêmes remarques.
+description: Faire noter sur 10, par des juges neufs par écran (UI, ce qui se voit ; UX, ce qui se comprend ; esthétisme, ce qui est beau, seuil 7), chaque bloc d'un écran d'interface (en-tête, titre, panneaux, fenêtres, décor) d'après une grille écrite de 0 à 10, puis corriger jusqu'à plus de 7,5 partout avant de montrer à Voky. Use when une boucle de correction d'un écran d'application finit (maquette, artboard, page montée), avant de montrer un écran à Voky, ou quand Voky dit qu'un texte est trop collé, qu'un bloc peut être mieux présenté, qu'un bouton ne dit pas ce qu'il fait ou qu'il répète les mêmes remarques.
 ---
 
 # Noter les blocs
@@ -31,6 +31,9 @@ par rôle, tirées des écrans intérieurs de 22 applications connues (`normes-a
 - **Notes entières de 0 à 10, seuil plus de 7,5, donc 8.** Pas de demi-point : une note sans ligne écrite redevient la note
   moyenne qui ne dit rien. 7 = aucun défaut visible ; 8 = des qualités en plus, mesurées.
 - Une grille se change dans son fichier, jamais recopiée dans un brief ; tout changement de grille repasse l'examen (plus bas).
+
+- **Juge esthétique** (`grille-esthetique.md`, Voky, 2026-12-31) : est-ce beau, et est-ce à lui ? Trois juges neufs par écran entier, puis par planche de tous les écrans, application et site ;
+  **seuil 7**. Il passe quand UI et UX sont à 8 ; ce qu'il fait corriger repasse devant eux.
 
 ## La boucle
 
